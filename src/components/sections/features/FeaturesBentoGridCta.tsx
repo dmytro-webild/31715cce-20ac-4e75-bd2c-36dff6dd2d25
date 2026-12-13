@@ -1,6 +1,7 @@
-import TextAnimation from "@/components/ui/TextAnimation";
-import ScrollReveal from "@/components/ui/ScrollReveal";
-import ClippedRowStack, { type ClippedRowStackItem } from "@/components/showcase/ClippedRowStack";
+import { motion, useReducedMotion } from "motion/react";
+import NudgeHeader from "@/components/kit/NudgeHeader";
+import Media from "@/components/kit/Media";
+import { ArrowRight } from "lucide-react";
 
 type FeatureItem = {
   title: string;
@@ -25,92 +26,105 @@ interface FeaturesBentoGridCtaProps {
   textAnimation?: "slide-up" | "fade-blur" | "fade";
 }
 
+const FOLDERS = [
+  "bg-[var(--tint-3)] text-secondary-foreground",
+  "bg-secondary text-secondary-foreground",
+  "bg-[var(--tint-1)] text-secondary-foreground",
+  "bg-accent text-accent-foreground",
+];
+
 const FeaturesBentoGridCta = ({
   tag,
   title,
   description,
   features,
   ctaButton,
-  textAnimation = "fade",
 }: FeaturesBentoGridCtaProps) => {
-  const stackItems: ClippedRowStackItem[] = features.map((feature, i) => ({
-    label: `0${i + 1}`,
-    title: feature.title,
-    description: feature.description,
-    imageSrc: feature.imageSrc,
-    videoSrc: feature.videoSrc,
-    linkText: feature.linkText,
-    linkHref: feature.linkHref,
-  }));
+  const reduce = useReducedMotion();
 
   return (
-    <section aria-label="Features section" className="py-20" id="features" data-section="features">
-      <div className="flex flex-col gap-12 md:gap-16">
+    <section aria-label="Features section" className="relative py-[var(--section-space)] border-t border-border" id="features" data-section="features">
+      <div className="mx-auto w-[var(--container)] flex flex-col gap-12">
+        
         {/* Section Header */}
-        <div className="flex flex-col items-center gap-3 w-content-width mx-auto text-center">
-          <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-            <p>{tag}</p>
+        <NudgeHeader
+          note={tag}
+          title={title}
+          description={description}
+        />
+
+        {ctaButton && (
+          <div className="flex justify-center -mt-6">
+            <a
+              href={ctaButton.href}
+              className="btn-primary group gap-3 text-base px-6 py-3.5"
+            >
+              <span className="btn-label font-bold">{ctaButton.text}</span>
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
           </div>
+        )}
 
-          <TextAnimation
-            text={title}
-            variant={textAnimation}
-            gradientText={true}
-            tag="h2"
-            className="md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
-          />
-
-          <TextAnimation
-            text={description}
-            variant={textAnimation}
-            gradientText={false}
-            tag="p"
-            className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
-          />
-
-          {ctaButton && (
-            <ScrollReveal variant="slide-up" delay={0.2} className="mt-2">
-              <a
-                href={ctaButton.href}
-                className="group flex items-center gap-3 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+        {/* Quadrant Canvas Board for Features */}
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+          {features.map((feature, idx) => {
+            const folderTone = FOLDERS[idx % FOLDERS.length];
+            return (
+              <motion.div
+                key={idx}
+                initial={reduce ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="flex flex-col rounded-[var(--radius-card)] bg-background border-2 border-foreground overflow-hidden shadow-lg"
               >
-                {ctaButton.avatarSrc && (
-                  <div className="flex items-center">
-                    <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
-                      <img
-                        src={ctaButton.avatarSrc}
-                        className="w-9 h-9 rounded-full object-cover"
-                        alt=""
-                      />
-                    </div>
-                    <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
-                      <div className="overflow-hidden flex items-center">
-                        <span className="text-primary-cta-text text-sm font-semibold mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
-                          +
-                        </span>
-                        <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
-                          <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                            <span className="text-foreground text-xs font-bold">
-                              {ctaButton.avatarLabel || "You"}
-                            </span>
-                          </span>
-                        </div>
-                      </div>
+                {/* Folder Tab Header */}
+                <div className="flex items-center justify-between p-4 border-b-2 border-foreground bg-muted/30">
+                  <div className="flex items-center gap-2">
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      FEATURE 0{idx + 1}
+                    </span>
+                    <span className={`px-2.5 py-0.5 font-[family-name:var(--font-label)] text-xs font-bold uppercase ${folderTone}`}>
+                      {feature.title}
+                    </span>
+                  </div>
+                  {feature.linkHref && feature.linkText && (
+                    <a href={feature.linkHref} className="btn-link text-xs">
+                      {feature.linkText}
+                    </a>
+                  )}
+                </div>
+
+                {/* Media frame if image or video exists */}
+                {(feature.imageSrc || feature.videoSrc) && (
+                  <div className="relative h-48 md:h-56 bg-muted border-b-2 border-foreground overflow-hidden">
+                    <Media
+                      src={feature.imageSrc || feature.videoSrc || ""}
+                      alt={feature.title}
+                      className="size-full object-cover"
+                    />
+                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-foreground text-background font-[family-name:var(--font-label)] text-[10px] uppercase font-bold">
+                      {feature.videoSrc ? "CLIP.MP4" : "FILE.JPG"}
                     </div>
                   </div>
                 )}
-                <span className="text-base font-semibold whitespace-nowrap">
-                  {ctaButton.text}
-                </span>
-              </a>
-            </ScrollReveal>
-          )}
+
+                {/* Content */}
+                <div className="p-6 flex flex-col justify-between flex-1 gap-4">
+                  <div>
+                    <h3 className="font-[family-name:var(--font-heading)] text-2xl uppercase font-bold text-foreground">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-2 text-foreground/80 leading-relaxed font-medium text-sm md:text-base">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Clipped Row Stacking Cards */}
-        <div className="w-content-width mx-auto">
-          <ClippedRowStack items={stackItems} topOffset={100} />
-        </div>
       </div>
     </section>
   );

@@ -22,7 +22,7 @@ export default function HomePage() {
           text: "See Our Work",
           href: "/our-work"
         }}
-        sectionTag="Trust Points & Proof"
+        sectionTag="Trust Points & Trade Services"
         sectionTitle="Melbourne Based. Websites Built for Local Businesses."
         sectionDescription="Google Profile sorted & ongoing care included so you can focus on running your business."
         items={[
@@ -30,42 +30,36 @@ export default function HomePage() {
             title: "Landscaping & Garden Design",
             description: "Custom digital presence with instant quote estimator and interactive project showcase for local outdoor living services.",
             tag: "Landscaping",
-            metric: "+240% Google Leads",
             feature: "Instant Estimator"
           },
           {
             title: "Electrical & Solar Solutions",
             description: "High-conversion trade website featuring 1-tap call button and tailored service landing pages.",
             tag: "Electricians",
-            metric: "Top 3 Google Rank",
             feature: "1-Tap Call Button"
           },
           {
             title: "Car Detailing & Paint Protection",
             description: "Interactive package gallery showcasing ceramic coating and detailing services with seamless online booking.",
             tag: "Car Detailers",
-            metric: "35+ Monthly Leads",
             feature: "Package Gallery"
           },
           {
             title: "Plumbing & Gasfitting",
-            description: "Mobile-optimized trade platform with emergency booking button and online quote requests.",
+            description: "Mobile-optimised trade platform with emergency booking button and online quote requests.",
             tag: "Plumbers",
-            metric: "+190% Search Leads",
             feature: "Online Booking"
           },
           {
             title: "Carpentry & Home Building",
             description: "High-impact portfolio showcase presenting renovation projects and custom home builds.",
             tag: "Carpentry & Builders",
-            metric: "12 Direct Jobs/mo",
             feature: "Project Portfolio"
           },
           {
             title: "HVAC & Air Conditioning",
-            description: "Interactive seasonal heating and cooling selector with verified customer review integration.",
+            description: "Interactive seasonal heating and cooling selector with tailored suburb service pages.",
             tag: "HVAC & Air Con",
-            metric: "#1 Suburb Ranking",
             feature: "Service Landing Pages"
           }
         ]}
@@ -75,14 +69,14 @@ export default function HomePage() {
       {/* 2. Testimonial / Problem Trust Card */}
       <TestimonialTrustCard
         quote="“Word of mouth has a ceiling. Marketing doesn’t.”"
-        rating={5}
         author="Word of mouth is a great way to grow, but relying on it alone limits how many people can find your business. Without a website, customers searching on Google have nowhere to see your work, learn about your services or easily contact you."
         avatars={[
           { name: "Tradies & Builders" },
           { name: "Landscapers" },
           { name: "Electricians" },
           { name: "Plumbers" },
-          { name: "Detailers" }
+          { name: "Car Detailers" },
+          { name: "HVAC Specialists" }
         ]}
         textAnimation="fade"
       />
@@ -103,11 +97,11 @@ export default function HomePage() {
           },
           {
             title: "Google Business Profile Setup & Care",
-            description: "We setup, verify, and continuously optimize your Google Business Profile so local homeowners searching on Google Maps find your business first."
+            description: "We set up, verify, and continuously optimise your Google Business Profile so local homeowners searching on Google Maps find your business first."
           },
           {
             title: "Melbourne Suburbs Local SEO",
-            description: "Targeted local search optimization designed for Melbourne trade & service keywords so you rank in your primary service areas."
+            description: "Targeted local search optimisation designed for Melbourne trade & service keywords so you rank in your primary service areas."
           }
         ]}
         ctaButton={{
@@ -154,7 +148,7 @@ export default function HomePage() {
             items: [
               {
                 question: "How do you help with Google Maps?",
-                answer: "We set up, verify, and optimize your Google Business Profile for Melbourne service suburbs so nearby customers find you when searching for local trades."
+                answer: "We set up, verify, and optimise your Google Business Profile for Melbourne service suburbs so nearby customers find you when searching for local trades."
               }
             ]
           }

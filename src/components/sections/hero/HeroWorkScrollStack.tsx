@@ -1,8 +1,8 @@
-import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
-import TextAnimation from "@/components/ui/TextAnimation";
-import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
-import ClippedRowStack, { type ClippedRowStackItem } from "@/components/showcase/ClippedRowStack";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import NudgeFrame from "@/components/kit/NudgeFrame";
+import NudgeHeader from "@/components/kit/NudgeHeader";
+import Media from "@/components/kit/Media";
 import { useButtonClick } from "@/hooks/useButtonClick";
 
 interface WorkItem {
@@ -31,6 +31,13 @@ interface HeroWorkScrollStackProps {
   textAnimation: "slide-up" | "fade-blur" | "fade";
 }
 
+const FOLDER_TONES = [
+  "bg-secondary text-secondary-foreground",
+  "bg-[var(--tint-1)] text-secondary-foreground",
+  "bg-accent text-accent-foreground",
+  "bg-[var(--tint-3)] text-secondary-foreground",
+];
+
 const HeroWorkScrollStack = ({
   tag,
   title,
@@ -43,165 +50,257 @@ const HeroWorkScrollStack = ({
   sectionDescription,
   items,
   secondaryButton,
-  heroAnimationDelay,
-  textAnimation,
+  heroAnimationDelay = 0,
 }: HeroWorkScrollStackProps) => {
   const handlePrimaryClick = useButtonClick(primaryButton.href);
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
+  const reduce = useReducedMotion();
 
-  const stackItems: ClippedRowStackItem[] = items.map((item, idx) => ({
-    label: `0${idx + 1}`,
-    title: item.title,
-    description: item.description,
-    tag: item.tag,
-    metric: item.metric,
-    feature: item.feature,
-    imageSrc: item.imageSrc,
-  }));
+  const fullTitle = `${title} ${titleHighlight}`;
 
   return (
-    <div>
-      <div id="hero" data-section="hero">
-        <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
-          <HeroBackgroundSlot />
+    <div className="relative overflow-x-clip">
+      {/* Grid Pattern Backdrop */}
+      <div className="kit-pattern opacity-40" aria-hidden="true" />
 
-          <div className="w-content-width mx-auto">
-            <div className="flex flex-col md:flex-row items-center gap-10 md:gap-20 w-full">
-              <motion.div
-                initial={{ y: 10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1], delay: heroAnimationDelay ?? 0 }}
-                className="w-full md:w-[46%] flex flex-col items-center md:items-start gap-3"
-              >
-                <div className="card backdrop-blur flex items-center gap-2 px-3 py-1 rounded">
-                  <span className="size-2 rounded-full bg-green-500 animate-pulsate [--accent:#22c55e]" />
-                  <p className="text-sm leading-snug font-medium text-foreground">{tag}</p>
-                </div>
+      {/* HERO SECTION */}
+      <div id="hero" data-section="hero" className="relative isolate py-[var(--section-space)] pt-[clamp(5rem,8vw,8rem)]">
+        <div className="mx-auto w-[var(--container)]">
+          <div className="flex flex-col lg:flex-row items-center gap-[clamp(2.5rem,5vw,5rem)]">
+            
+            {/* Left Content Column */}
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-left w-full lg:w-[52%]">
+              
+              {/* Handwritten script note above title */}
+              {tag && (
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: heroAnimationDelay }}
+                  className="mb-2 flex flex-col items-center lg:items-start"
+                >
+                  <p className="font-[family-name:var(--font-script,var(--font-heading))] text-[length:var(--text-h3)] leading-[1.1] -rotate-[3deg] text-foreground">
+                    {tag}
+                  </p>
+                  <svg viewBox="0 0 80 10" aria-hidden="true" className="h-[0.6rem] w-[4.5rem]" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
+                    <path d="M2 3.5 C 25 2, 55 2, 78 3" />
+                    <path d="M6 7.5 C 30 6, 52 6.2, 74 7" />
+                  </svg>
+                </motion.div>
+              )}
 
-                <h1 className="text-6xl md:text-7xl 2xl:text-8xl font-medium leading-[1.05] tracking-tight text-center md:text-left">
-                  <span className="inline pb-[0.1em] -mb-[0.1em] bg-linear-to-r from-foreground to-primary-cta bg-clip-text text-transparent">
-                    {title}{" "}
-                    <span className="font-bold">{titleHighlight}</span>
-                  </span>
+              {/* Title framed with Nudge selection handles */}
+              <NudgeFrame tone="secondary" delay={heroAnimationDelay + 0.1} className="w-full max-w-2xl px-4 py-3 bg-background">
+                <h1 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.95] tracking-tight">
+                  {fullTitle}
                 </h1>
+              </NudgeFrame>
 
-                <p className="text-base md:text-lg font-medium leading-snug text-center text-balance md:text-left max-w-[95%]">
-                  {description}{" "}
-                  <span className="text-foreground/50">{descriptionMuted}</span>
-                </p>
+              {/* Description */}
+              <motion.p
+                initial={reduce ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: heroAnimationDelay + 0.25 }}
+                className="mt-6 max-w-xl text-[length:var(--text-body-lg)] leading-[1.4] text-foreground/80 font-medium"
+              >
+                {description} <span className="text-muted-foreground">{descriptionMuted}</span>
+              </motion.p>
 
+              {/* Primary CTA Button */}
+              <motion.div
+                initial={reduce ? false : { opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: heroAnimationDelay + 0.35 }}
+                className="mt-8 flex items-center gap-4"
+              >
                 <a
                   href={primaryButton.href}
                   onClick={handlePrimaryClick}
-                  className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-5 pr-6 py-3 w-fit primary-button transition-all duration-300 font-semibold"
+                  className="btn-primary group gap-3 text-base px-6 py-3.5"
                 >
                   {primaryButton.avatarSrc && (
-                    <div className="flex items-center">
-                      <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
-                        <img
-                          src={primaryButton.avatarSrc}
-                          className="w-9 h-9 rounded-full object-cover"
-                          alt=""
-                        />
-                      </div>
-                      <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
-                        <div className="overflow-hidden flex items-center">
-                          <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
-                            +
-                          </span>
-                          <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
-                            <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                              <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
-                            </span>
-                          </div>
-                        </div>
+                    <img
+                      src={primaryButton.avatarSrc}
+                      alt={primaryButton.avatarLabel || ""}
+                      className="size-7 rounded-full object-cover border border-background"
+                    />
+                  )}
+                  <span className="btn-label font-bold">{primaryButton.text}</span>
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </motion.div>
+            </div>
+
+            {/* Right Visual Stack Column (Design Canvas Cards) */}
+            <div className="w-full lg:w-[48%] relative flex items-center justify-center min-h-[22rem]">
+              <div className="relative w-full max-w-md aspect-4/3 flex items-center justify-center">
+                
+                {/* Back Tilted Card */}
+                <div className="absolute inset-x-2 top-0 h-52 rounded-[var(--radius-card)] border-2 border-foreground bg-[var(--tint-1)] p-6 transform -rotate-6 transition-transform duration-500 hover:rotate-0 flex flex-col justify-between shadow-md">
+                  <div className="flex items-center justify-between">
+                    <span className="px-3 py-1 font-[family-name:var(--font-label)] text-xs font-bold uppercase rounded-full bg-foreground text-background">
+                      Landscaping & Garden Design
+                    </span>
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold text-foreground">
+                      Instant Quote Estimator
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-[family-name:var(--font-heading)] text-2xl uppercase font-bold text-foreground">
+                      Custom Outdoor Living
+                    </p>
+                    <p className="font-[family-name:var(--font-label)] text-xs uppercase mt-1 text-foreground/80">
+                      Melbourne Service Suburbs
+                    </p>
+                  </div>
+                </div>
+
+                {/* Middle Tilted Card */}
+                <div className="absolute inset-x-4 top-4 h-52 rounded-[var(--radius-card)] border-2 border-foreground bg-[var(--tint-3)] p-6 transform rotate-3 transition-transform duration-500 hover:rotate-0 flex flex-col justify-between shadow-lg">
+                  <div className="flex items-center justify-between">
+                    <span className="px-3 py-1 font-[family-name:var(--font-label)] text-xs font-bold uppercase rounded-full bg-foreground text-background">
+                      Electrical & Solar
+                    </span>
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold text-foreground">
+                      1-Tap Call Button
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-[family-name:var(--font-heading)] text-2xl uppercase font-bold text-foreground">
+                      High-Conversion Platforms
+                    </p>
+                    <p className="font-[family-name:var(--font-label)] text-xs uppercase mt-1 text-foreground/80">
+                      Google Map Pack Ready
+                    </p>
+                  </div>
+                </div>
+
+                {/* Top Framed Canvas Card */}
+                <NudgeFrame tone="foreground" delay={heroAnimationDelay + 0.3} className="relative w-full h-52 rounded-[var(--radius-card)] bg-background p-6 flex flex-col justify-between shadow-2xl border-2 border-foreground">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="size-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase px-2.5 py-1 bg-secondary text-secondary-foreground">
+                        Local Trade Websites
+                      </span>
+                    </div>
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase text-foreground">
+                      Melbourne VIC
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-heading)] text-3xl uppercase leading-none text-foreground">
+                      Interactive Showcases
+                    </h3>
+                    <p className="text-sm font-medium text-foreground/75 mt-1">
+                      Built for local Melbourne growth and maximum customer trust.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4 text-xs font-[family-name:var(--font-label)] uppercase font-semibold text-foreground/70">
+                    <span className="flex items-center gap-1"><Sparkles className="size-3 text-secondary" /> Art-Directed Shoots</span>
+                    <span>✓ Google Profile Care</span>
+                  </div>
+                </NudgeFrame>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* WORK SECTION */}
+      <div id="work" data-section="work" className="py-[var(--section-space)] border-t border-border">
+        <div className="mx-auto w-[var(--container)] flex flex-col gap-12">
+          
+          <NudgeHeader
+            note={sectionTag}
+            title={sectionTitle}
+            description={sectionDescription}
+          />
+
+          {/* Folder Cards Grid/Stack */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((item, idx) => {
+              const toneClass = FOLDER_TONES[idx % FOLDER_TONES.length];
+              return (
+                <motion.div
+                  key={idx}
+                  initial={reduce ? false : { opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.08 }}
+                  className="flex flex-col rounded-[var(--radius-card)] overflow-hidden border-2 border-foreground shadow-lg bg-background"
+                >
+                  {/* Folder Tab Header */}
+                  <div className={`px-4 py-2.5 flex items-center justify-between border-b-2 border-foreground ${toneClass}`}>
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase tracking-wider">
+                      Item 0{idx + 1}
+                    </span>
+                    <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase px-2 py-0.5 bg-foreground text-background">
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  {/* Optional Image */}
+                  {item.imageSrc && (
+                    <div className="relative h-44 overflow-hidden border-b-2 border-foreground bg-muted">
+                      <Media
+                        src={item.imageSrc}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                      <div className="absolute top-2 right-2 px-2 py-1 bg-deep text-deep-foreground font-[family-name:var(--font-label)] text-[10px] uppercase font-bold">
+                        IMAGE.JPG
                       </div>
                     </div>
                   )}
-                  <span className="text-base font-semibold whitespace-nowrap">{primaryButton.text}</span>
-                </a>
-              </motion.div>
 
-              <div className="w-full md:w-[54%] relative h-80 md:h-96 flex items-center justify-center">
-                <div className="relative w-full max-w-md aspect-4/3 flex items-center justify-center">
-                  {/* Decorative Stack Cards */}
-                  <div className="absolute inset-x-4 top-0 h-48 card rounded-2xl border border-foreground/10 bg-background/40 backdrop-blur-xs shadow-lg transform -rotate-6 transition-transform duration-500 hover:rotate-0 flex flex-col p-5 justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Landscaping</span>
-                      <span className="text-xs text-foreground/50 font-mono">+240% Enquiries</span>
-                    </div>
-                    <p className="font-bold text-foreground text-lg">Custom Outdoor Living Showcase</p>
-                  </div>
-                  
-                  <div className="absolute inset-x-2 top-6 h-48 card rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur-xs shadow-xl transform rotate-3 transition-transform duration-500 hover:rotate-0 flex flex-col p-5 justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">Electrical</span>
-                      <span className="text-xs text-foreground/50 font-mono">Top 3 Rank</span>
-                    </div>
-                    <p className="font-bold text-foreground text-lg">High-Conversion Trade Platforms</p>
-                  </div>
-
-                  <div className="relative w-full h-48 card rounded-2xl border border-foreground/15 bg-background shadow-2xl flex flex-col p-6 justify-between transform transition-transform duration-500 hover:scale-[1.02]">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-foreground/10 text-foreground">Car Detailing</span>
-                      </div>
-                      <span className="text-xs font-semibold text-amber-500">★ 5.0 Rating</span>
-                    </div>
+                  {/* Body Content */}
+                  <div className="p-5 flex flex-col justify-between flex-1 gap-4">
                     <div>
-                      <h3 className="font-bold text-foreground text-xl">Interactive Trade Showcases</h3>
-                      <p className="text-sm text-foreground/60 mt-1">Built for local growth and maximum customer trust.</p>
+                      <h3 className="font-[family-name:var(--font-heading)] text-2xl uppercase font-bold text-foreground leading-tight">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm text-foreground/80 leading-relaxed font-medium">
+                        {item.description}
+                      </p>
                     </div>
+
+                    {(item.metric || item.feature) && (
+                      <div className="flex flex-wrap gap-2 pt-2 border-t border-border font-[family-name:var(--font-label)] text-xs">
+                        {item.metric && (
+                          <span className="px-2 py-1 bg-muted font-bold text-foreground">
+                            {item.metric}
+                          </span>
+                        )}
+                        {item.feature && (
+                          <span className="px-2 py-1 bg-secondary text-secondary-foreground font-bold">
+                            {item.feature}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
-                </div>
-              </div>
-            </div>
+                </motion.div>
+              );
+            })}
           </div>
-        </section>
-      </div>
 
-      <div id="work" data-section="work">
-        <section aria-label="Work section" className="py-20">
-          <div className="flex flex-col gap-12 w-content-width mx-auto">
-            <div className="flex flex-col items-center gap-2">
-              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-                <p>{sectionTag}</p>
-              </div>
-
-              <TextAnimation
-                text={sectionTitle}
-                variant={textAnimation}
-                gradientText={true}
-                tag="h2"
-                className="md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
-              />
-
-              <TextAnimation
-                text={sectionDescription}
-                variant={textAnimation}
-                gradientText={false}
-                tag="p"
-                className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance"
-              />
+          {/* Secondary Button */}
+          {secondaryButton && (
+            <div className="flex justify-center pt-4">
+              <a
+                href={secondaryButton.href}
+                onClick={handleSecondaryClick}
+                className="btn-secondary group gap-2 text-base px-6 py-3"
+              >
+                <span className="btn-label font-bold">{secondaryButton.text}</span>
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
             </div>
+          )}
 
-            <ClippedRowStack items={stackItems} />
-
-            {secondaryButton && (
-              <div className="flex justify-center pt-4">
-                <a
-                  href={secondaryButton.href}
-                  onClick={handleSecondaryClick}
-                  className="group flex items-center gap-2 px-6 py-3 text-base font-medium rounded-full secondary-button text-secondary-cta-text transition-all duration-300"
-                >
-                  <span>{secondaryButton.text}</span>
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
-              </div>
-            )}
-          </div>
-        </section>
+        </div>
       </div>
     </div>
   );

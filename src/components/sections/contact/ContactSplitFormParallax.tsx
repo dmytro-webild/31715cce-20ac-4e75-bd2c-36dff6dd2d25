@@ -1,9 +1,8 @@
-import { useRef, useState } from "react";
-import { useScroll, useTransform, motion } from "motion/react";
+import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
-import TextAnimation from "@/components/ui/TextAnimation";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import NudgeHeader from "@/components/kit/NudgeHeader";
+import NudgeFrame from "@/components/kit/NudgeFrame";
+import Media from "@/components/kit/Media";
 import { sendContactEmail } from "@/lib/api/email";
 import { useButtonClick } from "@/hooks/useButtonClick";
 import { resolveIcon } from "@/utils/resolve-icon";
@@ -38,7 +37,7 @@ type ContactSplitFormParallaxProps = {
   buttonText: string;
   onSubmit?: (data: Record<string, string>) => void;
   ctaLinks?: CtaLink[];
-  textAnimation: "slide-up" | "fade-blur" | "fade";
+  textAnimation?: "slide-up" | "fade-blur" | "fade";
   imageSrc?: string;
   videoSrc?: string;
 };
@@ -51,9 +50,9 @@ const CtaLinkButton = ({ icon, label, href, onClick }: CtaLink) => {
     <a
       href={href}
       onClick={handleClick}
-      className="flex items-center justify-center gap-2 h-9 px-3 text-sm rounded-full cursor-pointer backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20 text-primary-cta-text font-semibold hover:bg-primary-cta-text/25 transition-all duration-300 ease-out"
+      className="flex items-center justify-center gap-2 h-9 px-3.5 text-xs font-[family-name:var(--font-label)] uppercase font-bold rounded-full bg-background/90 text-foreground border border-foreground shadow-sm hover:bg-secondary hover:text-secondary-foreground transition-all duration-200"
     >
-      <Icon className="size-4" strokeWidth={1.5} />
+      <Icon className="size-4" />
       <span>{label}</span>
     </a>
   );
@@ -70,10 +69,7 @@ const ContactSplitFormParallax = ({
   imageSrc,
   videoSrc,
   ctaLinks,
-  textAnimation,
 }: ContactSplitFormParallaxProps) => {
-  const imageRef = useRef<HTMLDivElement>(null);
-
   const [formData, setFormData] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     inputs.forEach((input) => {
@@ -85,6 +81,7 @@ const ContactSplitFormParallax = ({
     return initial;
   });
   const [isLoading, setIsLoading] = useState(false);
+  const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -102,6 +99,7 @@ const ContactSplitFormParallax = ({
         reset[textarea.name] = "";
       }
       setFormData(reset);
+      setIsSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to send. Please try again.");
     } finally {
@@ -109,116 +107,110 @@ const ContactSplitFormParallax = ({
     }
   };
 
-  const { scrollYProgress } = useScroll({
-    target: imageRef,
-    offset: ["start end", "end start"],
-  });
-  const imageScale = useTransform(scrollYProgress, [0, 0.6], [1.3, 1]);
-
   return (
-    <section aria-label="Contact section" className="py-20">
-      <div className="w-content-width mx-auto">
-        <ScrollReveal variant="slide-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="p-6 md:p-10 card rounded">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-              <div className="flex flex-col items-center gap-2 text-center">
-                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-                  <p>{tag}</p>
-                </div>
+    <section aria-label="Contact section" className="relative py-[var(--section-space)] border-t border-border" id="contact" data-section="contact">
+      <div className="mx-auto w-[var(--container)] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:items-stretch">
+        
+        {/* Left Form Column */}
+        <div className="flex flex-col">
+          <NudgeHeader
+            note={tag}
+            title={title}
+            description={description}
+            align="left"
+          />
 
-                <TextAnimation
-                  text={title}
-                  variant={textAnimation}
-                  gradientText={true}
-                  tag="h2"
-                  className="text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-balance"
+          <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
+            {inputs.map((input) => (
+              <label key={input.name} className="flex flex-col gap-1.5">
+                <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase tracking-wider text-foreground">
+                  {input.placeholder}
+                </span>
+                <input
+                  type={input.type}
+                  placeholder={input.placeholder}
+                  value={formData[input.name] || ""}
+                  onChange={(e) => setFormData({ ...formData, [input.name]: e.target.value })}
+                  required={input.required}
+                  aria-label={input.placeholder}
+                  className="w-full px-4 py-3 text-sm font-medium bg-card text-foreground rounded-none border-2 border-foreground outline-none focus:ring-2 focus:ring-secondary transition-all"
                 />
+              </label>
+            ))}
 
-                <TextAnimation
-                  text={description}
-                  variant={textAnimation}
-                  gradientText={false}
-                  tag="p"
-                  className="text-lg md:text-xl leading-snug text-balance"
+            {textarea && (
+              <label className="flex flex-col gap-1.5">
+                <span className="font-[family-name:var(--font-label)] text-xs font-bold uppercase tracking-wider text-foreground">
+                  {textarea.placeholder}
+                </span>
+                <textarea
+                  placeholder={textarea.placeholder}
+                  value={formData[textarea.name] || ""}
+                  onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
+                  required={textarea.required}
+                  rows={textarea.rows || 5}
+                  aria-label={textarea.placeholder}
+                  className="w-full px-4 py-3 text-sm font-medium bg-card text-foreground rounded-none border-2 border-foreground outline-none focus:ring-2 focus:ring-secondary transition-all resize-none"
                 />
-              </div>
+              </label>
+            )}
 
-              <div className="flex flex-col gap-3">
-                {inputs.map((input) => (
-                  <input
-                    key={input.name}
-                    type={input.type}
-                    placeholder={input.placeholder}
-                    value={formData[input.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [input.name]: e.target.value })}
-                    required={input.required}
-                    aria-label={input.placeholder}
-                    className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none card rounded"
-                  />
-                ))}
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn-primary group gap-3 text-base px-8 py-3.5 w-full sm:w-auto"
+              >
+                <span className="btn-label font-bold">
+                  {isLoading ? "SENDING..." : isSent ? "MESSAGE SENT!" : buttonText}
+                </span>
+              </button>
+            </div>
 
-                {textarea && (
-                  <textarea
-                    placeholder={textarea.placeholder}
-                    value={formData[textarea.name] || ""}
-                    onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
-                    required={textarea.required}
-                    rows={textarea.rows || 5}
-                    aria-label={textarea.placeholder}
-                    className="w-full px-5 py-3 text-base bg-transparent placeholder:opacity-75 focus:outline-none resize-none card rounded"
-                  />
-                )}
+            {error && (
+              <p className="text-xs font-[family-name:var(--font-label)] text-destructive mt-1">
+                {error}
+              </p>
+            )}
+          </form>
+        </div>
 
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="flex items-center justify-center w-full h-10 px-6 text-sm rounded primary-button text-primary-cta-text cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isLoading ? "Sending..." : buttonText}
-                </button>
-
-                {error && (
-                  <p className="text-sm text-red-500 text-center">{error}</p>
-                )}
-              </div>
-            </form>
-          </div>
-
-          <div ref={imageRef} className="relative h-100 md:h-auto card rounded-2xl overflow-hidden p-8 md:p-12 flex flex-col justify-between bg-linear-to-br from-foreground text-background via-foreground/95 to-foreground">
-            {imageSrc ? (
-              <>
-                <motion.div style={{ scale: imageScale }} className="w-full h-full origin-center">
-                  <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="md:absolute md:inset-0 size-full object-cover" />
-                </motion.div>
-
-                {ctaLinks && ctaLinks.length > 0 && (
-                  <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
-                    {ctaLinks.map((link, index) => (
-                      <CtaLinkButton key={index} {...link} />
-                    ))}
-                  </div>
-                )}
-              </>
+        {/* Right Framed Window Column */}
+        <div className="flex flex-col justify-between gap-6">
+          <NudgeFrame tone="foreground" delay={0.2} className="relative min-h-[22rem] lg:min-h-[28rem] h-full w-full rounded-[var(--radius-card)] overflow-hidden border-2 border-foreground bg-muted shadow-xl">
+            {(imageSrc || videoSrc) ? (
+              <Media
+                src={imageSrc || videoSrc || ""}
+                alt="Contact workspace"
+                className="absolute inset-0 size-full object-cover"
+              />
             ) : (
-              <div className="space-y-6 relative z-10 my-auto">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/15 border border-background/20 text-xs font-bold text-background">
-                  <span>Melbourne Victoria</span>
-                </div>
-                <h3 className="text-3xl md:text-4xl font-extrabold text-background tracking-tight">
-                  Ready to grow your local trade business?
-                </h3>
-                <p className="text-sm md:text-base text-background/80 leading-relaxed">
-                  Request a free, custom website mock-up tailored specifically for your business. Zero sales pressure, no obligation.
-                </p>
-                <div className="space-y-3 pt-2 text-xs md:text-sm text-background/90 font-medium">
-                  <p>✓ 100% Free visual mockup preview</p>
-                  <p>✓ Fast 24-hour turnaround</p>
-                  <p>✓ Google Business Profile review</p>
-                </div>
+              <div className="absolute inset-0 bg-deep flex items-center justify-center text-deep-foreground font-[family-name:var(--font-heading)] text-3xl uppercase">
+                Evlo Digital
               </div>
             )}
+
+            {/* Chip Tag */}
+            <div className="absolute top-4 right-4 px-3 py-1 bg-deep text-deep-foreground font-[family-name:var(--font-label)] text-xs uppercase font-bold border border-foreground shadow-sm">
+              MELBOURNE STUDIO
+            </div>
+
+            {/* Floating CTA Links */}
+            {ctaLinks && ctaLinks.length > 0 && (
+              <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-center gap-2 p-2 bg-background/40 backdrop-blur-md rounded-[var(--radius)] border border-foreground/20">
+                {ctaLinks.map((link, idx) => (
+                  <CtaLinkButton key={idx} {...link} />
+                ))}
+              </div>
+            )}
+          </NudgeFrame>
+
+          {/* Sticky Note Caption */}
+          <div className="self-end mr-4 bg-muted px-4 py-2 font-[family-name:var(--font-script,var(--font-heading))] text-xl -rotate-2 border border-foreground shadow-sm">
+            Fast 24-hour Melbourne turnarounds
           </div>
-        </ScrollReveal>
+        </div>
+
       </div>
     </section>
   );

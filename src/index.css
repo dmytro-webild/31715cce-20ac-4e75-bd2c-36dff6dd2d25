@@ -4,181 +4,316 @@
 @import "./styles/animations.css";
 
 :root {
-  /* @colorThemes/lightTheme/neutral */
-  --background: #ffffff;
-  --card: #f5f5f5;
-  --foreground: #171717;
-  --primary-cta: #171717;
+  --primary-cta: #111212;
   --primary-cta-text: #ffffff;
-  --secondary-cta: #f5f5f5;
-  --secondary-cta-text: #171717;
-  --accent: #171717;
-  --background-accent: #171717;
+  --secondary-cta: #36c5f0;
+  --secondary-cta-text: #111212;
+  --background-accent: #e01e5a;
 
-  /* @layout/border-radius/rounded */
-  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #111212;
+  --card: #f2f2f2;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #f5dda1;
+  --muted-foreground: #5c5d5d;
+  --accent: var(--background-accent);
+  --accent-foreground: #ffffff;
+  --deep: #111212;
+  --deep-foreground: #ffffff;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e4;
+  --input: #c6c6c7;
+  --ring: var(--primary-cta);
+  --tint-1: #ecb22e;
+  --tint-2: #f5dda1;
+  --tint-3: #2fbc81;
 
-  /* @layout/content-width/spacious */
-  --width-content-width: clamp(40rem, 67.5vw, 61rem);
+  --font-heading: "Pixelify Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "DM Mono", ui-monospace, Menlo, monospace;
+  --font-script: "Just Me Again Down Here", "Comic Sans MS", cursive;
+  --heading-weight: 700;
+  --heading-tracking: 0em;
+  --heading-leading: 0.9;
+  --text-display: clamp(3.5rem, 1.6rem + 7.8vw, 9.375rem);
+  --text-h1: clamp(2.75rem, 1.6rem + 4.7vw, 6.25rem);
+  --text-h2: clamp(2rem, 1.25rem + 3vw, 4.25rem);
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  --text-body-lg: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  --text-small: 0.875rem;
+  --text-label: clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem);
+  --label-tracking: 0em;
+  --label-case: uppercase;
 
-  /* @utilities/masks */
-  --vw-1_5: 1.35rem;
-  --width-x-padding-mask-fade: 4.5rem;
+  --gutter: clamp(1.25rem, -0.2rem + 5.9vw, 6.25rem);
+  --max-w: 1240px;
+  --container: min(100% - 2 * var(--gutter), var(--max-w));
+  --section-space: clamp(4.5rem, 3.3rem + 4.9vw, 8.125rem);
+  --gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --grid-columns: 12;
 
-  /* @layout/carousel */
-  --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-  --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-  --width-carousel-item-2: calc(var(--width-content-width) / 2 - var(--vw-1_5) / 2);
-  --width-carousel-item-3: calc(var(--width-content-width) / 3 - var(--vw-1_5) / 3 * 2);
-  --width-carousel-item-4: calc(var(--width-content-width) / 4 - var(--vw-1_5) / 4 * 3);
+  --radius: 0.625rem;
+  --radius-card: 1rem;
+  --radius-button: 0rem;
+  --radius-image: 0rem;
 
-  /* @typography/text-sizing/medium */
-  --text-2xs: clamp(0.465rem, 0.62vw, 0.62rem);
-  --text-xs: clamp(0.54rem, 0.72vw, 0.72rem);
-  --text-sm: clamp(0.615rem, 0.82vw, 0.82rem);
-  --text-base: clamp(0.69rem, 0.92vw, 0.92rem);
-  --text-lg: clamp(0.75rem, 1vw, 1rem);
-  --text-xl: clamp(0.825rem, 1.1vw, 1.1rem);
-  --text-2xl: clamp(0.975rem, 1.3vw, 1.3rem);
-  --text-3xl: clamp(1.2rem, 1.6vw, 1.6rem);
-  --text-4xl: clamp(1.5rem, 2vw, 2rem);
-  --text-5xl: clamp(2.025rem, 2.75vw, 2.75rem);
-  --text-6xl: clamp(2.475rem, 3.3vw, 3.3rem);
-  --text-7xl: clamp(3rem, 4vw, 4rem);
-  --text-8xl: clamp(3.5rem, 4.5vw, 4.5rem);
-  --text-9xl: clamp(5.25rem, 7vw, 7rem);
-}
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
+  --dur-fast: 0.3s;
+  --dur-base: 0.7s;
+  --dur-slow: 1.2s;
+  --reveal-distance: 1.5rem;
 
-/* Smaller laptops (< 14" MacBook) */
-@media (max-width: 1440px) and (min-width: 769px) {
-  :root {
-    --width-content-width: 80vw;
-  }
-}
-
-/* @typography/text-sizing/medium (mobile) */
-@media (max-width: 768px) {
-  :root {
-    --text-2xs: 2.5vw;
-    --text-xs: 2.75vw;
-    --text-sm: 3vw;
-    --text-base: 3.25vw;
-    --text-lg: 3.5vw;
-    --text-xl: 4.25vw;
-    --text-2xl: 5vw;
-    --text-3xl: 6vw;
-    --text-4xl: 7vw;
-    --text-5xl: 7.5vw;
-    --text-6xl: 8.5vw;
-    --text-7xl: 10vw;
-    --text-8xl: 12vw;
-    --text-9xl: 14vw;
-    --width-content-width: 85vw;
-    --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
-    --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
-    --width-carousel-item-2: var(--width-content-width);
-    --width-carousel-item-3: var(--width-content-width);
-    --width-carousel-item-4: var(--width-content-width);
-  }
+  --width-content-width: var(--container);
 }
 
 @theme inline {
-  /* Colors */
   --color-background: var(--background);
-  --color-card: var(--card);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-primary-cta: var(--primary-cta);
   --color-primary-cta-text: var(--primary-cta-text);
   --color-secondary-cta: var(--secondary-cta);
   --color-secondary-cta-text: var(--secondary-cta-text);
-  --color-accent: var(--accent);
-  --color-background-accent: var(--background-accent);
 
-  /* Fonts */
-  --font-sans: "Inter Tight", sans-serif;
-  --font-tight: "Inter Tight", sans-serif;
-  --font-mono: monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-label);
 
-  /* Border Radius */
-  --radius: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-
-  /* Width */
-  --width-content-width: var(--width-content-width);
-  --width-carousel-padding: var(--width-carousel-padding);
-  --width-carousel-padding-controls: var(--width-carousel-padding-controls);
-  --width-carousel-item-2: var(--width-carousel-item-2);
-  --width-carousel-item-3: var(--width-carousel-item-3);
-  --width-carousel-item-4: var(--width-carousel-item-4);
-
-  /* Typography */
-  --text-2xs: var(--text-2xs);
-  --text-xs: var(--text-xs);
-  --text-sm: var(--text-sm);
-  --text-base: var(--text-base);
-  --text-lg: var(--text-lg);
-  --text-xl: var(--text-xl);
-  --text-2xl: var(--text-2xl);
-  --text-3xl: var(--text-3xl);
-  --text-4xl: var(--text-4xl);
-  --text-5xl: var(--text-5xl);
-  --text-6xl: var(--text-6xl);
-  --text-7xl: var(--text-7xl);
-  --text-8xl: var(--text-8xl);
-  --text-9xl: var(--text-9xl);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(23, 23, 23, 0.15) rgba(0, 0, 0, 0);
+  border-color: var(--color-border);
+  outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
 }
 
-html {
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 body {
   margin: 0;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: "Inter Tight", sans-serif;
-  position: relative;
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   min-height: 100vh;
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  font-family: "Inter Tight", sans-serif;
+h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: var(--heading-leading);
 }
 
-/* WEBILD_CARD_STYLE */
-/* @cards/subtle */
-.card {
-  background: var(--color-card);
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 6%, transparent);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-foreground) 4%, transparent);
+/* Button & Link Classes */
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-button);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: var(--label-case);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
+    background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1);
 }
 
-/* WEBILD_PRIMARY_BUTTON */
-/* @buttons/primary-button-styles/solid-dark */
+.btn-primary::before,
+.btn-secondary::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  z-index: -1;
+  background: var(--primary);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-base) var(--ease-out);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  background-color: transparent;
+  transition:
+    color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
+    background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1) 0.2s;
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before,
+.btn-primary:focus-visible::before,
+.btn-secondary:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.btn-label {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+}
+
+.btn-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.1875rem;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn-primary:hover .btn-label::after,
+.btn-secondary:hover .btn-label::after,
+.btn-primary:focus-visible .btn-label::after,
+.btn-secondary:focus-visible .btn-label::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.btn-primary::before {
+  background: var(--secondary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  color: var(--secondary-foreground);
+}
+
+.btn-secondary {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--foreground);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  color: var(--primary-foreground);
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--label-tracking);
+  text-transform: var(--label-case);
+  color: var(--foreground);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.3rem;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+
+.btn-link:hover {
+  background-size: 100% 1px;
+}
+
+/* Card Class */
+.card,
+.kit-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: var(--radius-card);
+}
+
 .primary-button {
-  background: linear-gradient(180deg, var(--color-primary-cta) 0%, color-mix(in srgb, var(--color-primary-cta) 70%, black) 100%);
-  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--color-primary-cta-text) 12%, transparent), inset 0 -1px 1px 0 color-mix(in srgb, var(--color-foreground) 40%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--color-primary-cta-text) 6%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--color-foreground) 40%, transparent), 0 4px 8px -1px color-mix(in srgb, var(--color-foreground) 25%, transparent), 0 12px 24px -4px color-mix(in srgb, var(--color-foreground) 20%, transparent), 0 24px 48px -8px color-mix(in srgb, var(--color-foreground) 15%, transparent);
+  composes: btn-primary;
 }
 
-/* WEBILD_SECONDARY_BUTTON */
-/* @buttons/secondary-button-styles/subtle */
 .secondary-button {
-  background: var(--color-secondary-cta);
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-foreground) 4%, transparent);
+  composes: btn-secondary;
+}
+
+.kit-pattern {
+  display: block;
+  position: absolute;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 6.25rem 6.25rem;
+  background-position: center top;
+}
+
+[data-tone="deep"] {
+  --background: var(--deep);
+  --foreground: var(--deep-foreground);
+  --card: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
+  --card-foreground: var(--deep-foreground);
+  --primary: var(--deep-foreground);
+  --primary-foreground: var(--deep);
+  --secondary: color-mix(in srgb, var(--deep-foreground) 10%, var(--deep));
+  --secondary-foreground: var(--deep-foreground);
+  --muted: color-mix(in srgb, var(--deep-foreground) 8%, var(--deep));
+  --muted-foreground: color-mix(in srgb, var(--deep-foreground) 62%, var(--deep));
+  --border: color-mix(in srgb, var(--deep-foreground) 16%, var(--deep));
+  --input: color-mix(in srgb, var(--deep-foreground) 30%, var(--deep));
+  --ring: var(--deep-foreground);
+  background-color: var(--background);
+  color: var(--foreground);
 }
