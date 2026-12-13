@@ -1,14 +1,9 @@
-import { useRef, useEffect } from "react";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
-import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
 import TextAnimation from "@/components/ui/TextAnimation";
+import HeroBackgroundSlot from "@/components/ui/HeroBackgroundSlot";
+import ClippedRowStack, { type ClippedRowStackItem } from "@/components/showcase/ClippedRowStack";
 import { useButtonClick } from "@/hooks/useButtonClick";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface WorkItem {
   title: string;
@@ -51,107 +46,21 @@ const HeroWorkScrollStack = ({
   heroAnimationDelay,
   textAnimation,
 }: HeroWorkScrollStackProps) => {
-  const animationRef = useRef<HTMLDivElement>(null);
-  const placeholderRef = useRef<HTMLDivElement>(null);
-  const card1Ref = useRef<HTMLDivElement>(null);
-  const card2Ref = useRef<HTMLDivElement>(null);
-  const card3Ref = useRef<HTMLDivElement>(null);
   const handlePrimaryClick = useButtonClick(primaryButton.href);
   const handleSecondaryClick = useButtonClick(secondaryButton?.href || "#");
 
-  useEffect(() => {
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-
-    const ctx = gsap.context(() => {
-      const cardRefs = [card1Ref.current, card2Ref.current, card3Ref.current];
-      const placeholder = placeholderRef.current;
-      if (!placeholder) return;
-
-      const placeholderRect = placeholder.getBoundingClientRect();
-      const placeholderCenterY = placeholderRect.top + placeholderRect.height / 2;
-
-      if (isDesktop) {
-        // DESKTOP: Scrub animation tied to scroll position
-        const xOffsets = ["32rem", "14.5rem", "-1.8rem"];
-        const yAdjustments = [0, -48, 0];
-        const rotations = [-5, 0, 5];
-        const scales = [1.35, 1.3, 1.25];
-        const zIndexes = [30, 20, 10];
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: animationRef.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1,
-          },
-        });
-
-        cardRefs.forEach((card, i) => {
-          if (!card) return;
-          const cardRect = card.getBoundingClientRect();
-          const cardCenterY = cardRect.top + cardRect.height / 2;
-          const yOffset = placeholderCenterY - cardCenterY;
-
-          gsap.set(card, {
-            x: xOffsets[i],
-            y: yOffset + yAdjustments[i],
-            rotation: rotations[i],
-            scale: scales[i],
-            zIndex: zIndexes[i],
-            willChange: "transform",
-            force3D: true,
-          });
-
-          tl.to(card, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.4, ease: "none" }, 0);
-          tl.to(card, { zIndex: 1, duration: 0.1, ease: "none" }, 0.3);
-        });
-      } else {
-        // MOBILE: Toggle animation - play/reverse on scroll
-        const xOffsets = ["2.5rem", "0.5rem", "-1rem"];
-        const yAdjustments = [-10, -30, 10];
-        const rotations = [-5, 0, 5];
-        const scales = [0.65, 0.7, 0.75];
-        const zIndexes = [30, 20, 10];
-
-        cardRefs.forEach((card, i) => {
-          if (!card) return;
-          const cardRect = card.getBoundingClientRect();
-          const cardCenterY = cardRect.top + cardRect.height / 2;
-          const yOffset = placeholderCenterY - cardCenterY;
-
-          gsap.set(card, {
-            x: xOffsets[i],
-            y: yOffset + yAdjustments[i],
-            rotation: rotations[i],
-            scale: scales[i],
-            zIndex: zIndexes[i],
-            willChange: "transform",
-            force3D: true,
-          });
-
-          gsap.to(card, {
-            x: 0,
-            y: 0,
-            rotation: 0,
-            scale: 1,
-            duration: 1.2,
-            ease: "power2.inOut",
-            scrollTrigger: {
-              trigger: placeholder,
-              start: "top 35%",
-              toggleActions: "play none none reverse",
-            },
-          });
-        });
-      }
-    }, animationRef);
-
-    return () => ctx.revert();
-  }, []);
+  const stackItems: ClippedRowStackItem[] = items.map((item, idx) => ({
+    label: `0${idx + 1}`,
+    title: item.title,
+    description: item.description,
+    tag: item.tag,
+    metric: item.metric,
+    feature: item.feature,
+    imageSrc: item.imageSrc,
+  }));
 
   return (
-    <div ref={animationRef}>
+    <div>
       <div id="hero" data-section="hero">
         <section aria-label="Hero section" className="relative h-fit md:h-svh pt-30 pb-20 md:py-0 flex items-center overflow-hidden md:overflow-visible">
           <HeroBackgroundSlot />
@@ -213,8 +122,39 @@ const HeroWorkScrollStack = ({
                 </a>
               </motion.div>
 
-              <div ref={placeholderRef} className="w-full md:w-[54%] relative h-80 md:h-96">
-                <div className="absolute inset-0 card rounded-2xl md:hidden" />
+              <div className="w-full md:w-[54%] relative h-80 md:h-96 flex items-center justify-center">
+                <div className="relative w-full max-w-md aspect-4/3 flex items-center justify-center">
+                  {/* Decorative Stack Cards */}
+                  <div className="absolute inset-x-4 top-0 h-48 card rounded-2xl border border-foreground/10 bg-background/40 backdrop-blur-xs shadow-lg transform -rotate-6 transition-transform duration-500 hover:rotate-0 flex flex-col p-5 justify-between">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Landscaping</span>
+                      <span className="text-xs text-foreground/50 font-mono">+240% Enquiries</span>
+                    </div>
+                    <p className="font-bold text-foreground text-lg">Custom Outdoor Living Showcase</p>
+                  </div>
+                  
+                  <div className="absolute inset-x-2 top-6 h-48 card rounded-2xl border border-foreground/10 bg-background/60 backdrop-blur-xs shadow-xl transform rotate-3 transition-transform duration-500 hover:rotate-0 flex flex-col p-5 justify-between">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">Electrical</span>
+                      <span className="text-xs text-foreground/50 font-mono">Top 3 Rank</span>
+                    </div>
+                    <p className="font-bold text-foreground text-lg">High-Conversion Trade Platforms</p>
+                  </div>
+
+                  <div className="relative w-full h-48 card rounded-2xl border border-foreground/15 bg-background shadow-2xl flex flex-col p-6 justify-between transform transition-transform duration-500 hover:scale-[1.02]">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-foreground/10 text-foreground">Car Detailing</span>
+                      </div>
+                      <span className="text-xs font-semibold text-amber-500">★ 5.0 Rating</span>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-foreground text-xl">Interactive Trade Showcases</h3>
+                      <p className="text-sm text-foreground/60 mt-1">Built for local growth and maximum customer trust.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -222,8 +162,8 @@ const HeroWorkScrollStack = ({
       </div>
 
       <div id="work" data-section="work">
-        <section aria-label="Work section" className="py-20 md:pt-0">
-          <div className="flex flex-col gap-8 w-content-width mx-auto">
+        <section aria-label="Work section" className="py-20">
+          <div className="flex flex-col gap-12 w-content-width mx-auto">
             <div className="flex flex-col items-center gap-2">
               <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
                 <p>{sectionTag}</p>
@@ -234,7 +174,7 @@ const HeroWorkScrollStack = ({
                 variant={textAnimation}
                 gradientText={true}
                 tag="h2"
-                className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+                className="md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
               />
 
               <TextAnimation
@@ -246,100 +186,10 @@ const HeroWorkScrollStack = ({
               />
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {items.map((item, index) => {
-                const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : index === 2 ? card3Ref : null;
-                return (
-                  <div key={item.title} className="flex flex-col gap-3 group">
-                    <div
-                      ref={cardRef}
-                      className="aspect-16/10 rounded-2xl shadow-xl relative card p-2 xl:p-2.5 transition-colors duration-300 group-hover:shadow-2xl"
-                    >
-                      <div className="w-full h-full aspect-16/10 rounded-xl overflow-hidden relative border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card p-3.5 flex flex-col justify-between group-hover:border-foreground/20 transition-colors">
-                        {item.imageSrc ? (
-                          <>
-                            <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
-                            <span className="absolute bottom-2 left-2 px-3 py-1 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
-                              {item.tag}
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            {/* Background decorative grid pattern */}
-                            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-foreground)_0.06,transparent_60%)] opacity-30 pointer-events-none" />
-
-                            {/* Card Header */}
-                            <div className="flex items-center justify-between gap-2 z-10">
-                              <div className="flex items-center gap-1.5">
-                                <span className="px-2.5 py-0.5 text-xs font-bold text-foreground rounded-full bg-card border border-foreground/15 shadow-xs">
-                                  {item.tag}
-                                </span>
-                                {item.location && (
-                                  <span className="text-[11px] font-medium text-foreground/50 hidden sm:inline">
-                                    {item.location}
-                                  </span>
-                                )}
-                              </div>
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/40">
-                                Project Showcase
-                              </span>
-                            </div>
-
-                            {/* Embedded Mini Dashboard Component */}
-                            <div className="my-1 z-10 flex flex-col justify-center">
-                              <div className="card rounded-lg p-2.5 border border-foreground/10 bg-background/80 backdrop-blur-xs space-y-1.5 shadow-sm group-hover:border-foreground/20 transition-colors">
-                                <div className="flex items-center justify-between border-b border-foreground/10 pb-1.5 gap-2">
-                                  <div className="flex items-center gap-1.5 min-w-0">
-                                    <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                                    <span className="text-xs font-bold text-foreground truncate">
-                                      {item.title}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded shrink-0">
-                                    <span>★ 5.0</span>
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center justify-between text-xs pt-0.5 gap-1.5">
-                                  {item.metric && (
-                                    <span className="font-extrabold text-foreground bg-foreground/10 px-2 py-0.5 rounded text-[10px] whitespace-nowrap">
-                                      {item.metric}
-                                    </span>
-                                  )}
-                                  {item.feature && (
-                                    <span className="text-[10px] font-medium text-foreground/60 border border-foreground/15 px-2 py-0.5 rounded-full truncate">
-                                      {item.feature}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Card Footer */}
-                            <div className="flex items-end justify-between z-10">
-                              <p className="text-sm font-black text-foreground/20 uppercase tracking-widest truncate">
-                                {item.tag}
-                              </p>
-                              <div className="flex items-center gap-1 text-[10px] text-foreground/50 font-mono">
-                                <span className="hidden xs:inline">VERIFIED</span>
-                                <div className="size-1.5 rounded-full bg-emerald-500" />
-                              </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    <div className="px-1 space-y-0.5">
-                      <p className="text-base font-bold text-foreground leading-snug">{item.title}</p>
-                      <p className="text-sm text-foreground/60 leading-snug">{item.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ClippedRowStack items={stackItems} />
 
             {secondaryButton && (
-              <div className="flex justify-center">
+              <div className="flex justify-center pt-4">
                 <a
                   href={secondaryButton.href}
                   onClick={handleSecondaryClick}
