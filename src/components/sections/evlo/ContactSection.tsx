@@ -13,8 +13,8 @@ export default function ContactSection() {
     <section id="contact" data-section="contact" data-tone="deep" className="bg-[#121211] text-white py-24 md:py-32 relative overflow-hidden">
       
       {/* Orange Radial Glow Background */}
-      <div className="absolute top-0 right-0 size-96 sm:size-[500px] bg-[#FF5A1F] opacity-20 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-0 size-80 bg-[#FF5A1F] opacity-10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 size-96 sm:size-[500px] bg-[#1F5BFF] opacity-20 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 size-80 bg-[#1F5BFF] opacity-10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="w-[var(--container)] mx-auto px-4 md:px-0 relative z-10">
         
@@ -27,9 +27,9 @@ export default function ContactSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={spring}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#FF5A1F]"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#1F5BFF]"
             >
-              <Sparkles className="size-3.5 text-[#FF5A1F]" />
+              <Sparkles className="size-3.5 text-[#1F5BFF]" />
               <span>100% Free & Zero Obligation</span>
             </motion.div>
 
@@ -58,10 +58,10 @@ export default function ContactSection() {
             >
               <a
                 href="mailto:admin@evlodigital.com"
-                className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-[#FF5A1F] hover:text-[#FF5A1F] transition-all duration-300"
+                className="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-[#1F5BFF] hover:text-[#1F5BFF] transition-all duration-300"
               >
-                <div className="size-8 rounded-xl bg-[#FF5A1F]/20 flex items-center justify-center">
-                  <Mail className="size-4 text-[#FF5A1F]" />
+                <div className="size-8 rounded-xl bg-[#1F5BFF]/20 flex items-center justify-center">
+                  <Mail className="size-4 text-[#1F5BFF]" />
                 </div>
                 <span>admin@evlodigital.com</span>
               </a>
@@ -77,8 +77,8 @@ export default function ContactSection() {
             className="lg:col-span-7 bg-[#1C1C1A] rounded-[28px] p-8 md:p-10 border border-white/10 shadow-2xl space-y-6"
           >
             {form.sent ? (
-              <div className="p-8 rounded-2xl bg-[#FF5A1F]/15 border border-[#FF5A1F]/40 text-center space-y-4">
-                <div className="size-16 rounded-full bg-[#FF5A1F] text-white flex items-center justify-center mx-auto">
+              <div className="p-8 rounded-2xl bg-[#1F5BFF]/15 border border-[#1F5BFF]/40 text-center space-y-4">
+                <div className="size-16 rounded-full bg-[#1F5BFF] text-white flex items-center justify-center mx-auto">
                   <CheckCircle2 className="size-8" />
                 </div>
                 <h3 className="text-2xl font-extrabold text-white">Mock-Up Request Received!</h3>
@@ -101,7 +101,7 @@ export default function ContactSection() {
                       name="name"
                       required
                       placeholder="e.g. Mark Vance"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium"
                     />
                   </div>
 
@@ -115,7 +115,7 @@ export default function ContactSection() {
                       name="business"
                       required
                       placeholder="e.g. Vance Electrical"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium"
                     />
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function ContactSection() {
                       name="phone"
                       required
                       placeholder="e.g. 0400 000 000"
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium"
                     />
                   </div>
 
@@ -145,7 +145,7 @@ export default function ContactSection() {
                       name="email"
                       required
                       placeholder="e.g. "
-                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium"
+                      className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium"
                     />
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export default function ContactSection() {
                   <select
                     name="trade"
                     required
-                    className="w-full px-4 py-3.5 rounded-2xl bg-[#222220] border border-white/15 text-white focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-[#222220] border border-white/15 text-white focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium"
                   >
                     <option value="">Select your trade category...</option>
                     <option value="Landscaping">Landscaping & Garden Design</option>
@@ -180,7 +180,7 @@ export default function ContactSection() {
                     name="message"
                     rows={3}
                     placeholder="Do you have an existing site or social media page? Tell us your primary service suburbs..."
-                    className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#FF5A1F] transition-colors text-sm font-medium resize-none"
+                    className="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:outline-none focus:border-[#1F5BFF] transition-colors text-sm font-medium resize-none"
                   />
                 </div>
 
@@ -196,7 +196,7 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={form.sending}
-                    className="w-full h-12 px-8 rounded-full bg-[#FF5A1F] hover:bg-white text-white hover:text-[#121211] font-bold text-base transition-all duration-300 shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
+                    className="w-full h-12 px-8 rounded-full bg-[#1F5BFF] hover:bg-white text-white hover:text-[#121211] font-bold text-base transition-all duration-300 shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     <span>{form.sending ? "Sending Request..." : "Get a Free Mock-Up"}</span>
                     <Sparkles className="size-4 text-white group-hover:text-[#121211] transition-colors" />

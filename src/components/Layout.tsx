@@ -29,11 +29,11 @@ export default function Layout() {
       <header data-section="navbar" className="fixed z-50 top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl">
         <div className="flex items-center justify-between px-5 py-3 rounded-full backdrop-blur-md bg-white/85 border border-[#121211]/10 shadow-lg shadow-black/5 transition-all duration-300">
           <a href="#hero" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-lg tracking-tight group">
-            <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm group-hover:bg-[#FF5A1F] transition-colors duration-300">
+            <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm group-hover:bg-[#1F5BFF] transition-colors duration-300">
               E
             </span>
             <span className="font-extrabold tracking-tight text-lg text-[#121211]">
-              Evlo <span className="text-[#FF5A1F]">Digital</span>
+              Evlo <span className="text-[#1F5BFF]">Digital</span>
             </span>
           </a>
 
@@ -43,7 +43,7 @@ export default function Layout() {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-sm font-semibold text-[#121211]/80 hover:text-[#FF5A1F] transition-colors duration-200"
+                className="text-sm font-semibold text-[#121211]/80 hover:text-[#1F5BFF] transition-colors duration-200"
               >
                 {item.name}
               </a>
@@ -73,10 +73,10 @@ export default function Layout() {
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between py-2 border-b border-[#121211]/5 text-base font-semibold text-[#121211] hover:text-[#FF5A1F]"
+                className="flex items-center justify-between py-2 border-b border-[#121211]/5 text-base font-semibold text-[#121211] hover:text-[#1F5BFF]"
               >
                 <span>{item.name}</span>
-                <ArrowUpRight className="size-4 text-[#FF5A1F]" />
+                <ArrowUpRight className="size-4 text-[#1F5BFF]" />
               </a>
             ))}
             <div className="pt-2">
@@ -99,7 +99,7 @@ export default function Layout() {
             {/* Brand Column */}
             <div className="md:col-span-2 space-y-4">
               <a href="#hero" className="flex items-center gap-2.5 text-white font-extrabold text-xl">
-                <span className="flex items-center justify-center size-9 rounded-full bg-[#FF5A1F] text-white font-black text-sm">
+                <span className="flex items-center justify-center size-9 rounded-full bg-[#1F5BFF] text-white font-black text-sm">
                   E
                 </span>
                 <span className="font-extrabold tracking-tight">Evlo Digital</span>
@@ -109,15 +109,15 @@ export default function Layout() {
               </p>
               <div className="flex flex-col gap-2 pt-2 text-xs text-white/70">
                 <span className="flex items-center gap-2">
-                  <MapPin className="size-3.5 text-[#FF5A1F] shrink-0" />
+                  <MapPin className="size-3.5 text-[#1F5BFF] shrink-0" />
                   Melbourne, Victoria, Australia
                 </span>
                 <span className="flex items-center gap-2">
-                  <Mail className="size-3.5 text-[#FF5A1F] shrink-0" />
-                  <a href="mailto:admin@evlodigital.com" className="hover:text-[#FF5A1F] transition-colors">admin@evlodigital.com</a>
+                  <Mail className="size-3.5 text-[#1F5BFF] shrink-0" />
+                  <a href="mailto:admin@evlodigital.com" className="hover:text-[#1F5BFF] transition-colors">admin@evlodigital.com</a>
                 </span>
                 <span className="flex items-center gap-2">
-                  <ShieldCheck className="size-3.5 text-[#FF5A1F] shrink-0" />
+                  <ShieldCheck className="size-3.5 text-[#1F5BFF] shrink-0" />
                   ABN 74 576 360 949
                 </span>
               </div>
@@ -127,11 +127,11 @@ export default function Layout() {
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Navigation</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><a href="#hero" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Home</a></li>
-                <li><a href="#services" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Services</a></li>
-                <li><a href="#work" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Our Work</a></li>
-                <li><a href="#about" className="text-white/80 hover:text-[#FF5A1F] transition-colors">About</a></li>
-                <li><a href="#contact" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Contact</a></li>
+                <li><a href="#hero" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
+                <li><a href="#services" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
+                <li><a href="#work" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Our Work</a></li>
+                <li><a href="#about" className="text-white/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
+                <li><a href="#contact" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
               </ul>
             </div>
 
@@ -139,8 +139,8 @@ export default function Layout() {
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Legal</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><Link to="/privacy" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Terms of Service</Link></li>
+                <li><Link to="/privacy" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Terms of Service</Link></li>
               </ul>
               <div className="mt-6 pt-4 border-t border-white/10">
                 <p className="text-xs text-white/50 leading-relaxed italic">

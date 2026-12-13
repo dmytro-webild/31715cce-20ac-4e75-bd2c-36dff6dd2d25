@@ -76,12 +76,12 @@ export default function HowItWorksSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...spring, delay: idx * 0.1 }}
-                className="bg-white rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-6 shadow-xs hover:shadow-xl hover:border-[#FF5A1F]/30 transition-all duration-300"
+                className="bg-white rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-6 shadow-xs hover:shadow-xl hover:border-[#1F5BFF]/30 transition-all duration-300"
               >
                 <div className="space-y-4">
                   
                   {/* Orange Numbered Circle */}
-                  <div className="size-12 rounded-full bg-[#FF5A1F] text-white font-extrabold text-xl flex items-center justify-center shadow-md shrink-0">
+                  <div className="size-12 rounded-full bg-[#1F5BFF] text-white font-extrabold text-xl flex items-center justify-center shadow-md shrink-0">
                     {step.num}
                   </div>
 

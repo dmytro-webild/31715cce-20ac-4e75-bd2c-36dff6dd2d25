@@ -31,7 +31,7 @@ export default function HomePage() {
       {/* 8) FAQ (light grey background) */}
       <FaqSection />
 
-      {/* 9) CONTACT (black with orange glow) */}
+      {/* 9) CONTACT (black with electric blue glow) */}
       <ContactSection />
     </div>
   );

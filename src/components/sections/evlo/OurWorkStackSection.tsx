@@ -77,7 +77,7 @@ export default function OurWorkStackSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={spring}
-            className="inline-block bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 text-[#FF5A1F] font-semibold text-xs px-4 py-2 rounded-full"
+            className="inline-block bg-[#1F5BFF]/10 border border-[#1F5BFF]/30 text-[#1F5BFF] font-semibold text-xs px-4 py-2 rounded-full"
           >
             Concept designs showing the style we build for each trade. Not client projects.
           </motion.div>
@@ -187,13 +187,13 @@ export default function OurWorkStackSection() {
                   <div className="grid grid-cols-2 gap-2 text-[11px]">
                     <div className="p-2.5 rounded-lg bg-[#F7F7F6] border border-black/5 space-y-1">
                       <div className="font-bold text-[#121211] flex items-center gap-1">
-                        <Phone className="size-3 text-[#FF5A1F]" /> 1-Tap Booking
+                        <Phone className="size-3 text-[#1F5BFF]" /> 1-Tap Booking
                       </div>
                       <div className="text-[10px] text-[#121211]/60">Direct SMS & Call actions</div>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#F7F7F6] border border-black/5 space-y-1">
                       <div className="font-bold text-[#121211] flex items-center gap-1">
-                        <Calculator className="size-3 text-[#FF5A1F]" /> Quote Estimator
+                        <Calculator className="size-3 text-[#1F5BFF]" /> Quote Estimator
                       </div>
                       <div className="text-[10px] text-[#121211]/60">Instant price estimate</div>
                     </div>

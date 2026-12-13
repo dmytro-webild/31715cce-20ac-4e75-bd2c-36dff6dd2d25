@@ -91,14 +91,14 @@ export default function FaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggle(idx)}
-                  className="w-full p-6 md:p-8 text-left flex items-center justify-between gap-4 font-extrabold text-xl text-[#121211] hover:text-[#FF5A1F] transition-colors cursor-pointer"
+                  className="w-full p-6 md:p-8 text-left flex items-center justify-between gap-4 font-extrabold text-xl text-[#121211] hover:text-[#1F5BFF] transition-colors cursor-pointer"
                 >
                   <span className="text-lg md:text-xl">{faq.q}</span>
                   <Plus
                     aria-hidden="true"
                     strokeWidth={1.5}
                     className={`size-6 shrink-0 text-[#121211]/60 transition-transform duration-300 ${
-                      isOpen ? "rotate-45 text-[#FF5A1F]" : ""
+                      isOpen ? "rotate-45 text-[#1F5BFF]" : ""
                     }`}
                   />
                 </button>
