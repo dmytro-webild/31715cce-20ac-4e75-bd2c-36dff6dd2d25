@@ -42,7 +42,7 @@ export interface StyleContextValue {
 }
 
 export const DEFAULT_STYLE_VALUE: StyleContextValue = {
-  buttonVariant: "default",
+  buttonVariant: "expand",
   siteBackground: "none",
   heroBackground: "none",
 };

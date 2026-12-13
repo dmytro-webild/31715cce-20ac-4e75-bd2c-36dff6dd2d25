@@ -1,193 +1,200 @@
-import { motion } from "motion/react";
-import { StyleProvider } from "@/components/ui/StyleProvider";
-import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
-import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
 import HeroWorkScrollStack from "@/components/sections/hero/HeroWorkScrollStack";
+import TestimonialTrustCard from "@/components/sections/testimonial/TestimonialTrustCard";
 import AboutTestimonialParallax from "@/components/sections/about/AboutTestimonialParallax";
 import FeaturesBentoGridCta from "@/components/sections/features/FeaturesBentoGridCta";
 import FaqTabbedAccordion from "@/components/sections/faq/FaqTabbedAccordion";
 import ContactSplitFormParallax from "@/components/sections/contact/ContactSplitFormParallax";
-import LoaderReveal from "@/components/ui/LoaderReveal";
-import CornerGlowBackground from "@/components/ui/CornerGlowBackground";
 
 export default function HomePage() {
   return (
-<StyleProvider siteBackground="none" heroBackground="none" buttonVariant="stagger">
-        <LoaderReveal
-          imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
-          title="Joseph Alexander"
-        />
+    <div className="space-y-0">
+      {/* 1. Hero Work Scroll Stack */}
+      <HeroWorkScrollStack
+        tag="Websites & Google for Local Businesses"
+        title="Evolve your business"
+        titleHighlight="online"
+        description="We build professional websites and sort your Google profile, so local customers can find you, trust you and contact you."
+        descriptionMuted="Built for Melbourne local businesses. No jargon. No complicated process."
+        primaryButton={{
+          text: "Get a Free Mock-Up",
+          href: "/contact",
+          avatarSrc: "photo://melbourne local business owner portrait",
+          avatarLabel: "VIC"
+        }}
+        secondaryButton={{
+          text: "See Our Work",
+          href: "/our-work"
+        }}
+        sectionTag="Trust Points & Proof"
+        sectionTitle="Melbourne Based. Websites Built for Local Businesses."
+        sectionDescription="Google Profile sorted & ongoing care included so you can focus on running your business."
+        items={[
+          {
+            title: "Apex Landscaping",
+            description: "Brighton & Bayside Melbourne. +240% Google Map Enquiries with art-directed shoots and instant quote estimator.",
+            imageSrc: "photo://beautiful Melbourne landscape gardening and outdoor deck project",
+            tag: "Landscaping"
+          },
+          {
+            title: "Bayside Electrical",
+            description: "South East Melbourne. Top 3 Google Map Pack with 1-tap call button and suburb landing pages.",
+            imageSrc: "photo://professional electrician working on high end modern home installation",
+            tag: "Electricians"
+          },
+          {
+            title: "Precision Detailing",
+            description: "Richmond VIC. 35+ monthly web leads with user-centered ceramic coating package gallery.",
+            imageSrc: "photo://luxury car detailing and ceramic coating shine in modern garage",
+            tag: "Car Detailers"
+          }
+        ]}
+        textAnimation="fade"
+      />
 
-        <SiteBackgroundSlot />
-        <CornerGlowBackground position="fixed" />
+      {/* 2. Testimonial / Problem Trust Card */}
+      <TestimonialTrustCard
+        quote="“Word of mouth has a ceiling. Marketing doesn’t.”"
+        rating={5}
+        author="Word of mouth is a great way to grow, but relying on it alone limits how many people can find your business. Without a website, customers searching on Google have nowhere to see your work, learn about your services or easily contact you."
+        avatars={[
+          { name: "Tradies & Builders", imageSrc: "photo://melbourne tradie carpenter at job site" },
+          { name: "Landscapers", imageSrc: "photo://melbourne landscaper working outdoors" },
+          { name: "Electricians", imageSrc: "photo://melbourne electrician safety vest" },
+          { name: "Plumbers", imageSrc: "photo://melbourne plumber technician portrait" },
+          { name: "Detailers", imageSrc: "photo://melbourne car detailer portrait" }
+        ]}
+        textAnimation="fade"
+      />
 
-        <motion.div
-          initial={{ y: -100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 4.5, ease: [0.22, 1, 0.36, 1] }}
-        >
-          
-        </motion.div>
+      {/* 3. About / Target Customers Parallax */}
+      <AboutTestimonialParallax
+        tag="Target Customers"
+        quote="Made for Melbourne Tradies, Landscapers, Electricians, Plumbers & Car Detailers"
+        author="Evlo Digital"
+        role="Melbourne, Victoria (ABN 74 576 360 949)"
+        imageSrc="photo://art directed photography shoot of a professional Melbourne trade worker on location"
+        socialLinks={[
+          { label: "Tradies", icon: "wrench", href: "/contact" },
+          { label: "Landscapers", icon: "check-circle", href: "/contact" },
+          { label: "Electricians", icon: "zap", href: "/contact" },
+          { label: "Plumbers", icon: "wrench", href: "/contact" },
+          { label: "Detailers", icon: "star", href: "/contact" }
+        ]}
+        textAnimation="fade"
+      />
 
-        <HeroWorkScrollStack
-          textAnimation="fade"
-          heroAnimationDelay={4}
-          tag="1 spot left this month"
-          title="Design that"
-          titleHighlight="commands attention."
-          description="Design engineered for performance, not just aesthetics."
-          descriptionMuted="I craft every visual touchpoint your brand needs to capture attention and convert it into revenue."
-          primaryButton={{
-            text: "Book a call with me",
-            href: "#contact",
-            avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-            avatarLabel: "You",
-          }}
-          sectionTag="Selected Work"
-          sectionTitle="Projects That Speak for Themselves"
-          sectionDescription="A curated selection of design work that drove real business results for ambitious brands."
-          items={[
-            {
-              title: "HydroFlow Product Launch",
-              description: "Beverage brand shoot. Every frame engineered to sell.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-1.webp",
-              tag: "Product Shot",
-            },
-            {
-              title: "Webild Athlete Campaign",
-              description: "Sports tech shoot. Wearables captured in raw motion.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-2.webp",
-              tag: "Photography",
-            },
-            {
-              title: "Maru Residence",
-              description: "Architectural interior shoot. Minimal compositions.",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/screen-3.webp",
-              tag: "Interior Design",
-            },
-          ]}
-          secondaryButton={{ text: "View all my projects", href: "#" }}
-        />
+      {/* 4. Features Bento Grid CTA */}
+      <FeaturesBentoGridCta
+        tag="Services Built for Local Growth"
+        title="Art-Directed Shoots & User-Centered Interfaces"
+        description="Everything your trade or local business needs to establish a strong online presence, build instant customer trust, and win consistent jobs."
+        features={[
+          {
+            title: "Art-Directed Photography & Shoots",
+            description: "High-impact visual shoots of your real work, crew, equipment, and finished job sites. Custom imagery builds immediate trust so you stand out from generic stock photos.",
+            imageSrc: "photo://art directed photography shoot of a professional Melbourne trade worker on location"
+          },
+          {
+            title: "User-Centered Interfaces & Web Design",
+            description: "Custom-built, fast-loading websites engineered around local customer behavior. Clear call-to-actions, effortless mobile navigation, and seamless quote request forms.",
+            imageSrc: "photo://modern user centered interface web design on laptop and smartphone"
+          },
+          {
+            title: "Google Business Profile Setup & Care",
+            description: "We setup, verify, and continuously optimize your Google Business Profile so local homeowners searching on Google Maps find your business first.",
+            imageSrc: "photo://google maps business profile search result on mobile phone"
+          },
+          {
+            title: "Melbourne Suburbs Local SEO",
+            description: "Targeted local search optimization designed for Melbourne trade & service keywords so you rank in your primary service areas.",
+            imageSrc: "photo://melbourne city skyline with modern digital icons"
+          }
+        ]}
+        ctaButton={{
+          text: "Explore All Services",
+          href: "/services"
+        }}
+        textAnimation="fade"
+      />
 
-        <TestimonialTrustCard
-          textAnimation="fade"
-          quote="Working with Joseph felt like having a seasoned design partner who truly understood our vision for KYMA and brought it to life in ways we hadn't even imagined."
-          rating={5}
-          author="Thomas Weber — Co-founder of KYMA"
-          avatars={[
-            { name: "Thomas Weber", imageSrc: "https://randomuser.me/api/portraits/men/75.jpg" },
-          ]}
-        />
+      {/* 5. FAQ Tabbed Accordion */}
+      <FaqTabbedAccordion
+        tag="FAQ"
+        title="Frequently Asked Questions"
+        description="Got questions about our website builds, Google Business Profile care, or free mockup process? We have simple answers."
+        categories={[
+          {
+            name: "Free Mock-Up",
+            items: [
+              {
+                question: "How does the free mockup work?",
+                answer: "Tell us a bit about your business, trade, and service areas. We design a visual mobile and desktop website preview for free, with no obligation to purchase."
+              },
+              {
+                question: "Are there any hidden fees?",
+                answer: "No hidden fees. We provide simple, transparent pricing for site creation and ongoing care with no long-term lock-in."
+              }
+            ]
+          },
+          {
+            name: "Websites & Care",
+            items: [
+              {
+                question: "What is included in ongoing care?",
+                answer: "Fast Australian cloud hosting, SSL security, daily backups, and regular content & photo updates whenever you need them."
+              },
+              {
+                question: "Do I need to supply my own photos?",
+                answer: "We offer art-directed photography shoots on location in Melbourne, so you don't need stock photos or low-quality phone snapshots."
+              }
+            ]
+          },
+          {
+            name: "Google Profile",
+            items: [
+              {
+                question: "How do you help with Google Maps?",
+                answer: "We set up, verify, and optimize your Google Business Profile for Melbourne service suburbs so nearby customers find you when searching for local trades."
+              }
+            ]
+          }
+        ]}
+        cta={{
+          name: "Evlo Digital",
+          role: "Melbourne VIC",
+          buttonText: "Get a Free Mock-Up",
+          buttonHref: "/contact",
+          imageSrc: "photo://friendly website designer working with client in melbourne office"
+        }}
+        textAnimation="fade"
+      />
 
-        <div id="about" data-section="about">
-          <AboutTestimonialParallax
-            textAnimation="fade"
-            tag="About"
-            quote="I don't design to decorate — I design to solve. Sharp, intentional work that moves brands forward."
-            author="Joseph Alexander"
-            role="Independent Designer"
-            imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp"
-            socialLinks={[
-              { icon: "Twitter", label: "Twitter", href: "#" },
-              { icon: "Linkedin", label: "LinkedIn", href: "#" },
-              { icon: "Instagram", label: "Instagram", href: "#" },
-            ]}
-          />
-        </div>
-
-        <div id="services" data-section="services">
-          <FeaturesBentoGridCta
-            textAnimation="fade"
-            tag="Services"
-            title="What I Bring to the Table"
-            description="End-to-end creative services designed to make your brand impossible to ignore — from the first frame to the final pixel."
-            features={[
-              { title: "Photography", description: "Art-directed shoots that capture your brand's personality. Every image is color-graded and built to stop the scroll.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/photography.webp" },
-              { title: "Product Design", description: "User-centered interfaces for apps and SaaS products. From wireframe to pixel-perfect UI — intuitive experiences that keep users coming back.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/product-design.webp" },
-              { title: "Website", description: "Conversion-focused websites that look sharp and perform. Clean layouts, strategic CTAs, and responsive design that turns traffic into revenue.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/website.webp" },
-              { title: "Videos", description: "Brand films and product videos engineered for engagement. Story-driven visuals that convert viewers into customers.", imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/videos.webp" },
-            ]}
-            ctaButton={{
-              text: "Book a call with me",
-              href: "#contact",
-              avatarSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-              avatarLabel: "You",
-            }}
-          />
-        </div>
-
-        <FaqTabbedAccordion
-          textAnimation="fade"
-          tag="FAQ"
-          title="Frequently Asked Questions"
-          description="Everything you need to know before we start working together."
-          categories={[
-            {
-              name: "General",
-              items: [
-                { question: "What type of clients do you work with?", answer: "I work with ambitious brands, startups, and established businesses that value premium creative work. Whether you're launching a new product or refreshing your brand identity, I bring the same level of craft and attention to detail." },
-                { question: "What's your availability like?", answer: "I typically take on 2–3 projects at a time to ensure each client gets my full attention. Reach out to check my current availability — I'm happy to discuss timelines." },
-                { question: "Do you work remotely or on-site?", answer: "Primarily remote, but I'm open to on-site work for shoots, workshops, or strategy sessions depending on the project scope and location." },
-                { question: "Can I see more examples of your work?", answer: "Absolutely. The projects on this site are a curated selection. I'm happy to share additional case studies relevant to your industry during our initial call." },
-              ],
-            },
-            {
-              name: "Pricing",
-              items: [
-                { question: "How do you structure your pricing?", answer: "I offer project-based pricing tailored to scope and deliverables. Every engagement starts with a discovery call so I can provide an accurate, transparent quote — no surprises." },
-                { question: "Do you require a deposit?", answer: "Yes, I require a 50% deposit to secure your spot and begin work. The remaining balance is due upon delivery of final assets." },
-                { question: "Do you offer retainer packages?", answer: "I do. For clients with ongoing creative needs, monthly retainers offer priority access, discounted rates, and faster turnaround times." },
-                { question: "What's included in a typical project quote?", answer: "Quotes include all creative direction, production, editing, and delivery of final files. Revisions are built in — I want you to be thrilled with the result." },
-              ],
-            },
-            {
-              name: "Process",
-              items: [
-                { question: "What does your process look like?", answer: "Discovery call → Creative brief → Concept development → Production → Review & refinement → Final delivery. I keep you in the loop at every stage with clear timelines and checkpoints." },
-                { question: "How long does a typical project take?", answer: "Most projects wrap within 2–4 weeks depending on complexity. Larger campaigns or multi-deliverable projects may extend further, and I'll set expectations upfront." },
-                { question: "How many revisions are included?", answer: "Two rounds of revisions are standard. In practice, my clients rarely need more than one — I invest heavily in understanding your vision before production begins." },
-                { question: "What do you need from me to get started?", answer: "A brief overview of your brand, goals, and any existing assets or references. I'll guide you through the rest during our kickoff call." },
-              ],
-            },
-            {
-              name: "Results",
-              items: [
-                { question: "What kind of results can I expect?", answer: "My work is designed to drive measurable outcomes — higher engagement, increased conversions, and a brand presence that commands attention. I'll share relevant case studies during our call." },
-                { question: "Do you track performance metrics?", answer: "While I focus on the creative, I design everything with performance in mind. I'm happy to collaborate with your marketing team to align on KPIs and measure impact." },
-                { question: "Can you share client testimonials?", answer: "Yes — I have testimonials and references available. Many of my clients see 2–3x improvements in engagement after implementing new creative assets." },
-                { question: "What makes your work different?", answer: "I combine strategic thinking with high-end execution. Every project is approached as a partnership — I'm invested in your success, not just delivering files." },
-              ],
-            },
-          ]}
-          cta={{
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/creative-portfolio/avatar.webp",
-            name: "More questions? Reach out anytime.",
-            role: "joseph@alexandercreative.com",
-            buttonText: "Book a call",
-            buttonHref: "#contact",
-          }}
-        />
-
-        <div id="contact" data-section="contact">
-          <ContactSplitFormParallax
-            textAnimation="fade"
-            tag="Get in Touch"
-            title="Let's Build"
-            description="Have a project in mind? Drop me a message and I'll get back to you within 24 hours."
-            inputs={[
-              { name: "name", type: "text", placeholder: "Your name", required: true },
-              { name: "email", type: "email", placeholder: "Your email", required: true }
-            ]}
-            textarea={{ name: "message", placeholder: "Tell me about your project...", rows: 5, required: true }}
-            buttonText="Send Message"
-            imageSrc="https://storage.googleapis.com/webild/default/templates/creative-portfolio/contact.webp"
-            ctaLinks={[
-              { icon: "Video", label: "Book a Call", href: "#" },
-            ]}
-          />
-        </div>
-
-        
-      </StyleProvider>
+      {/* 6. Contact Split Form Parallax */}
+      <ContactSplitFormParallax
+        tag="100% Free & No Obligation"
+        title="Get Your Free Website Mock-Up"
+        description="Tell us a little bit about your local business. We will design a custom visual mockup of what your new site could look like on mobile & desktop — completely free."
+        inputs={[
+          { name: "name", type: "text", placeholder: "Your Name", required: true },
+          { name: "businessName", type: "text", placeholder: "Business Name", required: true },
+          { name: "tradeIndustry", type: "text", placeholder: "Trade / Industry (e.g. Plumber)", required: true },
+          { name: "phone", type: "tel", placeholder: "Phone Number", required: true },
+          { name: "email", type: "email", placeholder: "Email Address", required: true }
+        ]}
+        textarea={{
+          name: "details",
+          placeholder: "Do you have an existing website or social page? Tell us about your service suburbs...",
+          rows: 3,
+          required: false
+        }}
+        buttonText="Request Free Mock-Up"
+        imageSrc="photo://friendly website designer working with client in melbourne office"
+        ctaLinks={[
+          { label: "admin@evlodigital.com", icon: "mail", href: "mailto:admin@evlodigital.com" },
+          { label: "Melbourne, VIC", icon: "map-pin", href: "/contact" }
+        ]}
+        textAnimation="fade"
+      />
+    </div>
   );
 }

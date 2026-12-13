@@ -17,7 +17,7 @@ interface StyleProviderProps {
 }
 
 export function StyleProvider({
-  buttonVariant = "default",
+  buttonVariant = "expand",
   siteBackground = "none",
   heroBackground = "none",
   children,

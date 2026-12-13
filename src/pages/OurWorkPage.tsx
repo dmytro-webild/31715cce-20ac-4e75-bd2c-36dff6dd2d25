@@ -1,0 +1,143 @@
+import Button from "@/components/ui/Button";
+import { TrendingUp, CheckCircle } from "lucide-react";
+
+export default function OurWorkPage() {
+  const projects = [
+    {
+      title: "Apex Landscaping & Outdoor Living",
+      location: "Brighton & Bayside Melbourne",
+      category: "Landscaping & Garden Design",
+      challenge: "Relying purely on Instagram DMs and word of mouth. Quotes were disorganized and high-value Melbourne homeowners were hard to capture.",
+      solution: "Art-directed shoot of completed paving, timber decking, and garden transformations, combined with a user-centered instant project cost calculator.",
+      results: [
+        "+240% increase in Google Map enquiries",
+        "Average project lead value doubled",
+        "#1 Google ranking for 'Bayside Landscaping'"
+      ],
+      imageSrc: "photo://luxury Melbourne landscape garden design with stone paving and fire pit"
+    },
+    {
+      title: "Bayside Electrical & Solar Solutions",
+      category: "Electricians & Solar Installers",
+      location: "Cheltenham & South East Melbourne",
+      challenge: "No website. Competitors were winning all local Google searches for emergency switchboard upgrades and EV charger installations.",
+      solution: "High-speed mobile website with 1-tap call button, Google Profile verification, and suburb landing pages covering 14 South East Melbourne suburbs.",
+      results: [
+        "From 0 to 45+ organic monthly job calls",
+        "Top 3 Google Map Pack in service area",
+        "Streamlined online booking system"
+      ],
+      imageSrc: "photo://electrician installing high tech smart home switchboard in modern melbourne home"
+    },
+    {
+      title: "Precision Auto Detailers & Paint Protection",
+      category: "Car Detailers & Ceramic Coating",
+      location: "Richmond & Inner East Melbourne",
+      challenge: "Word of mouth reached a plateau. Hard to demonstrate why premium ceramic coating packages were worth 3x cheap car washes.",
+      solution: "Visual photography shoot capturing glossy paint reflections, user-centered package breakdown, and direct online slot booking.",
+      results: [
+        "Booked out 3 weeks in advance",
+        "+180% growth in high-end ceramic packages",
+        "Professional brand presence trusted by luxury car owners"
+      ],
+      imageSrc: "photo://high end sports car getting polished in professional auto detailing workshop"
+    },
+    {
+      title: "Suburban Build & Quality Carpentry",
+      category: "Carpentry & Renovations",
+      location: "Northcote & Northern Suburbs Melbourne",
+      challenge: "Relying on builder referrals. Wanted direct homeowner renovation jobs for higher profit margins.",
+      solution: "Clean portfolio showcase featuring high-res before/after project sliders and clear process explanation.",
+      results: [
+        "12 direct homeowner extension enquiries in Month 1",
+        "Zero reliance on third-party subcontractor brokers"
+      ],
+      imageSrc: "photo://carpenter building custom timber pergolas and house framing"
+    }
+  ];
+
+  return (
+    <div className="w-content-width mx-auto px-4 md:px-0 py-12 space-y-16">
+      
+      {/* Header */}
+      <div className="text-center max-w-3xl mx-auto space-y-4">
+        <h1 className="text-4xl md:text-7xl font-extrabold text-foreground tracking-tight">
+          Our Recent Melbourne Work
+        </h1>
+        <p className="text-lg text-foreground/75 leading-relaxed">
+          See how local Melbourne tradies, landscapers, electricians, and detailers evolved beyond word of mouth with custom websites and Google profiles.
+        </p>
+      </div>
+
+      {/* Projects List */}
+      <div className="space-y-12">
+        {projects.map((project, idx) => (
+          <div key={idx} className="card p-8 md:p-12 rounded-3xl border border-foreground/10 space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              
+              <div className="space-y-5">
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-foreground text-background text-xs font-bold uppercase tracking-wider">
+                    {project.category}
+                  </span>
+                  <span className="text-xs font-medium text-foreground/60">{project.location}</span>
+                </div>
+
+                <h2 className="text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
+                  {project.title}
+                </h2>
+
+                <div className="space-y-3 text-sm text-foreground/80">
+                  <p><strong>The Challenge:</strong> {project.challenge}</p>
+                  <p><strong>Our Solution:</strong> {project.solution}</p>
+                </div>
+
+                <div className="pt-2 space-y-2">
+                  <h4 className="text-xs uppercase tracking-wider font-bold text-foreground/60 flex items-center gap-1.5">
+                    <TrendingUp className="size-4 text-emerald-600" />
+                    <span>Real Measured Results</span>
+                  </h4>
+                  <ul className="space-y-2">
+                    {project.results.map((res, rIdx) => (
+                      <li key={rIdx} className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                        <CheckCircle className="size-4 text-emerald-600 shrink-0" />
+                        <span>{res}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4">
+                  <Button text="Get a Similar Mock-Up" href="/contact" variant="primary" animate={false} />
+                </div>
+              </div>
+
+              <div className="h-80 md:h-[420px] rounded-2xl overflow-hidden bg-foreground/5 border border-foreground/10">
+                <img 
+                  src={project.imageSrc} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* CTA Box */}
+      <div className="p-10 md:p-14 rounded-3xl bg-card border border-foreground/10 text-center space-y-6">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
+          Ready to put your Melbourne business on the map?
+        </h2>
+        <p className="text-base text-foreground/75 max-w-xl mx-auto">
+          We will build a free, custom website preview for your business so you can see the quality before deciding.
+        </p>
+        <div className="pt-2 flex justify-center">
+          <Button text="Get Your Free Mock-Up" href="/contact" variant="primary" animate={false} />
+        </div>
+      </div>
+
+    </div>
+  );
+}
