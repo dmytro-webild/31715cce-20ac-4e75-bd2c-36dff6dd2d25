@@ -6,7 +6,9 @@ import { cls } from "@/lib/utils";
 
 type Avatar = {
   name: string;
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+  imageSrc?: string;
+  videoSrc?: string;
+};
 
 const TestimonialTrustCard = ({
   quote,
@@ -53,10 +55,24 @@ const TestimonialTrustCard = ({
           {visibleAvatars.map((avatar, index) => (
             <div
               key={avatar.name}
-              className={cls("relative size-12 md:size-16 overflow-hidden rounded-full border-2 border-background", index > 0 && "-ml-5")}
+              className={cls(
+                "relative size-12 md:size-14 overflow-hidden rounded-full border-2 border-background flex items-center justify-center bg-primary-cta text-primary-cta-text font-bold text-xs md:text-sm shadow-sm",
+                index > 0 && "-ml-4 md:-ml-5"
+              )}
               style={{ zIndex: visibleAvatars.length - index }}
+              title={avatar.name}
             >
-              <ImageOrVideo imageSrc={avatar.imageSrc} videoSrc={avatar.videoSrc} />
+              {avatar.imageSrc ? (
+                <ImageOrVideo imageSrc={avatar.imageSrc} videoSrc={avatar.videoSrc} />
+              ) : (
+                <span>
+                  {avatar.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(0, 2)}
+                </span>
+              )}
             </div>
           ))}
           {remainingCount > 0 && (

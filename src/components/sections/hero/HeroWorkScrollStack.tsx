@@ -16,14 +16,14 @@ interface HeroWorkScrollStackProps {
   titleHighlight: string;
   description: string;
   descriptionMuted: string;
-  primaryButton: { text: string; href: string; avatarSrc: string; avatarLabel: string };
+  primaryButton: { text: string; href: string; avatarSrc?: string; avatarLabel?: string };
   sectionTag: string;
   sectionTitle: string;
   sectionDescription: string;
   items: [
-    { title: string; description: string; imageSrc: string; tag: string },
-    { title: string; description: string; imageSrc: string; tag: string },
-    { title: string; description: string; imageSrc: string; tag: string }
+    { title: string; description: string; imageSrc?: string; tag: string },
+    { title: string; description: string; imageSrc?: string; tag: string },
+    { title: string; description: string; imageSrc?: string; tag: string }
   ];
   secondaryButton?: { text: string; href: string };
   heroAnimationDelay?: number;
@@ -178,30 +178,32 @@ const HeroWorkScrollStack = ({
                 <a
                   href={primaryButton.href}
                   onClick={handlePrimaryClick}
-                  className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+                  className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-5 pr-6 py-3 w-fit primary-button transition-all duration-300 font-semibold"
                 >
-                  <div className="flex items-center">
-                    <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
-                      <img
-                        src={primaryButton.avatarSrc}
-                        className="w-9 h-9 rounded-full object-cover"
-                        alt=""
-                      />
-                    </div>
-                    <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
-                      <div className="overflow-hidden flex items-center">
-                        <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
-                          +
-                        </span>
-                        <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
-                          <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                            <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
+                  {primaryButton.avatarSrc && (
+                    <div className="flex items-center">
+                      <div className="card p-px rounded-full transition-transform duration-500 ease-out group-hover:-rotate-6">
+                        <img
+                          src={primaryButton.avatarSrc}
+                          className="w-9 h-9 rounded-full object-cover"
+                          alt=""
+                        />
+                      </div>
+                      <div className="grid grid-cols-[0fr] group-hover:grid-cols-[1fr] transition-all duration-500 ease-out">
+                        <div className="overflow-hidden flex items-center">
+                          <span className="text-primary-cta-text text-sm font-medium mx-2 transition-transform duration-500 ease-out -translate-x-3 group-hover:translate-x-0">
+                            +
                           </span>
+                          <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
+                            <span className="w-9 h-9 rounded-full flex items-center justify-center">
+                              <span className="text-foreground text-xs font-bold">{primaryButton.avatarLabel}</span>
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <span className="text-base font-medium whitespace-nowrap">{primaryButton.text}</span>
+                  )}
+                  <span className="text-base font-semibold whitespace-nowrap">{primaryButton.text}</span>
                 </a>
               </motion.div>
 
@@ -247,11 +249,27 @@ const HeroWorkScrollStack = ({
                       ref={cardRef}
                       className="aspect-4/3 rounded-2xl shadow-2xl relative card p-2 xl:p-3 2xl:p-4"
                     >
-                      <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative">
-                        <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
-                        <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
-                          {item.tag}
-                        </span>
+                      <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card p-6 flex flex-col justify-between">
+                        {item.imageSrc ? (
+                          <>
+                            <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
+                            <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
+                              {item.tag}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <div className="flex items-center justify-between">
+                              <span className="px-3 py-1 text-xs font-bold text-foreground rounded-full bg-card border border-foreground/15">
+                                {item.tag}
+                              </span>
+                              <span className="text-xs font-semibold text-foreground/40">Evlo Digital</span>
+                            </div>
+                            <div>
+                              <p className="text-2xl font-black text-foreground/15 uppercase tracking-widest">{item.tag}</p>
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                     <p className="text-lg md:text-xl lg:text-2xl leading-snug">

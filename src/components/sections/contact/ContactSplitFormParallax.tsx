@@ -39,7 +39,9 @@ type ContactSplitFormParallaxProps = {
   onSubmit?: (data: Record<string, string>) => void;
   ctaLinks?: CtaLink[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+  imageSrc?: string;
+  videoSrc?: string;
+};
 
 const CtaLinkButton = ({ icon, label, href, onClick }: CtaLink) => {
   const Icon = resolveIcon(icon);
@@ -182,16 +184,37 @@ const ContactSplitFormParallax = ({
             </form>
           </div>
 
-          <div ref={imageRef} className="relative h-100 md:h-auto card rounded overflow-hidden">
-            <motion.div style={{ scale: imageScale }} className="w-full h-full origin-center">
-              <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="md:absolute md:inset-0 size-full object-cover" />
-            </motion.div>
+          <div ref={imageRef} className="relative h-100 md:h-auto card rounded-2xl overflow-hidden p-8 md:p-12 flex flex-col justify-between bg-linear-to-br from-foreground text-background via-foreground/95 to-foreground">
+            {imageSrc ? (
+              <>
+                <motion.div style={{ scale: imageScale }} className="w-full h-full origin-center">
+                  <ImageOrVideo imageSrc={imageSrc} videoSrc={videoSrc} className="md:absolute md:inset-0 size-full object-cover" />
+                </motion.div>
 
-            {ctaLinks && ctaLinks.length > 0 && (
-              <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
-                {ctaLinks.map((link, index) => (
-                  <CtaLinkButton key={index} {...link} />
-                ))}
+                {ctaLinks && ctaLinks.length > 0 && (
+                  <div className="absolute inset-0 flex flex-wrap items-end justify-center gap-3 p-6 xl:p-7 2xl:p-8">
+                    {ctaLinks.map((link, index) => (
+                      <CtaLinkButton key={index} {...link} />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="space-y-6 relative z-10 my-auto">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/15 border border-background/20 text-xs font-bold text-background">
+                  <span>Melbourne Victoria</span>
+                </div>
+                <h3 className="text-3xl md:text-4xl font-extrabold text-background tracking-tight">
+                  Ready to grow your local trade business?
+                </h3>
+                <p className="text-sm md:text-base text-background/80 leading-relaxed">
+                  Request a free, custom website mock-up tailored specifically for your business. Zero sales pressure, no obligation.
+                </p>
+                <div className="space-y-3 pt-2 text-xs md:text-sm text-background/90 font-medium">
+                  <p>✓ 100% Free visual mockup preview</p>
+                  <p>✓ Fast 24-hour turnaround</p>
+                  <p>✓ Google Business Profile review</p>
+                </div>
               </div>
             )}
           </div>
