@@ -49,6 +49,28 @@ export default function OurWorkPage() {
         "12 direct homeowner extension enquiries in Month 1",
         "Zero reliance on third-party subcontractor brokers"
       ]
+    },
+    {
+      title: "ProLine Plumbing & Emergency Gas",
+      category: "Plumbers & Gasfitters",
+      location: "Hawthorn & Eastern Suburbs Melbourne",
+      challenge: "Losing out on high-urgency local Google searches for hot water replacements and blocked drains to big corporate plumbing networks.",
+      solution: "Ultra-fast mobile site with 1-tap emergency dispatch button, online quote request, and automated SMS confirmation.",
+      results: [
+        "+190% boost in high-margin emergency service calls",
+        "Top 3 rank across 12 Eastern suburbs"
+      ]
+    },
+    {
+      title: "EverFlow Heating & Cooling",
+      category: "HVAC & Air Conditioning",
+      location: "Essendon & North West Melbourne",
+      challenge: "Outdated brand online. Difficulty converting seasonal split-system HVAC enquiries into booked installations.",
+      solution: "Custom web app with interactive seasonal cooling/heating selector, Google Business Profile optimization, and automated review collection.",
+      results: [
+        "5.0 star rating maintained across 60+ Google reviews",
+        "#1 local map ranking for split-system installation"
+      ]
     }
   ];
 
