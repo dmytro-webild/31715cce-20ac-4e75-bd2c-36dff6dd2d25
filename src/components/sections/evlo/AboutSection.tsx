@@ -75,10 +75,10 @@ export default function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...spring, delay: idx * 0.1 }}
-                className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 space-y-4 hover:shadow-lg hover:border-[#FF5A1F]/30 transition-all duration-300"
+                className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 space-y-4 hover:shadow-lg hover:border-[#1F5BFF]/30 transition-all duration-300"
               >
-                <div className="size-12 rounded-2xl bg-[#FF5A1F]/10 flex items-center justify-center">
-                  <IconComp className="size-6 text-[#FF5A1F]" />
+                <div className="size-12 rounded-2xl bg-[#1F5BFF]/10 flex items-center justify-center">
+                  <IconComp className="size-6 text-[#1F5BFF]" />
                 </div>
                 <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight">{box.title}</h3>
                 <p className="text-sm text-[#121211]/75 leading-relaxed">{box.desc}</p>

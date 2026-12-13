@@ -36,9 +36,9 @@ export default function ProblemSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={spring}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#FF5A1F]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#1F5BFF]"
           >
-            <TrendingUp className="size-3.5 text-[#FF5A1F]" />
+            <TrendingUp className="size-3.5 text-[#1F5BFF]" />
             <span>The Growth Limitation</span>
           </motion.div>
 
@@ -76,8 +76,8 @@ export default function ProblemSection() {
                 <span className="w-4 h-0.5 border-t border-dashed border-white/40" />
                 Word of mouth only (Flattens)
               </span>
-              <span className="flex items-center gap-2 text-[#FF5A1F]">
-                <span className="w-4 h-1 bg-[#FF5A1F] rounded-full" />
+              <span className="flex items-center gap-2 text-[#1F5BFF]">
+                <span className="w-4 h-1 bg-[#1F5BFF] rounded-full" />
                 Word of mouth + website + Google
               </span>
             </div>
@@ -91,9 +91,9 @@ export default function ProblemSection() {
               preserveAspectRatio="none"
             >
               <defs>
-                <linearGradient id="orangeGlow" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.0" />
-                  <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.25" />
+                <linearGradient id="blueGlow" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="#1F5BFF" stopOpacity="0.0" />
+                  <stop offset="100%" stopColor="#1F5BFF" stopOpacity="0.25" />
                 </linearGradient>
               </defs>
 
@@ -131,21 +131,21 @@ export default function ProblemSection() {
               {/* Orange Rising Line Area Fill */}
               <path
                 d="M 0 220 Q 200 170 350 135 T 800 20 L 800 240 L 0 240 Z"
-                fill="url(#orangeGlow)"
+                fill="url(#blueGlow)"
               />
 
               {/* Orange Rising Line (Website + Google) */}
               <path
                 d="M 0 220 Q 200 170 350 135 Q 550 90 800 20"
                 fill="none"
-                stroke="#FF5A1F"
+                stroke="#1F5BFF"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
 
               {/* Pulsing End Dot on Orange Line */}
-              <circle cx="800" cy="20" r="7" fill="#FF5A1F" className="animate-pulse" />
-              <circle cx="800" cy="20" r="14" fill="#FF5A1F" fillOpacity="0.3" className="animate-ping" />
+              <circle cx="800" cy="20" r="7" fill="#1F5BFF" className="animate-pulse" />
+              <circle cx="800" cy="20" r="14" fill="#1F5BFF" fillOpacity="0.3" className="animate-ping" />
             </svg>
           </div>
         </motion.div>
@@ -161,10 +161,10 @@ export default function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...spring, delay: idx * 0.12 }}
-                className="bg-[#1C1C1A] rounded-[28px] p-8 border border-white/10 space-y-4 hover:border-[#FF5A1F]/50 transition-all duration-300"
+                className="bg-[#1C1C1A] rounded-[28px] p-8 border border-white/10 space-y-4 hover:border-[#1F5BFF]/50 transition-all duration-300"
               >
-                <div className="size-12 rounded-2xl bg-[#FF5A1F]/15 flex items-center justify-center">
-                  <IconComp className="size-6 text-[#FF5A1F]" />
+                <div className="size-12 rounded-2xl bg-[#1F5BFF]/15 flex items-center justify-center">
+                  <IconComp className="size-6 text-[#1F5BFF]" />
                 </div>
                 <h3 className="text-2xl font-extrabold text-white tracking-tight">{card.title}</h3>
                 <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>

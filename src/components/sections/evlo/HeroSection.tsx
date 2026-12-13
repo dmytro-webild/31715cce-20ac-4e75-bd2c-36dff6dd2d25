@@ -97,8 +97,8 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121211]/5 border border-[#121211]/10 text-xs font-semibold text-[#121211]"
             >
               <span className="relative flex size-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5A1F] opacity-75" />
-                <span className="relative inline-flex rounded-full size-2.5 bg-[#FF5A1F]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1F5BFF] opacity-75" />
+                <span className="relative inline-flex rounded-full size-2.5 bg-[#1F5BFF]" />
               </span>
               <span>Websites & Google for Local Businesses</span>
             </motion.div>
@@ -145,7 +145,7 @@ export default function HeroSection() {
               transition={{ ...spring, delay: 0.65 }}
               className="text-xs md:text-sm font-medium text-[#121211]/60 pt-2 flex items-center gap-2"
             >
-              <span className="size-1.5 rounded-full bg-[#FF5A1F]" />
+              <span className="size-1.5 rounded-full bg-[#1F5BFF]" />
               Built for Melbourne local businesses. No jargon. No complicated process.
             </motion.p>
           </div>
@@ -159,7 +159,7 @@ export default function HeroSection() {
           >
             
             {/* Glowing Orange Circle Background */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-72 sm:size-96 rounded-full bg-gradient-to-tr from-[#FF5A1F] to-[#FF8A00] opacity-35 blur-3xl pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-72 sm:size-96 rounded-full bg-gradient-to-tr from-[#1F5BFF] to-[#1F5BFF] opacity-35 blur-3xl pointer-events-none" />
 
             {/* Tilted Phone Container */}
             <div className="relative w-full max-w-[340px] bg-[#121211] rounded-[42px] p-3 shadow-2xl border-4 border-[#121211] transform md:-rotate-2 hover:rotate-0 transition-transform duration-500 ease-out">
@@ -182,10 +182,10 @@ export default function HeroSection() {
                 {/* Google-Style Search Bar */}
                 <div className="space-y-4">
                   <div className="bg-white rounded-full px-4 py-3 shadow-md border border-black/10 flex items-center gap-3">
-                    <Search className="size-4 text-[#FF5A1F] shrink-0" />
+                    <Search className="size-4 text-[#1F5BFF] shrink-0" />
                     <div className="flex-1 font-medium text-xs text-[#121211] truncate">
                       {displayText}
-                      <span className="inline-block w-0.5 h-3.5 ml-0.5 bg-[#FF5A1F] animate-pulse align-middle" />
+                      <span className="inline-block w-0.5 h-3.5 ml-0.5 bg-[#1F5BFF] animate-pulse align-middle" />
                     </div>
                   </div>
 
@@ -201,11 +201,11 @@ export default function HeroSection() {
                     showCard ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}
                 >
-                  <div className="bg-white rounded-2xl p-4 border-2 border-[#FF5A1F] shadow-xl space-y-3">
+                  <div className="bg-white rounded-2xl p-4 border-2 border-[#1F5BFF] shadow-xl space-y-3">
                     <div className="flex items-start justify-between">
                       <div>
-                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#FF5A1F] uppercase tracking-wider">
-                          <CheckCircle2 className="size-3.5 fill-[#FF5A1F] text-white" />
+                        <div className="flex items-center gap-1 text-[11px] font-bold text-[#1F5BFF] uppercase tracking-wider">
+                          <CheckCircle2 className="size-3.5 fill-[#1F5BFF] text-white" />
                           <span>Top Result · Your Business</span>
                         </div>
                         <h4 className="text-sm font-extrabold text-[#121211] mt-0.5">
@@ -215,7 +215,7 @@ export default function HeroSection() {
                           Melbourne Suburbs & Surrounds
                         </p>
                       </div>
-                      <span className="bg-[#FF5A1F]/10 text-[#FF5A1F] text-[10px] font-bold px-2 py-0.5 rounded-full">
+                      <span className="bg-[#1F5BFF]/10 text-[#1F5BFF] text-[10px] font-bold px-2 py-0.5 rounded-full">
                         Verified
                       </span>
                     </div>
@@ -233,15 +233,15 @@ export default function HeroSection() {
                     {/* Action Buttons in Card */}
                     <div className="grid grid-cols-3 gap-1.5 pt-1">
                       <div className="bg-[#121211] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
-                        <Globe className="size-3 text-[#FF5A1F]" />
+                        <Globe className="size-3 text-[#1F5BFF]" />
                         <span>Website</span>
                       </div>
-                      <div className="bg-[#FF5A1F] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
+                      <div className="bg-[#1F5BFF] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
                         <Phone className="size-3 text-white" />
                         <span>Call</span>
                       </div>
                       <div className="bg-[#F7F7F6] text-[#121211] text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1 border border-black/5">
-                        <MapPin className="size-3 text-[#FF5A1F]" />
+                        <MapPin className="size-3 text-[#1F5BFF]" />
                         <span>Directions</span>
                       </div>
                     </div>
@@ -253,18 +253,18 @@ export default function HeroSection() {
 
               {/* Floating Tag 1: Found on Google */}
               <div className="absolute -top-3 -left-4 bg-white shadow-xl border border-black/10 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#121211] flex items-center gap-2">
-                <Search className="size-3.5 text-[#FF5A1F]" />
+                <Search className="size-3.5 text-[#1F5BFF]" />
                 <span>Found on Google</span>
               </div>
 
               {/* Floating Tag 2: Your work on show */}
               <div className="absolute top-1/2 -right-6 -translate-y-1/2 bg-[#121211] text-white shadow-xl rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-2 border border-white/10">
-                <CheckCircle2 className="size-3.5 text-[#FF5A1F]" />
+                <CheckCircle2 className="size-3.5 text-[#1F5BFF]" />
                 <span>Your work on show</span>
               </div>
 
               {/* Floating Tag 3: One tap to call */}
-              <div className="absolute -bottom-3 -left-2 bg-[#FF5A1F] text-white shadow-xl rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-2">
+              <div className="absolute -bottom-3 -left-2 bg-[#1F5BFF] text-white shadow-xl rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-2">
                 <Phone className="size-3.5 text-white" />
                 <span>One tap to call</span>
               </div>
@@ -284,8 +284,8 @@ export default function HeroSection() {
             const IconComponent = point.icon;
             return (
               <div key={point.title} className="flex items-start gap-4 p-5 rounded-[28px] bg-card border border-black/5 shadow-xs">
-                <div className="size-10 rounded-xl bg-[#FF5A1F]/10 flex items-center justify-center shrink-0">
-                  <IconComponent className="size-5 text-[#FF5A1F]" />
+                <div className="size-10 rounded-xl bg-[#1F5BFF]/10 flex items-center justify-center shrink-0">
+                  <IconComponent className="size-5 text-[#1F5BFF]" />
                 </div>
                 <div>
                   <h3 className="text-base font-extrabold text-[#121211]">{point.title}</h3>

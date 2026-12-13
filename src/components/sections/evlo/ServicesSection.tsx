@@ -49,7 +49,7 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ ...spring, delay: 0 }}
-            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#FF5A1F]/30 transition-all duration-300 group"
+            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#1F5BFF]/30 transition-all duration-300 group"
           >
             {/* Drawn Illustration Top: Mini Browser Window */}
             <div className="bg-white rounded-2xl p-4 shadow-md border border-black/10 space-y-3">
@@ -60,7 +60,7 @@ export default function ServicesSection() {
                   <span className="size-2.5 rounded-full bg-emerald-400" />
                 </div>
                 <div className="bg-[#F7F7F6] rounded-full px-3 py-1 text-[10px] font-mono text-[#121211]/60 flex items-center gap-1">
-                  <Globe className="size-2.5 text-[#FF5A1F]" />
+                  <Globe className="size-2.5 text-[#1F5BFF]" />
                   <span>yourbusiness.com.au</span>
                 </div>
               </div>
@@ -70,7 +70,7 @@ export default function ServicesSection() {
                 <div className="h-4 w-3/4 bg-[#121211] rounded-md" />
                 <div className="h-2.5 w-1/2 bg-[#121211]/20 rounded-md" />
                 <div className="pt-2 flex items-center gap-2">
-                  <div className="h-6 w-24 bg-[#FF5A1F] rounded-full" />
+                  <div className="h-6 w-24 bg-[#1F5BFF] rounded-full" />
                   <div className="h-6 w-16 bg-[#121211]/10 rounded-full" />
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 pt-3">
@@ -83,7 +83,7 @@ export default function ServicesSection() {
 
             {/* Card Content */}
             <div className="space-y-3">
-              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#FF5A1F] transition-colors">
+              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#1F5BFF] transition-colors">
                 Website Design
               </h3>
               <p className="text-sm text-[#121211]/75 leading-relaxed">
@@ -98,13 +98,13 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ ...spring, delay: 0.12 }}
-            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#FF5A1F]/30 transition-all duration-300 group"
+            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#1F5BFF]/30 transition-all duration-300 group"
           >
             {/* Drawn Illustration Top: Mini Map-Pin Listing */}
             <div className="bg-white rounded-2xl p-4 shadow-md border border-black/10 space-y-3">
               <div className="flex items-center gap-3">
-                <div className="size-10 rounded-xl bg-[#FF5A1F]/10 flex items-center justify-center shrink-0">
-                  <MapPin className="size-5 text-[#FF5A1F]" />
+                <div className="size-10 rounded-xl bg-[#1F5BFF]/10 flex items-center justify-center shrink-0">
+                  <MapPin className="size-5 text-[#1F5BFF]" />
                 </div>
                 <div>
                   <div className="text-xs font-bold text-[#121211]">Google Maps Listing</div>
@@ -127,7 +127,7 @@ export default function ServicesSection() {
                   <span className="text-[9px] font-semibold bg-white px-2 py-0.5 rounded-md border border-black/5 text-[#121211]/70">
                     Suburbs Targeted
                   </span>
-                  <span className="text-[9px] font-semibold bg-[#FF5A1F]/10 text-[#FF5A1F] px-2 py-0.5 rounded-md">
+                  <span className="text-[9px] font-semibold bg-[#1F5BFF]/10 text-[#1F5BFF] px-2 py-0.5 rounded-md">
                     Top 3 Rank
                   </span>
                 </div>
@@ -136,7 +136,7 @@ export default function ServicesSection() {
 
             {/* Card Content */}
             <div className="space-y-3">
-              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#FF5A1F] transition-colors">
+              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#1F5BFF] transition-colors">
                 Google Business Profile
               </h3>
               <p className="text-sm text-[#121211]/75 leading-relaxed">
@@ -151,13 +151,13 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ ...spring, delay: 0.24 }}
-            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#FF5A1F]/30 transition-all duration-300 group"
+            className="bg-[#F7F7F6] rounded-[28px] p-8 border border-black/5 flex flex-col justify-between space-y-8 hover:shadow-xl hover:border-[#1F5BFF]/30 transition-all duration-300 group"
           >
             {/* Drawn Illustration Top: Status Rows Ticked Good */}
             <div className="bg-white rounded-2xl p-4 shadow-md border border-black/10 space-y-2.5">
               <div className="flex items-center justify-between pb-1 text-xs font-bold text-[#121211]">
                 <span className="flex items-center gap-1.5">
-                  <Shield className="size-3.5 text-[#FF5A1F]" />
+                  <Shield className="size-3.5 text-[#1F5BFF]" />
                   System Health
                 </span>
                 <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">
@@ -190,7 +190,7 @@ export default function ServicesSection() {
 
             {/* Card Content */}
             <div className="space-y-3">
-              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#FF5A1F] transition-colors">
+              <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight group-hover:text-[#1F5BFF] transition-colors">
                 Ongoing Care
               </h3>
               <p className="text-sm text-[#121211]/75 leading-relaxed">
