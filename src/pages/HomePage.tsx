@@ -3,7 +3,6 @@ import BeTheBusinessSection from "@/components/sections/evlo/BeTheBusinessSectio
 import ProblemSection from "@/components/sections/evlo/ProblemSection";
 import ServicesSection from "@/components/sections/evlo/ServicesSection";
 import HowItWorksSection from "@/components/sections/evlo/HowItWorksSection";
-import OurWorkStackSection from "@/components/sections/evlo/OurWorkStackSection";
 import AboutSection from "@/components/sections/evlo/AboutSection";
 import FaqSection from "@/components/sections/evlo/FaqSection";
 import ContactSection from "@/components/sections/evlo/ContactSection";
@@ -26,16 +25,13 @@ export default function HomePage() {
       {/* 5) HOW IT WORKS (light grey) */}
       <HowItWorksSection />
 
-      {/* 6) OUR WORK (stacking cards) */}
-      <OurWorkStackSection />
-
-      {/* 7) ABOUT (white background) */}
+      {/* 6) ABOUT (white background) */}
       <AboutSection />
 
-      {/* 8) FAQ (light grey background) */}
+      {/* 7) FAQ (light grey background) */}
       <FaqSection />
 
-      {/* 9) CONTACT (black with electric blue glow) */}
+      {/* 8) CONTACT (black with electric blue glow) */}
       <ContactSection />
     </div>
   );

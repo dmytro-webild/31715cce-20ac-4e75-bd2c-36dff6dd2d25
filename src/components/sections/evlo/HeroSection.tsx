@@ -226,9 +226,6 @@ export default function HeroSection() {
             <a href="#contact" className="btn-primary btn-lg">
               Get a Free Mock-Up
             </a>
-            <a href="#work" className="btn-secondary btn-lg">
-              See Our Work
-            </a>
           </motion.div>
 
           {/* Footer Subtext */}
