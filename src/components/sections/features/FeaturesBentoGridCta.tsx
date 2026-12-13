@@ -1,15 +1,14 @@
-import { useState, type CSSProperties } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { Plus } from "lucide-react";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import ClippedRowStack, { type ClippedRowStackItem } from "@/components/showcase/ClippedRowStack";
 
 type FeatureItem = {
   title: string;
   description: string;
   imageSrc?: string;
   videoSrc?: string;
+  linkText?: string;
+  linkHref?: string;
 };
 
 interface FeaturesBentoGridCtaProps {
@@ -23,7 +22,7 @@ interface FeaturesBentoGridCtaProps {
     avatarSrc?: string;
     avatarLabel?: string;
   };
-  textAnimation: "slide-up" | "fade-blur" | "fade";
+  textAnimation?: "slide-up" | "fade-blur" | "fade";
 }
 
 const FeaturesBentoGridCta = ({
@@ -32,20 +31,23 @@ const FeaturesBentoGridCta = ({
   description,
   features,
   ctaButton,
-  textAnimation,
+  textAnimation = "fade",
 }: FeaturesBentoGridCtaProps) => {
-  const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
-  const transition = reduce
-    ? { duration: 0 }
-    : { type: "spring" as const, duration: 0.4, bounce: 0 };
-  const n = features.length;
+  const stackItems: ClippedRowStackItem[] = features.map((feature, i) => ({
+    label: `0${i + 1}`,
+    title: feature.title,
+    description: feature.description,
+    imageSrc: feature.imageSrc,
+    videoSrc: feature.videoSrc,
+    linkText: feature.linkText,
+    linkHref: feature.linkHref,
+  }));
 
   return (
-    <section aria-label="Features section" className="py-20">
-      <div className="flex flex-col gap-8 md:gap-10">
+    <section aria-label="Features section" className="py-20" id="features" data-section="features">
+      <div className="flex flex-col gap-12 md:gap-16">
         {/* Section Header */}
-        <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
+        <div className="flex flex-col items-center gap-3 w-content-width mx-auto text-center">
           <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
             <p>{tag}</p>
           </div>
@@ -55,7 +57,7 @@ const FeaturesBentoGridCta = ({
             variant={textAnimation}
             gradientText={true}
             tag="h2"
-            className="md:max-w-8/10 text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
+            className="md:max-w-8/10 text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-center text-balance"
           />
 
           <TextAnimation
@@ -67,10 +69,10 @@ const FeaturesBentoGridCta = ({
           />
 
           {ctaButton && (
-            <ScrollReveal variant="slide-up" delay={0.2}>
+            <ScrollReveal variant="slide-up" delay={0.2} className="mt-2">
               <a
                 href={ctaButton.href}
-                className="group flex items-center gap-3 mt-2 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
+                className="group flex items-center gap-3 text-primary-cta-text rounded-full pl-3 pr-6 py-3 w-fit primary-button transition-all duration-300"
               >
                 {ctaButton.avatarSrc && (
                   <div className="flex items-center">
@@ -105,107 +107,10 @@ const FeaturesBentoGridCta = ({
           )}
         </div>
 
-        {/* Expanding Cards Container */}
-        <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
-          {n > 0 && (
-            <div
-              style={
-                {
-                  "--open-w": `calc((100cqw - ${n - 1} * 0.75rem - ${n} * 3.5rem) * ${
-                    66 / (66 + 17 * (n - 1))
-                  })`,
-                  "--closed-w": `calc((100cqw - ${n - 1} * 0.75rem - ${n} * 3.5rem) * ${
-                    17 / (66 + 17 * (n - 1))
-                  })`,
-                } as CSSProperties
-              }
-              className="@container mx-auto flex w-full flex-col gap-4 lg:min-h-[480px] lg:flex-row lg:gap-3"
-            >
-              {features.map((feature, i) => {
-                const open = i === active;
-                const indexStr = `0${i + 1}`;
-
-                return (
-                  <motion.div
-                    key={`${feature.title}-${i}`}
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={open}
-                    onClick={() => setActive(i)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActive(i);
-                      }
-                    }}
-                    initial={false}
-                    animate={{ flexGrow: open ? 66 : 17 }}
-                    transition={transition}
-                    className="relative flex min-w-0 basis-auto cursor-pointer flex-col justify-between overflow-hidden rounded-2xl card border border-foreground/10 p-6 text-foreground lg:basis-0 lg:p-8"
-                  >
-                    {/* Top Row: Tag & Expand Indicator */}
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="px-3 py-1 text-xs font-bold card rounded w-fit text-foreground/75 uppercase tracking-wider shrink-0">
-                        {indexStr}
-                      </span>
-
-                      <motion.div
-                        initial={false}
-                        animate={{ rotate: open ? 45 : 0, opacity: open ? 0.6 : 1 }}
-                        transition={transition}
-                        aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-cta text-primary-cta-text"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </motion.div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="flex-1 flex flex-col justify-end pt-6">
-                      <motion.div
-                        initial={false}
-                        animate={{ opacity: open ? 1 : 0.85 }}
-                        transition={transition}
-                      >
-                        <h3 className="font-semibold text-balance text-2xl lg:text-3xl leading-snug tracking-tight">
-                          {feature.title}
-                        </h3>
-                      </motion.div>
-
-                      {/* Animated Expanded Details */}
-                      <motion.div
-                        initial={false}
-                        animate={{
-                          height: open ? "auto" : 0,
-                          opacity: open ? 1 : 0,
-                          marginTop: open ? 16 : 0,
-                        }}
-                        transition={transition}
-                        className="overflow-hidden"
-                      >
-                        <div className="space-y-4 pt-1">
-                          <p className="text-base leading-relaxed text-foreground/80 text-balance">
-                            {feature.description}
-                          </p>
-
-                          {(feature.imageSrc || feature.videoSrc) && (
-                            <div className="h-48 rounded-xl overflow-hidden border border-foreground/10 relative">
-                              <ImageOrVideo
-                                imageSrc={feature.imageSrc}
-                                videoSrc={feature.videoSrc}
-                                className="w-full h-full object-cover"
-                              />
-                            </div>
-                          )}
-                        </div>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
-        </ScrollReveal>
+        {/* Clipped Row Stacking Cards */}
+        <div className="w-content-width mx-auto">
+          <ClippedRowStack items={stackItems} topOffset={100} />
+        </div>
       </div>
     </section>
   );
