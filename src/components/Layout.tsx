@@ -8,7 +8,6 @@ import { Menu, X, ArrowUpRight, ShieldCheck, Mail, MapPin } from "lucide-react";
 const navItems = [
   { name: "Home", href: "#hero" },
   { name: "Services", href: "#services" },
-  { name: "Our Work", href: "#work" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
@@ -131,7 +130,6 @@ export default function Layout() {
               <ul className="space-y-2.5 text-sm font-medium">
                 <li><a href="#hero" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
                 <li><a href="#services" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
-                <li><a href="#work" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Our Work</a></li>
                 <li><a href="#about" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
                 <li><a href="#contact" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
               </ul>
