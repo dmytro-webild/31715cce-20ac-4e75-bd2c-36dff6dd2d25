@@ -68,7 +68,7 @@ export default function ContactPage() {
             <p className="text-xs text-foreground/70 leading-relaxed">
               1. We review your trade/business details.<br />
               2. We prepare a tailored, visual mobile/desktop mock-up.<br />
-              3. We send you the interactive link—100% free, no sales pressure.
+              3. We send you the interactive link—free, no sales pressure.
             </p>
           </div>
         </div>

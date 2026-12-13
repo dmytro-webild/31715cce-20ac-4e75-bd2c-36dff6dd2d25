@@ -10,9 +10,9 @@ export default function OurWorkPage() {
       challenge: "Relying purely on Instagram DMs and word of mouth. Quotes were disorganized and high-value homeowners were hard to capture.",
       solution: "Art-directed shoot of completed paving, timber decking, and garden transformations, combined with a user-centered instant project cost calculator.",
       results: [
-        "+240% increase in Google Map enquiries",
-        "Average project lead value doubled",
-        "#1 Google ranking for local landscaping keywords"
+        "Increased Google Map enquiries",
+        "Higher value project leads captured",
+        "Strong Google ranking for local landscaping keywords"
       ]
     },
     {
@@ -22,8 +22,8 @@ export default function OurWorkPage() {
       challenge: "No website. Competitors were winning all local Google searches for emergency switchboard upgrades and EV charger installations.",
       solution: "High-speed mobile website with 1-tap call button, Google Profile verification, and suburb landing pages covering local service suburbs.",
       results: [
-        "From 0 to 45+ organic monthly job calls",
-        "Top 3 Google Map Pack in service area",
+        "Organic monthly job calls established",
+        "Google Map Pack visibility in service area",
         "Streamlined online booking system"
       ]
     },
@@ -34,8 +34,8 @@ export default function OurWorkPage() {
       challenge: "Word of mouth reached a plateau. Hard to demonstrate why premium ceramic coating packages were worth 3x cheap car washes.",
       solution: "Visual photography shoot capturing glossy paint reflections, user-centered package breakdown, and direct online slot booking.",
       results: [
-        "Booked out 3 weeks in advance",
-        "+180% growth in high-end ceramic packages",
+        "Consistent advance bookings",
+        "Growth in high-end ceramic package enquiries",
         "Professional brand presence trusted by luxury car owners"
       ]
     },
@@ -46,7 +46,7 @@ export default function OurWorkPage() {
       challenge: "Relying on builder referrals. Wanted direct homeowner renovation jobs for higher profit margins.",
       solution: "Clean portfolio showcase featuring high-res before/after project sliders and clear process explanation.",
       results: [
-        "12 direct homeowner extension enquiries in Month 1",
+        "Direct homeowner extension enquiries",
         "Zero reliance on third-party subcontractor brokers"
       ]
     },
@@ -57,8 +57,8 @@ export default function OurWorkPage() {
       challenge: "Losing out on high-urgency local Google searches for hot water replacements and blocked drains to big corporate plumbing networks.",
       solution: "Ultra-fast mobile site with 1-tap emergency dispatch button, online quote request, and automated SMS confirmation.",
       results: [
-        "+190% boost in high-margin emergency service calls",
-        "Top 3 rank across local service suburbs"
+        "Boost in high-margin emergency service calls",
+        "Strong rank across local service suburbs"
       ]
     },
     {
@@ -68,8 +68,8 @@ export default function OurWorkPage() {
       challenge: "Outdated brand online. Difficulty converting seasonal split-system HVAC enquiries into booked installations.",
       solution: "Custom web app with interactive seasonal cooling/heating selector, Google Business Profile optimization, and automated review collection.",
       results: [
-        "5.0 star rating maintained across 60+ Google reviews",
-        "#1 local map ranking for split-system installation"
+        "Positive customer review reputation",
+        "Local map ranking for split-system installation"
       ]
     }
   ];

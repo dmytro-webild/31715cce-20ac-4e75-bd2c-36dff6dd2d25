@@ -25,7 +25,7 @@ type MakroCounterProps = {
   style?: CSSProperties;
 };
 
-const MakroCounter = ({ value = "1,250+", srText, className, style }: MakroCounterProps) => {
+const MakroCounter = ({ value = "", srText, className, style }: MakroCounterProps) => {
   const ref = useRef<HTMLParagraphElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();

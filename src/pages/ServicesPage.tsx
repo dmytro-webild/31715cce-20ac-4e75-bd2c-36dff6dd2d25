@@ -22,7 +22,7 @@ export default function ServicesPage() {
       subtitle: "Turn site visitors into phone calls & quote forms",
       description: "Your website is your 24/7 sales representative. We build custom, mobile-first websites designed specifically around customer behavior. Fast loading, clear trade service descriptions, prominent click-to-call buttons, and simple quote request forms ensure local Melbourne clients get the info they need and contact you immediately.",
       deliverables: [
-        "100% custom mobile-first responsive web design",
+        "Custom mobile-first responsive web design",
         "1-click phone & SMS contact integration",
         "Clear service breakdowns & job gallery layouts",
         "Ultra-fast performance & Melbourne hosting"
@@ -59,10 +59,10 @@ export default function ServicesPage() {
       id: "ongoing-care",
       title: "Ongoing Website Care & Maintenance",
       subtitle: "Zero stress maintenance & unlimited updates",
-      description: "You have a business to run—you shouldn't have to worry about software updates, server uptime, or fixing broken links. Our ongoing care plan covers hosting, security monitoring, regular backups, and content updates whenever you add a new project or service.",
+      description: "We look after the technical side once you are live, so your website and Google profile stay up to date while you get on with the job.",
       deliverables: [
-        "Fast Australian cloud hosting & SSL certificate",
-        "Daily automated backups & security protection",
+        "Reliable web hosting & SSL certificate",
+        "Security monitoring & automated updates",
         "Content updates included",
         "Direct email & phone support in Melbourne"
       ],

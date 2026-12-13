@@ -1,4 +1,5 @@
 import HeroSection from "@/components/sections/evlo/HeroSection";
+import BeTheBusinessSection from "@/components/sections/evlo/BeTheBusinessSection";
 import ProblemSection from "@/components/sections/evlo/ProblemSection";
 import ServicesSection from "@/components/sections/evlo/ServicesSection";
 import HowItWorksSection from "@/components/sections/evlo/HowItWorksSection";
@@ -10,8 +11,11 @@ import ContactSection from "@/components/sections/evlo/ContactSection";
 export default function HomePage() {
   return (
     <div className="space-y-0">
-      {/* 2) HERO */}
+      {/* 1) HERO (3D Tunnel) */}
       <HeroSection />
+
+      {/* 2) BE THE BUSINESS THEY FIND (Phone search animation + trust points) */}
+      <BeTheBusinessSection />
 
       {/* 3) PROBLEM (full-width black) */}
       <ProblemSection />
