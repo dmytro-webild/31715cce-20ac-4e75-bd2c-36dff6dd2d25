@@ -1,89 +1,77 @@
-import { Star } from "lucide-react";
-import TextAnimation from "@/components/ui/TextAnimation";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
-import ScrollReveal from "@/components/ui/ScrollReveal";
-import { cls } from "@/lib/utils";
+import { ShieldCheck, Hammer, Wrench, Zap, Sparkles, Wind } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import NudgeHeader from "@/components/kit/NudgeHeader";
+import NudgeFrame from "@/components/kit/NudgeFrame";
 
-type Avatar = {
+type CategoryItem = {
   name: string;
   imageSrc?: string;
   videoSrc?: string;
 };
 
+interface TestimonialTrustCardProps {
+  quote: string;
+  rating?: number;
+  author: string;
+  avatars?: CategoryItem[];
+  textAnimation?: "slide-up" | "fade-blur" | "fade";
+}
+
+const tradeBadges = [
+  { name: "Tradies & Builders", icon: Hammer, tone: "bg-secondary text-secondary-foreground" },
+  { name: "Landscapers", icon: ShieldCheck, tone: "bg-[var(--tint-3)] text-secondary-foreground" },
+  { name: "Electricians", icon: Zap, tone: "bg-[var(--tint-1)] text-secondary-foreground" },
+  { name: "Plumbers", icon: Wrench, tone: "bg-accent text-accent-foreground" },
+  { name: "Car Detailers", icon: Sparkles, tone: "bg-muted text-foreground" },
+  { name: "HVAC Specialists", icon: Wind, tone: "bg-deep text-deep-foreground" }
+];
+
 const TestimonialTrustCard = ({
   quote,
-  rating,
   author,
-  avatars,
-  textAnimation,
-}: {
-  quote: string;
-  rating: number;
-  author: string;
-  avatars: Avatar[];
-  textAnimation: "slide-up" | "fade-blur" | "fade";
-}) => {
-  const visibleAvatars = avatars.slice(0, 6);
-  const remainingCount = avatars.length - visibleAvatars.length;
+}: TestimonialTrustCardProps) => {
+  const reduce = useReducedMotion();
 
   return (
-    <section aria-label="Testimonials section" className="py-20">
-      <div className="flex flex-col items-center gap-5 w-content-width mx-auto">
-        <ScrollReveal variant="slide-up" className="flex gap-1.5">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <Star
-              key={index}
-              className={cls("size-6 text-accent", index < rating ? "fill-accent" : "fill-transparent")}
-              strokeWidth={1.5}
-            />
-          ))}
-        </ScrollReveal>
-
-        <TextAnimation
-          text={quote}
-          variant={textAnimation}
-          gradientText={false}
-          tag="p"
-          className="md:max-w-8/10 text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
+    <section aria-label="Trade focus section" className="relative py-[var(--section-space)] border-t border-border" id="trust" data-section="trust">
+      <div className="mx-auto w-[var(--container)] flex flex-col items-center text-center gap-8">
+        
+        {/* Nudge Styled Header */}
+        <NudgeHeader
+          note="Built Specifically for Melbourne Local Trade Businesses"
+          title={quote}
+          description={author}
         />
 
-        <ScrollReveal variant="slide-up" delay={0.1} className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance">
-          <p>{author}</p>
-        </ScrollReveal>
+        {/* Interactive Sticker Block Grid of Trade Badges */}
+        <div className="w-full pt-4">
+          <NudgeFrame tone="secondary" className="p-6 md:p-8 bg-background border-2 border-foreground max-w-4xl mx-auto rounded-[var(--radius-card)]">
+            <p className="font-[family-name:var(--font-label)] text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6">
+              SELECT YOUR TRADE CATEGORY
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {tradeBadges.map((trade, idx) => {
+                const Icon = trade.icon;
+                const tilt = idx % 2 === 0 ? -2 : 2;
+                return (
+                  <motion.div
+                    key={trade.name}
+                    initial={reduce ? false : { scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1, rotate: tilt }}
+                    whileHover={{ scale: 1.05, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 400, damping: 17, delay: idx * 0.05 }}
+                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md border-2 border-foreground shadow-sm font-[family-name:var(--font-label)] text-xs md:text-sm font-bold uppercase cursor-pointer ${trade.tone}`}
+                  >
+                    <Icon className="size-4" />
+                    <span>{trade.name}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </NudgeFrame>
+        </div>
 
-        <ScrollReveal variant="slide-up" delay={0.2} className="flex items-center justify-center mt-1">
-          {visibleAvatars.map((avatar, index) => (
-            <div
-              key={avatar.name}
-              className={cls(
-                "relative size-12 md:size-14 overflow-hidden rounded-full border-2 border-background flex items-center justify-center bg-primary-cta text-primary-cta-text font-bold text-xs md:text-sm shadow-sm",
-                index > 0 && "-ml-4 md:-ml-5"
-              )}
-              style={{ zIndex: visibleAvatars.length - index }}
-              title={avatar.name}
-            >
-              {avatar.imageSrc ? (
-                <ImageOrVideo imageSrc={avatar.imageSrc} videoSrc={avatar.videoSrc} />
-              ) : (
-                <span>
-                  {avatar.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")
-                    .slice(0, 2)}
-                </span>
-              )}
-            </div>
-          ))}
-          {remainingCount > 0 && (
-            <div
-              className="flex items-center justify-center size-12 md:size-16 -ml-5 rounded-full border-2 border-background card"
-              style={{ zIndex: 0 }}
-            >
-              <span className="text-sm md:text-base font-semibold">+{remainingCount}</span>
-            </div>
-          )}
-        </ScrollReveal>
       </div>
     </section>
   );

@@ -164,13 +164,114 @@ const ClippedRowStack = ({
                   {item.description}
                 </p>
 
-                {(item.imageSrc || item.videoSrc) && (
+                {(item.imageSrc || item.videoSrc) ? (
                   <div className="h-40 md:h-48 rounded-xl overflow-hidden border border-foreground/10 relative">
                     <ImageOrVideo
                       imageSrc={item.imageSrc}
                       videoSrc={item.videoSrc}
                       className="w-full h-full object-cover"
                     />
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-foreground/10 bg-card/60 p-4 relative overflow-hidden backdrop-blur-xs">
+                    {/* Render customized vector UI mockup based on tag or title */}
+                    {item.tag?.toLowerCase().includes("landscaping") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Instant Quote Estimator UI</span>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">Live Calculator</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                          <div className="p-2 rounded bg-background border border-foreground/10 font-medium">Turf & Lawns</div>
+                          <div className="p-2 rounded bg-background border border-foreground/10 font-medium">Paving & Patio</div>
+                          <div className="p-2 rounded bg-background border border-foreground/10 font-medium">Retaining Walls</div>
+                        </div>
+                        <div className="h-2 w-full bg-foreground/10 rounded-full overflow-hidden">
+                          <div className="h-full w-2/3 bg-foreground rounded-full" />
+                        </div>
+                      </div>
+                    ) : item.tag?.toLowerCase().includes("electric") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>1-Tap Call & Dispatch UI</span>
+                          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">
+                            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            Active Melbourne
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between p-3 rounded-lg bg-background border border-foreground/10">
+                          <div className="space-y-0.5">
+                            <p className="text-xs font-bold text-foreground">Emergency Electrical Call</p>
+                            <p className="text-[11px] text-foreground/60">Instant direct phone connection</p>
+                          </div>
+                          <span className="px-3 py-1.5 rounded-md bg-foreground text-background text-xs font-bold">Call Now</span>
+                        </div>
+                      </div>
+                    ) : item.tag?.toLowerCase().includes("detail") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Package Gallery & Booking</span>
+                          <span className="text-xs text-foreground/50">Ceramic & Paint Care</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="p-2.5 rounded bg-background border border-foreground/10 space-y-1">
+                            <p className="font-bold">Full Paint Correction</p>
+                            <p className="text-[10px] text-foreground/60">Stage 2 polish + gloss</p>
+                          </div>
+                          <div className="p-2.5 rounded bg-background border border-foreground/10 space-y-1">
+                            <p className="font-bold">Ceramic Shield</p>
+                            <p className="text-[10px] text-foreground/60">Multi-year protection</p>
+                          </div>
+                        </div>
+                      </div>
+                    ) : item.tag?.toLowerCase().includes("plumb") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Online Quote & Emergency Booking</span>
+                          <span className="text-xs font-bold text-foreground">Fast Dispatch</span>
+                        </div>
+                        <div className="p-3 rounded-lg bg-background border border-foreground/10 flex items-center justify-between">
+                          <div className="space-y-0.5">
+                            <p className="text-xs font-bold">Hot Water & Gasfitting</p>
+                            <p className="text-[11px] text-foreground/60">Select suburb for immediate booking</p>
+                          </div>
+                          <span className="px-2.5 py-1 rounded bg-foreground/10 text-foreground text-xs font-bold">Book Slot</span>
+                        </div>
+                      </div>
+                    ) : item.tag?.toLowerCase().includes("carpen") || item.tag?.toLowerCase().includes("build") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Project Showcase Portfolio</span>
+                          <span className="text-xs text-foreground/50">Decks & Extensions</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="h-12 rounded bg-foreground/10 border border-foreground/10 flex items-center justify-center text-[10px] font-bold">Renovations</div>
+                          <div className="h-12 rounded bg-foreground/10 border border-foreground/10 flex items-center justify-center text-[10px] font-bold">Custom Decks</div>
+                          <div className="h-12 rounded bg-foreground/10 border border-foreground/10 flex items-center justify-center text-[10px] font-bold">Pergolas</div>
+                        </div>
+                      </div>
+                    ) : item.tag?.toLowerCase().includes("hvac") ? (
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Heating & Cooling Selector</span>
+                          <span className="text-xs text-foreground/50">Ducted & Split Systems</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs">
+                          <div className="p-2.5 rounded bg-background border border-foreground/10 font-bold text-center">Split System Air Con</div>
+                          <div className="p-2.5 rounded bg-background border border-foreground/10 font-bold text-center">Ducted Gas Heating</div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 py-1">
+                        <div className="flex items-center justify-between text-xs font-semibold text-foreground/70">
+                          <span>Evlo Digital Solution</span>
+                          <span className="text-xs font-bold text-foreground">Melbourne VIC</span>
+                        </div>
+                        <div className="p-3 rounded-lg bg-background border border-foreground/10 text-xs font-medium text-foreground/80">
+                          Tailored digital assets, fast Melbourne cloud hosting & custom local service mapping.
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
 
