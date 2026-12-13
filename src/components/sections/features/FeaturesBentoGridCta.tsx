@@ -1,7 +1,9 @@
+import { useState, type CSSProperties } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { Plus } from "lucide-react";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { cls } from "@/lib/utils";
 
 type FeatureItem = {
   title: string;
@@ -14,7 +16,7 @@ interface FeaturesBentoGridCtaProps {
   tag: string;
   title: string;
   description: string;
-  features: [FeatureItem, FeatureItem, FeatureItem, FeatureItem];
+  features: FeatureItem[];
   ctaButton?: {
     text: string;
     href: string;
@@ -32,11 +34,17 @@ const FeaturesBentoGridCta = ({
   ctaButton,
   textAnimation,
 }: FeaturesBentoGridCtaProps) => {
-  const colSpans = ["md:col-span-5", "md:col-span-7", "md:col-span-7", "md:col-span-5"];
+  const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
+  const transition = reduce
+    ? { duration: 0 }
+    : { type: "spring" as const, duration: 0.4, bounce: 0 };
+  const n = features.length;
 
   return (
     <section aria-label="Features section" className="py-20">
       <div className="flex flex-col gap-8 md:gap-10">
+        {/* Section Header */}
         <div className="flex flex-col items-center gap-2 w-content-width mx-auto">
           <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
             <p>{tag}</p>
@@ -80,47 +88,123 @@ const FeaturesBentoGridCta = ({
                         </span>
                         <div className="card p-px rounded-full shrink-0 transition-transform duration-500 ease-out -translate-x-5 group-hover:translate-x-0 group-hover:rotate-6">
                           <span className="w-9 h-9 rounded-full flex items-center justify-center">
-                            <span className="text-foreground text-xs font-bold">{ctaButton.avatarLabel || "You"}</span>
+                            <span className="text-foreground text-xs font-bold">
+                              {ctaButton.avatarLabel || "You"}
+                            </span>
                           </span>
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
-                <span className="text-base font-semibold whitespace-nowrap">{ctaButton.text}</span>
+                <span className="text-base font-semibold whitespace-nowrap">
+                  {ctaButton.text}
+                </span>
               </a>
             </ScrollReveal>
           )}
         </div>
 
+        {/* Expanding Cards Container */}
         <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {features.map((feature, index) => (
-              <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 p-3 xl:p-3.5 2xl:p-4 card rounded-2xl")}>
-                <div className="h-48 xl:h-56 2xl:h-64 rounded-xl overflow-hidden bg-linear-to-br from-card via-foreground/5 to-card border border-foreground/10 p-6 flex flex-col justify-between shadow-xs">
-                  {feature.imageSrc ? (
-                    <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
-                  ) : (
-                    <>
-                      <div className="flex items-center justify-between">
-                        <span className="size-8 rounded-full bg-primary-cta text-primary-cta-text flex items-center justify-center font-black text-xs">
-                          0{index + 1}
-                        </span>
-                        <span className="text-xs font-bold text-foreground/50 uppercase tracking-wider">Evlo Digital</span>
-                      </div>
-                      <div className="text-3xl font-black text-foreground/10 uppercase tracking-widest self-end">
-                        Service 0{index + 1}
-                      </div>
-                    </>
-                  )}
-                </div>
-                <div className="flex flex-col gap-1 p-3 xl:p-3.5 2xl:p-4">
-                  <h3 className="text-2xl font-semibold leading-snug text-balance">{feature.title}</h3>
-                  <p className="text-base leading-snug text-balance">{feature.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          {n > 0 && (
+            <div
+              style={
+                {
+                  "--open-w": `calc((100cqw - ${n - 1} * 0.75rem - ${n} * 3.5rem) * ${
+                    66 / (66 + 17 * (n - 1))
+                  })`,
+                  "--closed-w": `calc((100cqw - ${n - 1} * 0.75rem - ${n} * 3.5rem) * ${
+                    17 / (66 + 17 * (n - 1))
+                  })`,
+                } as CSSProperties
+              }
+              className="@container mx-auto flex w-full flex-col gap-4 lg:min-h-[480px] lg:flex-row lg:gap-3"
+            >
+              {features.map((feature, i) => {
+                const open = i === active;
+                const indexStr = `0${i + 1}`;
+
+                return (
+                  <motion.div
+                    key={`${feature.title}-${i}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={open}
+                    onClick={() => setActive(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActive(i);
+                      }
+                    }}
+                    initial={false}
+                    animate={{ flexGrow: open ? 66 : 17 }}
+                    transition={transition}
+                    className="relative flex min-w-0 basis-auto cursor-pointer flex-col justify-between overflow-hidden rounded-2xl card border border-foreground/10 p-6 text-foreground lg:basis-0 lg:p-8"
+                  >
+                    {/* Top Row: Tag & Expand Indicator */}
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="px-3 py-1 text-xs font-bold card rounded w-fit text-foreground/75 uppercase tracking-wider shrink-0">
+                        {indexStr}
+                      </span>
+
+                      <motion.div
+                        initial={false}
+                        animate={{ rotate: open ? 45 : 0, opacity: open ? 0.6 : 1 }}
+                        transition={transition}
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-cta text-primary-cta-text"
+                      >
+                        <Plus className="h-4 w-4" />
+                      </motion.div>
+                    </div>
+
+                    {/* Content Section */}
+                    <div className="flex-1 flex flex-col justify-end pt-6">
+                      <motion.div
+                        initial={false}
+                        animate={{ opacity: open ? 1 : 0.85 }}
+                        transition={transition}
+                      >
+                        <h3 className="font-semibold text-balance text-2xl lg:text-3xl leading-snug tracking-tight">
+                          {feature.title}
+                        </h3>
+                      </motion.div>
+
+                      {/* Animated Expanded Details */}
+                      <motion.div
+                        initial={false}
+                        animate={{
+                          height: open ? "auto" : 0,
+                          opacity: open ? 1 : 0,
+                          marginTop: open ? 16 : 0,
+                        }}
+                        transition={transition}
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-4 pt-1">
+                          <p className="text-base leading-relaxed text-foreground/80 text-balance">
+                            {feature.description}
+                          </p>
+
+                          {(feature.imageSrc || feature.videoSrc) && (
+                            <div className="h-48 rounded-xl overflow-hidden border border-foreground/10 relative">
+                              <ImageOrVideo
+                                imageSrc={feature.imageSrc}
+                                videoSrc={feature.videoSrc}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
         </ScrollReveal>
       </div>
     </section>
