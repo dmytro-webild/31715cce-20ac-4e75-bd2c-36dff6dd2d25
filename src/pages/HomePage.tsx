@@ -27,7 +27,7 @@ export default function HomePage() {
         sectionDescription="Google Profile sorted & ongoing care included so you can focus on running your business."
         items={[
           {
-            title: "Apex Landscaping",
+            title: "Landscaping & Garden Design",
             description: "Brighton & Bayside Melbourne. +240% Google Map Enquiries with instant quote estimator.",
             tag: "Landscaping",
             location: "Brighton, VIC",
@@ -35,7 +35,7 @@ export default function HomePage() {
             feature: "Instant Estimator"
           },
           {
-            title: "Bayside Electrical",
+            title: "Electrical & Solar Solutions",
             description: "South East Melbourne. Top 3 Google Map Pack with 1-tap call button and suburb landing pages.",
             tag: "Electricians",
             location: "Cheltenham, VIC",
@@ -43,7 +43,7 @@ export default function HomePage() {
             feature: "1-Tap Call Button"
           },
           {
-            title: "Precision Detailing",
+            title: "Car Detailing & Paint Protection",
             description: "Richmond VIC. 35+ monthly web leads with user-centered ceramic coating package gallery.",
             tag: "Car Detailers",
             location: "Richmond, VIC",
@@ -51,7 +51,7 @@ export default function HomePage() {
             feature: "Package Gallery"
           },
           {
-            title: "ProLine Plumbing",
+            title: "Plumbing & Gasfitting",
             description: "Hawthorn & Eastern Suburbs. +190% local search leads with instant emergency booking.",
             tag: "Plumbers",
             location: "Hawthorn, VIC",
@@ -59,7 +59,7 @@ export default function HomePage() {
             feature: "Online Booking"
           },
           {
-            title: "Suburban Builders",
+            title: "Carpentry & Home Building",
             description: "Northcote & Northern Suburbs. 12 direct homeowner renovation jobs per month.",
             tag: "Carpentry & Builders",
             location: "Northcote, VIC",
@@ -67,7 +67,7 @@ export default function HomePage() {
             feature: "Project Portfolio"
           },
           {
-            title: "EverFlow HVAC & Air",
+            title: "HVAC & Air Conditioning",
             description: "Essendon & North West Melbourne. 5.0 Google rating & suburb-focused landing pages.",
             tag: "HVAC & Air Con",
             location: "Essendon, VIC",
