@@ -1,0 +1,13 @@
+import { createElement, type ComponentType } from "react";
+import * as LucideIcons from "lucide-react";
+import type { LucideProps } from "lucide-react";
+
+export type IconName = string;
+
+export default function Icon({ name, ...props }: LucideProps & { name?: IconName }) {
+  if (!name) return null;
+  const key = name.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  const iconsMap = LucideIcons as unknown as Record<string, ComponentType<LucideProps>>;
+  const IconComponent = iconsMap[key];
+  return IconComponent ? createElement(IconComponent, props) : null;
+}
