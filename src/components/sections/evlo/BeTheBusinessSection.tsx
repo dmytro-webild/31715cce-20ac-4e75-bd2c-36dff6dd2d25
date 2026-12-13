@@ -191,11 +191,11 @@ export default function BeTheBusinessSection() {
 
                     {/* Action Buttons in Card */}
                     <div className="grid grid-cols-3 gap-1.5 pt-1">
-                      <div className="bg-[#121211] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
-                        <Globe className="size-3 text-[#1F5BFF]" />
+                      <div className="bg-[#1F5BFF] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
+                        <Globe className="size-3 text-white" />
                         <span>Website</span>
                       </div>
-                      <div className="bg-[#1F5BFF] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
+                      <div className="bg-[#121211] text-white text-[10px] font-bold py-2 rounded-xl flex items-center justify-center gap-1">
                         <Phone className="size-3 text-white" />
                         <span>Call</span>
                       </div>
@@ -217,7 +217,7 @@ export default function BeTheBusinessSection() {
               </div>
 
               {/* Floating Tag 2: Your work on show */}
-              <div className="absolute top-1/2 -right-6 -translate-y-1/2 bg-[#121211] text-white shadow-xl rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-2 border border-white/10">
+              <div className="absolute top-1/2 -right-6 -translate-y-1/2 bg-white text-[#121211] shadow-xl rounded-full px-3.5 py-1.5 text-xs font-bold flex items-center gap-2 border border-black/10">
                 <CheckCircle2 className="size-3.5 text-[#1F5BFF]" />
                 <span>Your work on show</span>
               </div>

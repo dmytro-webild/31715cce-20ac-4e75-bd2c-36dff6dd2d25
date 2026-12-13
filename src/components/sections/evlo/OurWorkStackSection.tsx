@@ -28,7 +28,7 @@ const tradeCards = [
     chips: ["1-Tap Call Button", "Emergency Booking", "Commercial & Domestic"],
     mockupHeader: "Licensed Electricians & Solar Installation",
     mockupDesc: "Suburbs: Inner City, Northern & Eastern Melbourne",
-    heroTone: "bg-[#121211]",
+    heroTone: "bg-[#1E3A8A]",
     cardAccent: "bg-[#EAB308]",
   },
   {
@@ -56,7 +56,7 @@ const tradeCards = [
     chips: ["Package Gallery", "Before / After View", "Quote Calculator"],
     mockupHeader: "Prestige Detailing & Ceramic Coating Studio",
     mockupDesc: "Suburbs: South Yarra, Brighton & Metropolitan VIC",
-    heroTone: "bg-[#121211]",
+    heroTone: "bg-[#1F5BFF]",
     cardAccent: "bg-[#1F5BFF]",
   },
 ];
