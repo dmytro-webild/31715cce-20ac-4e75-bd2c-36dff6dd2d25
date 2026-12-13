@@ -26,7 +26,7 @@ export default function ProblemSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="problem" data-section="problem" data-tone="deep" className="bg-[#121211] text-white py-24 md:py-32 relative overflow-hidden">
+    <section id="problem" data-section="problem" className="bg-white text-[#121211] py-24 md:py-32 relative overflow-hidden">
       <div className="w-[var(--container)] mx-auto px-4 md:px-0 space-y-16">
         
         {/* Section Header */}
@@ -36,7 +36,7 @@ export default function ProblemSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={spring}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#1F5BFF]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121211]/5 border border-[#121211]/10 text-xs font-semibold text-[#1F5BFF]"
           >
             <TrendingUp className="size-3.5 text-[#1F5BFF]" />
             <span>The Growth Limitation</span>
@@ -45,7 +45,7 @@ export default function ProblemSection() {
           <MakroTitle
             tag="h2"
             text="Word of mouth has a ceiling."
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-[#121211]"
           />
 
           <motion.p
@@ -53,7 +53,7 @@ export default function ProblemSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ ...spring, delay: 0.15 }}
-            className="text-lg md:text-xl text-white/70 leading-relaxed"
+            className="text-lg md:text-xl text-[#121211]/75 leading-relaxed"
           >
             Relying on referrals alone caps your business growth. When local homeowners search for trades online, missing a professional website means leaving jobs on the table.
           </motion.p>
@@ -65,15 +65,15 @@ export default function ProblemSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ ...spring, delay: 0.2 }}
-          className="bg-[#1C1C1A] rounded-[28px] p-6 md:p-10 border border-white/10 space-y-6 shadow-2xl"
+          className="bg-[#F4F3EF] rounded-[28px] p-6 md:p-10 border border-black/5 space-y-6 shadow-xl"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white/60">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/10">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#121211]/70">
               Growth Trajectory Comparison
             </h3>
             <div className="flex flex-wrap items-center gap-6 text-xs font-semibold">
-              <span className="flex items-center gap-2 text-white/50">
-                <span className="w-4 h-0.5 border-t border-dashed border-white/40" />
+              <span className="flex items-center gap-2 text-[#121211]/60">
+                <span className="w-4 h-0.5 border-t border-dashed border-black/40" />
                 Word of mouth only (Flattens)
               </span>
               <span className="flex items-center gap-2 text-[#1F5BFF]">
@@ -103,15 +103,15 @@ export default function ProblemSection() {
                 y1="130"
                 x2="800"
                 y2="130"
-                stroke="#FFFFFF"
-                strokeOpacity="0.3"
+                stroke="#121211"
+                strokeOpacity="0.2"
                 strokeWidth="2"
                 strokeDasharray="6 6"
               />
               <text
                 x="16"
                 y="122"
-                fill="#FFFFFF"
+                fill="#121211"
                 fillOpacity="0.6"
                 fontSize="12"
                 fontWeight="700"
@@ -123,7 +123,8 @@ export default function ProblemSection() {
               <path
                 d="M 0 220 Q 200 170 350 135 T 800 135"
                 fill="none"
-                stroke="#666660"
+                stroke="#121211"
+                strokeOpacity="0.4"
                 strokeWidth="3"
                 strokeDasharray="4 4"
               />
@@ -150,7 +151,7 @@ export default function ProblemSection() {
           </div>
         </motion.div>
 
-        {/* 3 Dark Cards */}
+        {/* 3 Light Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {problemCards.map((card, idx) => {
             const IconComp = card.icon;
@@ -161,13 +162,13 @@ export default function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...spring, delay: idx * 0.12 }}
-                className="bg-[#1C1C1A] rounded-[28px] p-8 border border-white/10 space-y-4 hover:border-[#1F5BFF]/50 transition-all duration-300"
+                className="bg-[#F4F3EF] rounded-[28px] p-8 border border-black/5 space-y-4 hover:border-[#1F5BFF]/30 transition-all duration-300"
               >
-                <div className="size-12 rounded-2xl bg-[#1F5BFF]/15 flex items-center justify-center">
+                <div className="size-12 rounded-2xl bg-[#1F5BFF]/10 flex items-center justify-center">
                   <IconComp className="size-6 text-[#1F5BFF]" />
                 </div>
-                <h3 className="text-2xl font-extrabold text-white tracking-tight">{card.title}</h3>
-                <p className="text-sm text-white/70 leading-relaxed">{card.desc}</p>
+                <h3 className="text-2xl font-extrabold text-[#121211] tracking-tight">{card.title}</h3>
+                <p className="text-sm text-[#121211]/75 leading-relaxed">{card.desc}</p>
               </motion.div>
             );
           })}

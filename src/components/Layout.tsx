@@ -92,22 +92,24 @@ export default function Layout() {
       </main>
 
       {/* 10) FOOTER */}
-      <footer data-section="footer" className="bg-[#121211] text-white py-16 border-t border-white/10">
+      <footer data-section="footer" className="bg-white text-[#121211] py-16 border-t border-[#121211]/10">
         <div className="w-[var(--container)] mx-auto px-4 md:px-0">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#121211]/10">
             
             {/* Brand Column */}
             <div className="md:col-span-2 space-y-4">
-              <a href="#hero" className="flex items-center gap-2.5 text-white font-extrabold text-xl">
-                <span className="flex items-center justify-center size-9 rounded-full bg-[#1F5BFF] text-white font-black text-sm">
+              <a href="#hero" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-xl">
+                <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm">
                   E
                 </span>
-                <span className="font-extrabold tracking-tight">Evlo Digital</span>
+                <span className="font-extrabold tracking-tight">
+                  Evlo <span className="text-[#1F5BFF]">Digital</span>
+                </span>
               </a>
-              <p className="text-sm text-white/70 max-w-md leading-relaxed">
+              <p className="text-sm text-[#121211]/70 max-w-md leading-relaxed">
                 Helping Melbourne local businesses evolve online with high-converting websites and Google Business Profile management.
               </p>
-              <div className="flex flex-col gap-2 pt-2 text-xs text-white/70">
+              <div className="flex flex-col gap-2 pt-2 text-xs text-[#121211]/70">
                 <span className="flex items-center gap-2">
                   <MapPin className="size-3.5 text-[#1F5BFF] shrink-0" />
                   Melbourne, Victoria, Australia
@@ -125,32 +127,32 @@ export default function Layout() {
 
             {/* Navigation Links */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Navigation</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#121211]/50 mb-4">Navigation</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><a href="#hero" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
-                <li><a href="#services" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
-                <li><a href="#work" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Our Work</a></li>
-                <li><a href="#about" className="text-white/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
-                <li><a href="#contact" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
+                <li><a href="#hero" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
+                <li><a href="#services" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
+                <li><a href="#work" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Our Work</a></li>
+                <li><a href="#about" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
+                <li><a href="#contact" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
               </ul>
             </div>
 
             {/* Legal Links */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Legal</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#121211]/50 mb-4">Legal</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><Link to="/privacy" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-white/80 hover:text-[#1F5BFF] transition-colors">Terms of Service</Link></li>
+                <li><Link to="/privacy" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Terms of Service</Link></li>
               </ul>
-              <div className="mt-6 pt-4 border-t border-white/10">
-                <p className="text-xs text-white/50 leading-relaxed italic">
+              <div className="mt-6 pt-4 border-t border-[#121211]/10">
+                <p className="text-xs text-[#121211]/50 leading-relaxed italic">
                   “Word of mouth has a ceiling. Marketing doesn’t.”
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
+          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#121211]/60">
             <p>© Evlo Digital, ABN 74 576 360 949, Melbourne, Victoria, Australia.</p>
             <p>Built for Melbourne local businesses.</p>
           </div>

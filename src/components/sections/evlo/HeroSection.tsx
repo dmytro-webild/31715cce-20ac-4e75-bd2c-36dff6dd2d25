@@ -4,27 +4,27 @@ import MakroTitle from "@/components/kit/MakroTitle";
 // 5 trade-inspired shape card themes (shapes only, no words, no text, no photos)
 const cardThemes = [
   {
-    bg: "bg-[#18281A]",
-    border: "border-[#2E7D32]/50",
-    headerBg: "bg-[#1B5E20]",
+    bg: "bg-[#E8F5E9]",
+    border: "border-[#2E7D32]/30",
+    headerBg: "bg-[#C8E6C9]",
     imgBlock: "bg-[#2E7D32]",
-    lineColor: "bg-[#81C784]",
+    lineColor: "bg-[#2E7D32]",
     btnColor: "bg-[#4CAF50]",
   },
   {
-    bg: "bg-[#141413]",
+    bg: "bg-[#FEF9C3]",
     border: "border-[#EAB308]/40",
-    headerBg: "bg-[#262624]",
+    headerBg: "bg-[#FEF08A]",
     imgBlock: "bg-[#EAB308]",
-    lineColor: "bg-[#FEF08A]",
+    lineColor: "bg-[#CA8A04]",
     btnColor: "bg-[#CA8A04]",
   },
   {
-    bg: "bg-[#0F2338]",
+    bg: "bg-[#E0F2FE]",
     border: "border-[#0284C7]/40",
-    headerBg: "bg-[#0369A1]",
+    headerBg: "bg-[#BAE6FD]",
     imgBlock: "bg-[#0284C7]",
-    lineColor: "bg-[#7DD3FC]",
+    lineColor: "bg-[#0369A1]",
     btnColor: "bg-[#38BDF8]",
   },
   {
@@ -36,12 +36,12 @@ const cardThemes = [
     btnColor: "bg-[#1F5BFF]",
   },
   {
-    bg: "bg-[#1E293B]",
-    border: "border-slate-600/50",
-    headerBg: "bg-[#0F172A]",
-    imgBlock: "bg-[#475569]",
-    lineColor: "bg-[#94A3B8]",
-    btnColor: "bg-[#64748B]",
+    bg: "bg-[#F4F3EF]",
+    border: "border-slate-300",
+    headerBg: "bg-slate-200",
+    imgBlock: "bg-[#1F5BFF]",
+    lineColor: "bg-[#121211]/60",
+    btnColor: "bg-[#121211]",
   },
 ];
 
@@ -50,16 +50,16 @@ function WebsiteMockupCard({ themeIdx }: { themeIdx: number }) {
   const theme = cardThemes[themeIdx % cardThemes.length];
   return (
     <div
-      className={`w-36 sm:w-44 h-24 sm:h-28 rounded-xl p-2.5 ${theme.bg} ${theme.border} border shadow-2xl flex flex-col justify-between overflow-hidden pointer-events-none select-none`}
+      className={`w-36 sm:w-44 h-24 sm:h-28 rounded-xl p-2.5 ${theme.bg} ${theme.border} border shadow-xl flex flex-col justify-between overflow-hidden pointer-events-none select-none`}
     >
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between pb-1.5 border-b border-white/10">
+      <div className="flex items-center justify-between pb-1.5 border-b border-black/10">
         <div className="flex items-center gap-1">
           <span className="size-1.5 rounded-full bg-red-400/80" />
           <span className="size-1.5 rounded-full bg-amber-400/80" />
           <span className="size-1.5 rounded-full bg-emerald-400/80" />
         </div>
-        <div className="h-1.5 w-12 rounded-full bg-white/20" />
+        <div className="h-1.5 w-12 rounded-full bg-black/20" />
       </div>
 
       {/* Center Layout: Coloured Image Block & Heading Lines */}
@@ -75,7 +75,7 @@ function WebsiteMockupCard({ themeIdx }: { themeIdx: number }) {
       {/* Bottom Button Shape & Footer Line */}
       <div className="flex items-center justify-between pt-1">
         <div className={`h-3 w-10 sm:w-12 rounded-full ${theme.btnColor}`} />
-        <div className="h-1 w-6 rounded-full bg-white/30" />
+        <div className="h-1 w-6 rounded-full bg-black/20" />
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export default function HeroSection() {
     <section
       id="hero"
       data-section="hero"
-      className="relative isolate overflow-hidden bg-[#0C0C0B] min-h-[92vh] md:min-h-screen flex items-center justify-center py-20 text-foreground"
+      className="relative isolate overflow-hidden bg-white min-h-[92vh] md:min-h-screen flex items-center justify-center py-20 text-foreground"
     >
       {/* 3D Tunnel Perspective Container */}
       <div
