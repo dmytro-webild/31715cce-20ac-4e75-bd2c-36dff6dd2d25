@@ -14,6 +14,9 @@ export type ClippedRowStackItem = {
   label?: string;
   title: string;
   description: string;
+  tag?: string;
+  metric?: string;
+  feature?: string;
   imageSrc?: string;
   videoSrc?: string;
   linkText?: string;
@@ -126,12 +129,33 @@ const ClippedRowStack = ({
 
               {/* Title & Index Section */}
               <div className="flex flex-col gap-3 pt-2 min-[880px]:w-5/12 shrink-0">
-                <span className="px-3 py-1 text-xs font-bold card rounded w-fit text-foreground/75 uppercase tracking-wider shrink-0">
-                  {indexStr}
-                </span>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="px-3 py-1 text-xs font-bold card rounded w-fit text-foreground/75 uppercase tracking-wider shrink-0">
+                    {indexStr}
+                  </span>
+                  {item.tag && (
+                    <span className="px-2.5 py-0.5 text-xs font-semibold text-foreground/80 rounded-full bg-foreground/5 border border-foreground/15">
+                      {item.tag}
+                    </span>
+                  )}
+                </div>
                 <h3 className="text-balance text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-tight">
                   {item.title}
                 </h3>
+                {(item.metric || item.feature) && (
+                  <div className="flex items-center gap-2 mt-1 flex-wrap">
+                    {item.metric && (
+                      <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
+                        {item.metric}
+                      </span>
+                    )}
+                    {item.feature && (
+                      <span className="text-xs font-medium text-foreground/70 border border-foreground/15 px-2.5 py-1 rounded-full">
+                        {item.feature}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Description & Media Section */}

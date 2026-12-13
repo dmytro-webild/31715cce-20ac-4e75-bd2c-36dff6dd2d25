@@ -28,51 +28,45 @@ export default function HomePage() {
         items={[
           {
             title: "Landscaping & Garden Design",
-            description: "Brighton & Bayside Melbourne. +240% Google Map Enquiries with instant quote estimator.",
+            description: "Custom digital presence with instant quote estimator and interactive project showcase for local outdoor living services.",
             tag: "Landscaping",
-            location: "Brighton, VIC",
             metric: "+240% Google Leads",
             feature: "Instant Estimator"
           },
           {
             title: "Electrical & Solar Solutions",
-            description: "South East Melbourne. Top 3 Google Map Pack with 1-tap call button and suburb landing pages.",
+            description: "High-conversion trade website featuring 1-tap call button and tailored service landing pages.",
             tag: "Electricians",
-            location: "Cheltenham, VIC",
             metric: "Top 3 Google Rank",
             feature: "1-Tap Call Button"
           },
           {
             title: "Car Detailing & Paint Protection",
-            description: "Richmond VIC. 35+ monthly web leads with user-centered ceramic coating package gallery.",
+            description: "Interactive package gallery showcasing ceramic coating and detailing services with seamless online booking.",
             tag: "Car Detailers",
-            location: "Richmond, VIC",
             metric: "35+ Monthly Leads",
             feature: "Package Gallery"
           },
           {
             title: "Plumbing & Gasfitting",
-            description: "Hawthorn & Eastern Suburbs. +190% local search leads with instant emergency booking.",
+            description: "Mobile-optimized trade platform with emergency booking button and online quote requests.",
             tag: "Plumbers",
-            location: "Hawthorn, VIC",
             metric: "+190% Search Leads",
             feature: "Online Booking"
           },
           {
             title: "Carpentry & Home Building",
-            description: "Northcote & Northern Suburbs. 12 direct homeowner renovation jobs per month.",
+            description: "High-impact portfolio showcase presenting renovation projects and custom home builds.",
             tag: "Carpentry & Builders",
-            location: "Northcote, VIC",
             metric: "12 Direct Jobs/mo",
             feature: "Project Portfolio"
           },
           {
             title: "HVAC & Air Conditioning",
-            description: "Essendon & North West Melbourne. 5.0 Google rating & suburb-focused landing pages.",
+            description: "Interactive seasonal heating and cooling selector with verified customer review integration.",
             tag: "HVAC & Air Con",
-            location: "Essendon, VIC",
             metric: "#1 Suburb Ranking",
-            feature: "Suburb Landing Pages"
+            feature: "Service Landing Pages"
           }
         ]}
         textAnimation="fade"

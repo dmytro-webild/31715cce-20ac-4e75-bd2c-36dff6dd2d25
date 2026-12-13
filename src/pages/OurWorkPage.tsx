@@ -5,9 +5,9 @@ export default function OurWorkPage() {
   const projects = [
     {
       title: "Landscaping & Outdoor Living Showcase",
-      location: "Brighton & Bayside Melbourne",
+      location: "Bayside Trade Area",
       category: "Landscaping & Garden Design",
-      challenge: "Relying purely on Instagram DMs and word of mouth. Quotes were disorganized and high-value Melbourne homeowners were hard to capture.",
+      challenge: "Relying purely on Instagram DMs and word of mouth. Quotes were disorganized and high-value homeowners were hard to capture.",
       solution: "Art-directed shoot of completed paving, timber decking, and garden transformations, combined with a user-centered instant project cost calculator.",
       results: [
         "+240% increase in Google Map enquiries",
@@ -18,9 +18,9 @@ export default function OurWorkPage() {
     {
       title: "Electrical & Solar Solutions Showcase",
       category: "Electricians & Solar Installers",
-      location: "Cheltenham & South East Melbourne",
+      location: "South East Service Area",
       challenge: "No website. Competitors were winning all local Google searches for emergency switchboard upgrades and EV charger installations.",
-      solution: "High-speed mobile website with 1-tap call button, Google Profile verification, and suburb landing pages covering 14 South East Melbourne suburbs.",
+      solution: "High-speed mobile website with 1-tap call button, Google Profile verification, and suburb landing pages covering local service suburbs.",
       results: [
         "From 0 to 45+ organic monthly job calls",
         "Top 3 Google Map Pack in service area",
@@ -30,7 +30,7 @@ export default function OurWorkPage() {
     {
       title: "Auto Detailing & Paint Protection Showcase",
       category: "Car Detailers & Ceramic Coating",
-      location: "Richmond & Inner East Melbourne",
+      location: "Inner East Trade Area",
       challenge: "Word of mouth reached a plateau. Hard to demonstrate why premium ceramic coating packages were worth 3x cheap car washes.",
       solution: "Visual photography shoot capturing glossy paint reflections, user-centered package breakdown, and direct online slot booking.",
       results: [
@@ -42,7 +42,7 @@ export default function OurWorkPage() {
     {
       title: "Carpentry & Home Building Showcase",
       category: "Carpentry & Renovations",
-      location: "Northcote & Northern Suburbs Melbourne",
+      location: "Northern Suburbs Trade Area",
       challenge: "Relying on builder referrals. Wanted direct homeowner renovation jobs for higher profit margins.",
       solution: "Clean portfolio showcase featuring high-res before/after project sliders and clear process explanation.",
       results: [
@@ -53,18 +53,18 @@ export default function OurWorkPage() {
     {
       title: "Plumbing & Emergency Gasfitters Showcase",
       category: "Plumbers & Gasfitters",
-      location: "Hawthorn & Eastern Suburbs Melbourne",
+      location: "Eastern Suburbs Service Area",
       challenge: "Losing out on high-urgency local Google searches for hot water replacements and blocked drains to big corporate plumbing networks.",
       solution: "Ultra-fast mobile site with 1-tap emergency dispatch button, online quote request, and automated SMS confirmation.",
       results: [
         "+190% boost in high-margin emergency service calls",
-        "Top 3 rank across 12 Eastern suburbs"
+        "Top 3 rank across local service suburbs"
       ]
     },
     {
       title: "HVAC & Air Conditioning Showcase",
       category: "HVAC & Air Conditioning",
-      location: "Essendon & North West Melbourne",
+      location: "North West Service Area",
       challenge: "Outdated brand online. Difficulty converting seasonal split-system HVAC enquiries into booked installations.",
       solution: "Custom web app with interactive seasonal cooling/heating selector, Google Business Profile optimization, and automated review collection.",
       results: [
