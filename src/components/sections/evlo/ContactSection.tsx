@@ -174,7 +174,7 @@ export default function ContactSection() {
                 {/* Estimated Budget Options */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-[#121211]/70 uppercase tracking-wider">
-                    Estimated Budget
+                    Estimated Budget *
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
@@ -188,6 +188,7 @@ export default function ContactSection() {
                           type="radio"
                           name="budget"
                           value={budget.value}
+                          required
                           className="peer sr-only"
                         />
                         <div className="w-full py-3 px-2 text-center rounded-2xl bg-white border border-black/10 text-[#121211] text-xs sm:text-sm font-semibold peer-checked:bg-[#1F5BFF] peer-checked:text-white peer-checked:border-[#1F5BFF] peer-checked:shadow-xs group-hover:border-[#1F5BFF]/50 transition-all duration-200 select-none">

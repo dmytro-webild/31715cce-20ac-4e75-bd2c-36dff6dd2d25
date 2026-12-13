@@ -183,7 +183,7 @@ export default function ContactPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">
-                  Estimated Budget
+                  Estimated Budget *
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
@@ -197,6 +197,7 @@ export default function ContactPage() {
                         type="radio"
                         name="budget"
                         value={budget.value}
+                        required
                         className="peer sr-only"
                       />
                       <div className="w-full py-3 px-3 text-center rounded-xl bg-background border border-foreground/15 text-foreground text-xs sm:text-sm font-semibold peer-checked:bg-[#1F5BFF] peer-checked:text-white peer-checked:border-[#1F5BFF] group-hover:border-[#1F5BFF]/50 transition-all duration-200 select-none">
