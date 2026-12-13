@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "What does Ongoing Care cover?",
-    a: "Ongoing care includes fast Australian cloud hosting, domain security, SSL certificates, and regular updates whenever you need to add photos or new services.",
+    a: "Ongoing care includes reliable web hosting, domain security, SSL certificates, and regular updates whenever you need to add photos or new services.",
   },
 ];
 

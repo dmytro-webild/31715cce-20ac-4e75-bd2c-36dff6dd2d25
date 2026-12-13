@@ -20,7 +20,7 @@ const steps = [
   {
     num: "4",
     title: "Ongoing care",
-    desc: "We host, secure, and update your website every month so you can focus 100% on running your trade.",
+    desc: "We look after the technical side once you are live, so your website and Google profile stay up to date while you get on with the job.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function HowItWorksSection() {
               >
                 <div className="space-y-4">
                   
-                  {/* Orange Numbered Circle */}
+                  {/* Blue Numbered Circle */}
                   <div className="size-12 rounded-full bg-[#1F5BFF] text-white font-extrabold text-xl flex items-center justify-center shadow-md shrink-0">
                     {step.num}
                   </div>

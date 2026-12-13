@@ -12,7 +12,7 @@ export default function ContactSection() {
   return (
     <section id="contact" data-section="contact" data-tone="deep" className="bg-[#121211] text-white py-24 md:py-32 relative overflow-hidden">
       
-      {/* Orange Radial Glow Background */}
+      {/* Blue Radial Glow Background */}
       <div className="absolute top-0 right-0 size-96 sm:size-[500px] bg-[#1F5BFF] opacity-20 blur-[140px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 size-80 bg-[#1F5BFF] opacity-10 blur-[120px] rounded-full pointer-events-none" />
 
@@ -30,7 +30,7 @@ export default function ContactSection() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#1F5BFF]"
             >
               <Sparkles className="size-3.5 text-[#1F5BFF]" />
-              <span>100% Free & Zero Obligation</span>
+              <span>Free Custom Mock-Up & Zero Obligation</span>
             </motion.div>
 
             <MakroTitle

@@ -110,7 +110,7 @@ export default function ServicesSection() {
                   <div className="text-xs font-bold text-[#121211]">Google Maps Listing</div>
                   <div className="flex items-center gap-1 text-[11px] text-amber-500 font-semibold">
                     <Star className="size-3 fill-amber-400 text-amber-400" />
-                    <span>5.0 Star Rating</span>
+                    <span>Verified Profile</span>
                   </div>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function ServicesSection() {
                     Suburbs Targeted
                   </span>
                   <span className="text-[9px] font-semibold bg-[#1F5BFF]/10 text-[#1F5BFF] px-2 py-0.5 rounded-md">
-                    Top 3 Rank
+                    Google Maps
                   </span>
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function ServicesSection() {
                 Google Business Profile
               </h3>
               <p className="text-sm text-[#121211]/75 leading-relaxed">
-                Setup, verification, and local optimization so your trade business ranks near the top of Google Search and Google Maps when local clients look for help.
+                Setup, verification, and local optimization so your trade business ranks prominently on Google Search and Google Maps when local clients look for help.
               </p>
             </div>
           </motion.div>
@@ -161,22 +161,22 @@ export default function ServicesSection() {
                   System Health
                 </span>
                 <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">
-                  100% Uptime
+                  Active
                 </span>
               </div>
 
               {/* Status Rows */}
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#F7F7F6]">
-                  <span className="font-semibold text-[#121211]/80">Australian Cloud Hosting</span>
+                  <span className="font-semibold text-[#121211]/80">Reliable Web Hosting</span>
                   <span className="text-emerald-600 font-bold flex items-center gap-1">
-                    <CheckCircle2 className="size-3" /> Good
+                    <CheckCircle2 className="size-3" /> Active
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#F7F7F6]">
                   <span className="font-semibold text-[#121211]/80">SSL Security Certificate</span>
                   <span className="text-emerald-600 font-bold flex items-center gap-1">
-                    <CheckCircle2 className="size-3" /> Good
+                    <CheckCircle2 className="size-3" /> Active
                   </span>
                 </div>
                 <div className="flex items-center justify-between p-2 rounded-lg bg-[#F7F7F6]">
@@ -194,12 +194,36 @@ export default function ServicesSection() {
                 Ongoing Care
               </h3>
               <p className="text-sm text-[#121211]/75 leading-relaxed">
-                Fast local hosting, domain management, SSL security, daily backups, and ongoing updates included so your site stays fast, safe, and up to date.
+                We look after the technical side once you are live, so your website and Google profile stay up to date while you get on with the job.
               </p>
             </div>
           </motion.div>
 
         </div>
+
+        {/* Also Available Row */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ ...spring, delay: 0.2 }}
+          className="pt-10 border-t border-[#121211]/10 flex flex-col sm:flex-row items-center justify-center gap-4 text-center"
+        >
+          <span className="text-sm font-bold text-[#121211]/70 uppercase tracking-wider">
+            Also available:
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="px-5 py-2.5 rounded-full bg-[#1F5BFF]/10 border border-[#1F5BFF]/30 text-sm font-extrabold text-[#1F5BFF] hover:bg-[#1F5BFF] hover:text-white transition-all duration-300 shadow-xs cursor-default">
+              Google Ads
+            </span>
+            <span className="px-5 py-2.5 rounded-full bg-[#1F5BFF]/10 border border-[#1F5BFF]/30 text-sm font-extrabold text-[#1F5BFF] hover:bg-[#1F5BFF] hover:text-white transition-all duration-300 shadow-xs cursor-default">
+              Meta Ads
+            </span>
+            <span className="px-5 py-2.5 rounded-full bg-[#1F5BFF]/10 border border-[#1F5BFF]/30 text-sm font-extrabold text-[#1F5BFF] hover:bg-[#1F5BFF] hover:text-white transition-all duration-300 shadow-xs cursor-default">
+              SEO
+            </span>
+          </div>
+        </motion.div>
 
       </div>
     </section>

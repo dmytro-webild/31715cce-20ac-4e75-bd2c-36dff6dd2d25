@@ -48,16 +48,16 @@ const tradeCards = [
   {
     trade: "Car Detailing",
     tagline: "Interactive paint protection & ceramic coating package gallery.",
-    bg: "bg-[#FFEDD5]",
-    border: "border-[#FDBA74]",
-    accentText: "text-[#C2410C]",
-    accentBg: "bg-[#EA580C]",
-    badgeBg: "bg-[#FFD8A8]",
+    bg: "bg-[#EFF6FF]",
+    border: "border-[#93C5FD]",
+    accentText: "text-[#1E40AF]",
+    accentBg: "bg-[#1F5BFF]",
+    badgeBg: "bg-[#DBEAFE]",
     chips: ["Package Gallery", "Before / After View", "Quote Calculator"],
     mockupHeader: "Prestige Detailing & Ceramic Coating Studio",
     mockupDesc: "Suburbs: South Yarra, Brighton & Metropolitan VIC",
     heroTone: "bg-[#121211]",
-    cardAccent: "bg-[#EA580C]",
+    cardAccent: "bg-[#1F5BFF]",
   },
 ];
 
@@ -171,9 +171,9 @@ export default function OurWorkStackSection() {
 
                   {/* Mockup Hero Banner */}
                   <div className={`${card.heroTone} text-white rounded-xl p-4 space-y-2`}>
-                    <div className="flex items-center gap-1 text-[10px] text-amber-400 font-bold">
-                      <Star className="size-3 fill-amber-400" />
-                      <span>5.0 Star Rated Local Trade</span>
+                    <div className="flex items-center gap-1 text-[10px] text-[#1F5BFF] font-bold">
+                      <Star className="size-3 fill-[#1F5BFF] text-[#1F5BFF]" />
+                      <span>Verified Local Trade</span>
                     </div>
                     <div className="text-sm font-extrabold leading-tight">
                       {card.mockupHeader}

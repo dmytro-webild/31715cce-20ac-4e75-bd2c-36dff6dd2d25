@@ -128,13 +128,13 @@ export default function ProblemSection() {
                 strokeDasharray="4 4"
               />
 
-              {/* Orange Rising Line Area Fill */}
+              {/* Blue Rising Line Area Fill */}
               <path
                 d="M 0 220 Q 200 170 350 135 T 800 20 L 800 240 L 0 240 Z"
                 fill="url(#blueGlow)"
               />
 
-              {/* Orange Rising Line (Website + Google) */}
+              {/* Blue Rising Line (Website + Google) */}
               <path
                 d="M 0 220 Q 200 170 350 135 Q 550 90 800 20"
                 fill="none"
@@ -143,7 +143,7 @@ export default function ProblemSection() {
                 strokeLinecap="round"
               />
 
-              {/* Pulsing End Dot on Orange Line */}
+              {/* Pulsing End Dot on Blue Line */}
               <circle cx="800" cy="20" r="7" fill="#1F5BFF" className="animate-pulse" />
               <circle cx="800" cy="20" r="14" fill="#1F5BFF" fillOpacity="0.3" className="animate-ping" />
             </svg>
