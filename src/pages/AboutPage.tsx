@@ -41,7 +41,7 @@ export default function AboutPage() {
           </p>
 
           <div className="pt-2">
-            <Button text="Get a Free Mock-Up" href="/contact" variant="primary" animate={false} />
+            <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} />
           </div>
         </div>
 

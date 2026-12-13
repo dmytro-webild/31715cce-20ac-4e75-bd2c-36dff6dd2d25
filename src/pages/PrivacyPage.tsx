@@ -1,6 +1,6 @@
 export default function PrivacyPage() {
   return (
-    <div className="w-content-width mx-auto px-4 md:px-0 py-12 space-y-8">
+    <div className="w-content-width mx-auto px-4 md:px-0 pt-28 md:pt-32 pb-12 space-y-8">
       <div className="space-y-4">
         <h1 className="text-4xl md:text-6xl font-extrabold text-foreground tracking-tight">
           Privacy Policy

@@ -117,7 +117,7 @@ export default function ServicesPage() {
               </div>
 
               <div className="pt-4">
-                <Button text="Get a Free Mock-Up" href="/contact" variant="primary" animate={false} />
+                <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} />
               </div>
             </div>
 
@@ -152,7 +152,7 @@ export default function ServicesPage() {
           Request a free website mock-up. We will assess your current online presence and show you exactly what your business could look like online.
         </p>
         <div className="pt-4 flex justify-center">
-          <Button text="Claim Your Free Mock-Up" href="/contact" variant="secondary" animate={false} />
+          <Button text="Claim Your Free Mock-Up" href="/#contact" variant="secondary" animate={false} />
         </div>
       </div>
 
