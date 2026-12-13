@@ -28,18 +28,51 @@ export default function HomePage() {
         items={[
           {
             title: "Apex Landscaping",
-            description: "Brighton & Bayside Melbourne. +240% Google Map Enquiries with art-directed shoots and instant quote estimator.",
-            tag: "Landscaping"
+            description: "Brighton & Bayside Melbourne. +240% Google Map Enquiries with instant quote estimator.",
+            tag: "Landscaping",
+            location: "Brighton, VIC",
+            metric: "+240% Google Leads",
+            feature: "Instant Estimator"
           },
           {
             title: "Bayside Electrical",
             description: "South East Melbourne. Top 3 Google Map Pack with 1-tap call button and suburb landing pages.",
-            tag: "Electricians"
+            tag: "Electricians",
+            location: "Cheltenham, VIC",
+            metric: "Top 3 Google Rank",
+            feature: "1-Tap Call Button"
           },
           {
             title: "Precision Detailing",
             description: "Richmond VIC. 35+ monthly web leads with user-centered ceramic coating package gallery.",
-            tag: "Car Detailers"
+            tag: "Car Detailers",
+            location: "Richmond, VIC",
+            metric: "35+ Monthly Leads",
+            feature: "Package Gallery"
+          },
+          {
+            title: "ProLine Plumbing",
+            description: "Hawthorn & Eastern Suburbs. +190% local search leads with instant emergency booking.",
+            tag: "Plumbers",
+            location: "Hawthorn, VIC",
+            metric: "+190% Search Leads",
+            feature: "Online Booking"
+          },
+          {
+            title: "Suburban Builders",
+            description: "Northcote & Northern Suburbs. 12 direct homeowner renovation jobs per month.",
+            tag: "Carpentry & Builders",
+            location: "Northcote, VIC",
+            metric: "12 Direct Jobs/mo",
+            feature: "Project Portfolio"
+          },
+          {
+            title: "EverFlow HVAC & Air",
+            description: "Essendon & North West Melbourne. 5.0 Google rating & suburb-focused landing pages.",
+            tag: "HVAC & Air Con",
+            location: "Essendon, VIC",
+            metric: "#1 Suburb Ranking",
+            feature: "Suburb Landing Pages"
           }
         ]}
         textAnimation="fade"

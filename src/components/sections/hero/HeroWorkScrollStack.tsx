@@ -10,6 +10,16 @@ import { useButtonClick } from "@/hooks/useButtonClick";
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface WorkItem {
+  title: string;
+  description: string;
+  imageSrc?: string;
+  tag: string;
+  location?: string;
+  metric?: string;
+  feature?: string;
+}
+
 interface HeroWorkScrollStackProps {
   tag: string;
   title: string;
@@ -20,11 +30,7 @@ interface HeroWorkScrollStackProps {
   sectionTag: string;
   sectionTitle: string;
   sectionDescription: string;
-  items: [
-    { title: string; description: string; imageSrc?: string; tag: string },
-    { title: string; description: string; imageSrc?: string; tag: string },
-    { title: string; description: string; imageSrc?: string; tag: string }
-  ];
+  items: WorkItem[];
   secondaryButton?: { text: string; href: string };
   heroAnimationDelay?: number;
   textAnimation: "slide-up" | "fade-blur" | "fade";
@@ -240,42 +246,93 @@ const HeroWorkScrollStack = ({
               />
             </div>
 
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {items.map((item, index) => {
-                const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : card3Ref;
+                const cardRef = index === 0 ? card1Ref : index === 1 ? card2Ref : index === 2 ? card3Ref : null;
                 return (
-                  <div key={item.title} className="flex flex-col gap-3 xl:gap-4 2xl:gap-5">
+                  <div key={item.title} className="flex flex-col gap-3 group">
                     <div
                       ref={cardRef}
-                      className="aspect-4/3 rounded-2xl shadow-2xl relative card p-2 xl:p-3 2xl:p-4"
+                      className="aspect-16/10 rounded-2xl shadow-xl relative card p-2 xl:p-2.5 transition-colors duration-300 group-hover:shadow-2xl"
                     >
-                      <div className="w-full h-full aspect-4/3 rounded-xl overflow-hidden relative border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card p-6 flex flex-col justify-between">
+                      <div className="w-full h-full aspect-16/10 rounded-xl overflow-hidden relative border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card p-3.5 flex flex-col justify-between group-hover:border-foreground/20 transition-colors">
                         {item.imageSrc ? (
                           <>
                             <ImageOrVideo imageSrc={item.imageSrc} className="w-full h-full object-cover" />
-                            <span className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 2xl:bottom-4 2xl:left-4 px-3 py-1.5 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
+                            <span className="absolute bottom-2 left-2 px-3 py-1 text-xs font-medium text-primary-cta-text rounded-full backdrop-blur-xl bg-primary-cta-text/15 border border-primary-cta-text/20">
                               {item.tag}
                             </span>
                           </>
                         ) : (
                           <>
-                            <div className="flex items-center justify-between">
-                              <span className="px-3 py-1 text-xs font-bold text-foreground rounded-full bg-card border border-foreground/15">
-                                {item.tag}
+                            {/* Background decorative grid pattern */}
+                            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-foreground)_0.06,transparent_60%)] opacity-30 pointer-events-none" />
+
+                            {/* Card Header */}
+                            <div className="flex items-center justify-between gap-2 z-10">
+                              <div className="flex items-center gap-1.5">
+                                <span className="px-2.5 py-0.5 text-xs font-bold text-foreground rounded-full bg-card border border-foreground/15 shadow-xs">
+                                  {item.tag}
+                                </span>
+                                {item.location && (
+                                  <span className="text-[11px] font-medium text-foreground/50 hidden sm:inline">
+                                    {item.location}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/40">
+                                Evlo Build
                               </span>
-                              <span className="text-xs font-semibold text-foreground/40">Evlo Digital</span>
                             </div>
-                            <div>
-                              <p className="text-2xl font-black text-foreground/15 uppercase tracking-widest">{item.tag}</p>
+
+                            {/* Embedded Mini Dashboard Component */}
+                            <div className="my-1 z-10 flex flex-col justify-center">
+                              <div className="card rounded-lg p-2.5 border border-foreground/10 bg-background/80 backdrop-blur-xs space-y-1.5 shadow-sm group-hover:border-foreground/20 transition-colors">
+                                <div className="flex items-center justify-between border-b border-foreground/10 pb-1.5 gap-2">
+                                  <div className="flex items-center gap-1.5 min-w-0">
+                                    <span className="size-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                                    <span className="text-xs font-bold text-foreground truncate">
+                                      {item.title}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded shrink-0">
+                                    <span>★ 5.0</span>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center justify-between text-xs pt-0.5 gap-1.5">
+                                  {item.metric && (
+                                    <span className="font-extrabold text-foreground bg-foreground/10 px-2 py-0.5 rounded text-[10px] whitespace-nowrap">
+                                      {item.metric}
+                                    </span>
+                                  )}
+                                  {item.feature && (
+                                    <span className="text-[10px] font-medium text-foreground/60 border border-foreground/15 px-2 py-0.5 rounded-full truncate">
+                                      {item.feature}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Card Footer */}
+                            <div className="flex items-end justify-between z-10">
+                              <p className="text-sm font-black text-foreground/20 uppercase tracking-widest truncate">
+                                {item.tag}
+                              </p>
+                              <div className="flex items-center gap-1 text-[10px] text-foreground/50 font-mono">
+                                <span className="hidden xs:inline">VERIFIED</span>
+                                <div className="size-1.5 rounded-full bg-emerald-500" />
+                              </div>
                             </div>
                           </>
                         )}
                       </div>
                     </div>
-                    <p className="text-lg md:text-xl lg:text-2xl leading-snug">
-                      <span className="font-semibold text-foreground">{item.title}. </span>
-                      <span className="text-foreground/50">{item.description}</span>
-                    </p>
+                    <div className="px-1 space-y-0.5">
+                      <p className="text-base font-bold text-foreground leading-snug">{item.title}</p>
+                      <p className="text-sm text-foreground/60 leading-snug">{item.description}</p>
+                    </div>
                   </div>
                 );
               })}
