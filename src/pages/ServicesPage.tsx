@@ -15,7 +15,7 @@ export default function ServicesPage() {
         "Social media & Google profile visual assets"
       ],
       icon: Camera,
-      imageSrc: "photo://professional photographer shooting art directed photos of tradesperson working in modern home"
+      imageSrc: "https://img.b2bpic.net/free-photo/front-view-artist-apron-holding-retro-camera_23-2148372208.jpg"
     },
     {
       id: "web-design",
@@ -29,7 +29,7 @@ export default function ServicesPage() {
         "Ultra-fast performance & Melbourne hosting"
       ],
       icon: Layout,
-      imageSrc: "photo://modern user centered interface design preview on tablet and laptop"
+      imageSrc: "https://img.b2bpic.net/free-photo/laptop-calculator-pencil-scissor-cell-phone-wireless-speaker-ebook-reader-wooden-desk_23-2147916438.jpg"
     },
     {
       id: "google-profile",
@@ -43,7 +43,7 @@ export default function ServicesPage() {
         "Review request system & ongoing profile updates"
       ],
       icon: Search,
-      imageSrc: "photo://smartphone screen showing top ranked local Google Business Profile on map"
+      imageSrc: "https://img.b2bpic.net/free-photo/high-angle-friends-holding-smartphones_23-2150233621.jpg"
     },
     {
       id: "local-seo",
@@ -57,7 +57,7 @@ export default function ServicesPage() {
         "Google Search Console & analytics tracking"
       ],
       icon: Globe,
-      imageSrc: "photo://melbourne digital search engine optimization map diagram"
+      imageSrc: "https://img.b2bpic.net/free-vector/seo-control-panel-concept-hand-presses-button-control-panel-seo_1284-42051.jpg"
     },
     {
       id: "ongoing-care",
@@ -71,7 +71,7 @@ export default function ServicesPage() {
         "Direct email & phone support in Melbourne"
       ],
       icon: ShieldCheck,
-      imageSrc: "photo://happy client working with digital designer on laptop"
+      imageSrc: "https://img.b2bpic.net/free-photo/it-employees-startup-office-working-computer-desks_482257-125003.jpg"
     }
   ];
 
