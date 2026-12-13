@@ -48,8 +48,8 @@ export default function AboutPage() {
         <div className="rounded-3xl overflow-hidden card p-8 border border-foreground/10 space-y-6">
           <div className="h-64 rounded-2xl overflow-hidden bg-foreground/5">
             <img 
-              src="photo://melbourne business founder working on laptop at modern workspace" 
-              alt="Evlo Digital Melbourne" 
+              src="https://img.b2bpic.net/free-photo/business-man-talking-online-videocall-meeting-with-webcam-using-remote-teleconference-chat-meet-with-colleagues-internet-chatting-videoconference-call-laptop-telework_482257-47600.jpg" 
+              alt="Business man talking on online videocall meeting with webcam, using remote teleconference chat to meet with colleagues o" 
               className="w-full h-full object-cover"
             />
           </div>
