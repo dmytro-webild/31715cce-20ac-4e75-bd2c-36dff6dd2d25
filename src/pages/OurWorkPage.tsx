@@ -4,7 +4,7 @@ import { TrendingUp, CheckCircle } from "lucide-react";
 export default function OurWorkPage() {
   const projects = [
     {
-      title: "Apex Landscaping & Outdoor Living",
+      title: "Landscaping & Outdoor Living Showcase",
       location: "Brighton & Bayside Melbourne",
       category: "Landscaping & Garden Design",
       challenge: "Relying purely on Instagram DMs and word of mouth. Quotes were disorganized and high-value Melbourne homeowners were hard to capture.",
@@ -12,11 +12,11 @@ export default function OurWorkPage() {
       results: [
         "+240% increase in Google Map enquiries",
         "Average project lead value doubled",
-        "#1 Google ranking for 'Bayside Landscaping'"
+        "#1 Google ranking for local landscaping keywords"
       ]
     },
     {
-      title: "Bayside Electrical & Solar Solutions",
+      title: "Electrical & Solar Solutions Showcase",
       category: "Electricians & Solar Installers",
       location: "Cheltenham & South East Melbourne",
       challenge: "No website. Competitors were winning all local Google searches for emergency switchboard upgrades and EV charger installations.",
@@ -28,7 +28,7 @@ export default function OurWorkPage() {
       ]
     },
     {
-      title: "Precision Auto Detailers & Paint Protection",
+      title: "Auto Detailing & Paint Protection Showcase",
       category: "Car Detailers & Ceramic Coating",
       location: "Richmond & Inner East Melbourne",
       challenge: "Word of mouth reached a plateau. Hard to demonstrate why premium ceramic coating packages were worth 3x cheap car washes.",
@@ -40,7 +40,7 @@ export default function OurWorkPage() {
       ]
     },
     {
-      title: "Suburban Build & Quality Carpentry",
+      title: "Carpentry & Home Building Showcase",
       category: "Carpentry & Renovations",
       location: "Northcote & Northern Suburbs Melbourne",
       challenge: "Relying on builder referrals. Wanted direct homeowner renovation jobs for higher profit margins.",
@@ -51,7 +51,7 @@ export default function OurWorkPage() {
       ]
     },
     {
-      title: "ProLine Plumbing & Emergency Gas",
+      title: "Plumbing & Emergency Gasfitters Showcase",
       category: "Plumbers & Gasfitters",
       location: "Hawthorn & Eastern Suburbs Melbourne",
       challenge: "Losing out on high-urgency local Google searches for hot water replacements and blocked drains to big corporate plumbing networks.",
@@ -62,7 +62,7 @@ export default function OurWorkPage() {
       ]
     },
     {
-      title: "EverFlow Heating & Cooling",
+      title: "HVAC & Air Conditioning Showcase",
       category: "HVAC & Air Conditioning",
       location: "Essendon & North West Melbourne",
       challenge: "Outdated brand online. Difficulty converting seasonal split-system HVAC enquiries into booked installations.",

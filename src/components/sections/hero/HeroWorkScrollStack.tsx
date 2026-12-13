@@ -281,7 +281,7 @@ const HeroWorkScrollStack = ({
                                 )}
                               </div>
                               <span className="text-[10px] font-semibold uppercase tracking-wider text-foreground/40">
-                                Evlo Build
+                                Project Showcase
                               </span>
                             </div>
 
