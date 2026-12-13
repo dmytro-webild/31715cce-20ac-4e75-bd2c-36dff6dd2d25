@@ -4,14 +4,13 @@ import { StyleProvider } from "@/components/ui/StyleProvider";
 import SiteBackgroundSlot from "@/components/ui/SiteBackgroundSlot";
 import Button from "@/components/ui/Button";
 import { Menu, X, ArrowUpRight, ShieldCheck, Mail, MapPin } from "lucide-react";
-import { cls } from "@/lib/utils";
 
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Our Work", href: "/our-work" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Home", href: "#hero" },
+  { name: "Services", href: "#services" },
+  { name: "Our Work", href: "#work" },
+  { name: "About", href: "#about" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Layout() {
@@ -20,51 +19,46 @@ export default function Layout() {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   return (
     <StyleProvider buttonVariant="expand" siteBackground="none" heroBackground="none">
       <SiteBackgroundSlot />
       
-      {/* Header / Navigation */}
-      <header data-section="navbar" className="fixed z-50 top-4 left-1/2 -translate-x-1/2 w-content-width">
-        <div className="flex items-center justify-between px-4 py-3 md:px-6 md:py-3.5 rounded-2xl backdrop-blur-md bg-background/90 border border-foreground/10 shadow-lg transition-all duration-300">
-          <Link to="/" className="flex items-center gap-2.5 text-foreground font-bold text-xl tracking-tight">
-            <span className="flex items-center justify-center size-9 rounded-xl bg-primary-cta text-primary-cta-text font-black text-lg shadow-sm">
+      {/* 1) STICKY BLURRED NAV */}
+      <header data-section="navbar" className="fixed z-50 top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl">
+        <div className="flex items-center justify-between px-5 py-3 rounded-full backdrop-blur-md bg-white/85 border border-[#121211]/10 shadow-lg shadow-black/5 transition-all duration-300">
+          <a href="#hero" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-lg tracking-tight group">
+            <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm group-hover:bg-[#FF5A1F] transition-colors duration-300">
               E
             </span>
-            <span className="font-extrabold tracking-tight text-xl">Evlo <span className="text-foreground/70 font-normal">Digital</span></span>
-          </Link>
+            <span className="font-extrabold tracking-tight text-lg text-[#121211]">
+              Evlo <span className="text-[#FF5A1F]">Digital</span>
+            </span>
+          </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.href;
-              return (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={cls(
-                    "text-sm font-medium transition-colors duration-200 hover:text-foreground",
-                    isActive ? "text-foreground font-semibold" : "text-foreground/70"
-                  )}
-                >
-                  {item.name}
-                </Link>
-              );
-            })}
+          <nav className="hidden md:flex items-center gap-7">
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-sm font-semibold text-[#121211]/80 hover:text-[#FF5A1F] transition-colors duration-200"
+              >
+                {item.name}
+              </a>
+            ))}
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
-            <Button text="Get a Free Mock-Up" href="/contact" variant="primary" animate={false} />
+            <Button text="Get a Free Mock-Up" href="#contact" variant="primary" animate={false} />
           </div>
 
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center size-10 rounded-xl bg-card border border-foreground/10 text-foreground"
+            className="md:hidden flex items-center justify-center size-10 rounded-full bg-white border border-[#121211]/15 text-[#121211]"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -73,91 +67,92 @@ export default function Layout() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-2 p-5 rounded-2xl backdrop-blur-xl bg-background/95 border border-foreground/10 shadow-2xl flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="md:hidden mt-2 p-5 rounded-3xl backdrop-blur-xl bg-white/95 border border-[#121211]/10 shadow-2xl flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.name}
-                to={item.href}
-                className="flex items-center justify-between py-2.5 border-b border-foreground/5 text-lg font-medium text-foreground hover:text-foreground/70"
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between py-2 border-b border-[#121211]/5 text-base font-semibold text-[#121211] hover:text-[#FF5A1F]"
               >
                 <span>{item.name}</span>
-                <ArrowUpRight className="size-4 text-foreground/40" />
-              </Link>
+                <ArrowUpRight className="size-4 text-[#FF5A1F]" />
+              </a>
             ))}
             <div className="pt-2">
-              <Button text="Get a Free Mock-Up" href="/contact" variant="primary" animate={false} className="w-full justify-center" />
+              <Button text="Get a Free Mock-Up" href="#contact" variant="primary" animate={false} className="w-full justify-center" />
             </div>
           </div>
         )}
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-grow pt-24 min-h-screen">
+      <main className="flex-grow pt-0 min-h-screen bg-white">
         <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer data-section="footer" className="mt-20 border-t border-foreground/10 bg-card/60 py-16">
-        <div className="w-content-width mx-auto px-4 md:px-0">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-foreground/10">
+      {/* 10) FOOTER */}
+      <footer data-section="footer" className="bg-[#121211] text-white py-16 border-t border-white/10">
+        <div className="w-[var(--container)] mx-auto px-4 md:px-0">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
             
             {/* Brand Column */}
             <div className="md:col-span-2 space-y-4">
-              <Link to="/" className="flex items-center gap-2.5 text-foreground font-bold text-xl">
-                <span className="flex items-center justify-center size-8 rounded-lg bg-primary-cta text-primary-cta-text font-black text-base">
+              <a href="#hero" className="flex items-center gap-2.5 text-white font-extrabold text-xl">
+                <span className="flex items-center justify-center size-9 rounded-full bg-[#FF5A1F] text-white font-black text-sm">
                   E
                 </span>
                 <span className="font-extrabold tracking-tight">Evlo Digital</span>
-              </Link>
-              <p className="text-sm text-foreground/70 max-w-md leading-relaxed">
-                Helping Melbourne local businesses evolve beyond word of mouth by building high-converting websites and managing Google Business Profiles.
+              </a>
+              <p className="text-sm text-white/70 max-w-md leading-relaxed">
+                Helping Melbourne local businesses evolve online with high-converting websites and Google Business Profile management.
               </p>
-              <div className="flex flex-col gap-2 pt-2 text-xs text-foreground/70">
+              <div className="flex flex-col gap-2 pt-2 text-xs text-white/70">
                 <span className="flex items-center gap-2">
-                  <MapPin className="size-3.5 text-foreground/50 shrink-0" />
-                  Service area: Melbourne, Victoria, Australia
+                  <MapPin className="size-3.5 text-[#FF5A1F] shrink-0" />
+                  Melbourne, Victoria, Australia
                 </span>
                 <span className="flex items-center gap-2">
-                  <Mail className="size-3.5 text-foreground/50 shrink-0" />
-                  <a href="mailto:admin@evlodigital.com" className="hover:underline">admin@evlodigital.com</a>
+                  <Mail className="size-3.5 text-[#FF5A1F] shrink-0" />
+                  <a href="mailto:admin@evlodigital.com" className="hover:text-[#FF5A1F] transition-colors">admin@evlodigital.com</a>
                 </span>
                 <span className="flex items-center gap-2">
-                  <ShieldCheck className="size-3.5 text-foreground/50 shrink-0" />
-                  ABN: 74 576 360 949
+                  <ShieldCheck className="size-3.5 text-[#FF5A1F] shrink-0" />
+                  ABN 74 576 360 949
                 </span>
               </div>
             </div>
 
-            {/* Quick Links */}
+            {/* Navigation Links */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Pages</h4>
-              <ul className="space-y-2.5 text-sm">
-                <li><Link to="/" className="text-foreground/70 hover:text-foreground transition-colors">Home</Link></li>
-                <li><Link to="/services" className="text-foreground/70 hover:text-foreground transition-colors">Services</Link></li>
-                <li><Link to="/our-work" className="text-foreground/70 hover:text-foreground transition-colors">Our Work</Link></li>
-                <li><Link to="/about" className="text-foreground/70 hover:text-foreground transition-colors">About Us</Link></li>
-                <li><Link to="/contact" className="text-foreground/70 hover:text-foreground transition-colors">Contact & Mock-Up</Link></li>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Navigation</h4>
+              <ul className="space-y-2.5 text-sm font-medium">
+                <li><a href="#hero" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Home</a></li>
+                <li><a href="#services" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Services</a></li>
+                <li><a href="#work" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Our Work</a></li>
+                <li><a href="#about" className="text-white/80 hover:text-[#FF5A1F] transition-colors">About</a></li>
+                <li><a href="#contact" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Contact</a></li>
               </ul>
             </div>
 
             {/* Legal Links */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Legal & Information</h4>
-              <ul className="space-y-2.5 text-sm">
-                <li><Link to="/privacy" className="text-foreground/70 hover:text-foreground transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-foreground/70 hover:text-foreground transition-colors">Terms of Service</Link></li>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-4">Legal</h4>
+              <ul className="space-y-2.5 text-sm font-medium">
+                <li><Link to="/privacy" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="text-white/80 hover:text-[#FF5A1F] transition-colors">Terms of Service</Link></li>
               </ul>
-              <div className="mt-6 pt-4 border-t border-foreground/10">
-                <p className="text-xs text-foreground/60 leading-normal">
+              <div className="mt-6 pt-4 border-t border-white/10">
+                <p className="text-xs text-white/50 leading-relaxed italic">
                   “Word of mouth has a ceiling. Marketing doesn’t.”
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-foreground/60">
-            <p>© {new Date().getFullYear()} Evlo Digital (ABN 74 576 360 949). All rights reserved.</p>
-            <p>Designed & built in Melbourne, Victoria, Australia.</p>
+          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
+            <p>© Evlo Digital, ABN 74 576 360 949, Melbourne, Victoria, Australia.</p>
+            <p>Built for Melbourne local businesses.</p>
           </div>
         </div>
       </footer>

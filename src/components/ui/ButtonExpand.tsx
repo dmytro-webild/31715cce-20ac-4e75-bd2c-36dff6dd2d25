@@ -23,30 +23,29 @@ const ButtonExpand = ({ text, variant = "primary", href = "#", onClick, animate 
       href={href}
       onClick={handleClick}
       className={cls(
-        "group relative inline-flex items-center justify-between gap-4 min-w-0 w-fit max-w-full h-11 pl-6 pr-1.5 text-sm font-medium rounded-full overflow-hidden cursor-pointer transition-all duration-300 shadow-sm",
+        "group relative inline-flex items-center justify-between gap-3 min-w-0 w-fit max-w-full h-12 pl-6 pr-1.5 text-sm font-semibold rounded-full overflow-hidden cursor-pointer transition-all duration-300 shadow-sm",
         variant === "primary"
-          ? "primary-button text-primary-cta-text"
-          : "secondary-button text-secondary-cta-text border border-foreground/10",
+          ? "bg-[#121211] text-white hover:text-[#121211]"
+          : "bg-white text-[#121211] border border-[#121211]/15 hover:border-[#FF5A1F] hover:text-white",
         className
       )}
     >
-      <span className={cls(
-        "relative z-10 flex-1 truncate transition-colors duration-500 ease-out",
-        variant === "primary" ? "group-hover:text-secondary-cta-text" : "group-hover:text-primary-cta-text"
-      )}>
+      <span className="relative z-10 flex-1 truncate transition-colors duration-300 ease-out font-medium">
         {text}
       </span>
       <div className={cls(
-        "relative z-10 flex items-center justify-center size-8 rounded-full shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-45",
-        variant === "primary" ? "bg-secondary-cta text-secondary-cta-text" : "bg-primary-cta text-primary-cta-text"
+        "relative z-10 flex items-center justify-center size-9 rounded-full shrink-0 transition-all duration-300 group-hover:scale-105 group-hover:rotate-45",
+        variant === "primary"
+          ? "bg-[#FF5A1F] text-white group-hover:bg-[#121211] group-hover:text-white"
+          : "bg-[#FF5A1F] text-white group-hover:bg-[#121211] group-hover:text-white"
       )}>
-        <ArrowUpRight className="size-4" strokeWidth={2} />
+        <ArrowUpRight className="size-4 stroke-[2.5]" />
       </div>
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none rounded-full">
         <div
           className={cls(
-            "absolute right-1 top-1/2 -translate-y-1/2 size-8 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[15]",
-            variant === "primary" ? "bg-secondary-cta" : "bg-primary-cta"
+            "absolute right-1 top-1/2 -translate-y-1/2 size-8 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[18]",
+            "bg-[#FF5A1F]"
           )}
         />
       </div>
