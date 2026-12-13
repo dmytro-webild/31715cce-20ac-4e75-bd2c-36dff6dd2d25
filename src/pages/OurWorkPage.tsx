@@ -13,8 +13,7 @@ export default function OurWorkPage() {
         "+240% increase in Google Map enquiries",
         "Average project lead value doubled",
         "#1 Google ranking for 'Bayside Landscaping'"
-      ],
-      imageSrc: "https://img.b2bpic.net/free-photo/look-from-white-benches-standing-before-place-wedd_1304-4760.jpg"
+      ]
     },
     {
       title: "Bayside Electrical & Solar Solutions",
@@ -26,8 +25,7 @@ export default function OurWorkPage() {
         "From 0 to 45+ organic monthly job calls",
         "Top 3 Google Map Pack in service area",
         "Streamlined online booking system"
-      ],
-      imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-53602.jpg"
+      ]
     },
     {
       title: "Precision Auto Detailers & Paint Protection",
@@ -39,8 +37,7 @@ export default function OurWorkPage() {
         "Booked out 3 weeks in advance",
         "+180% growth in high-end ceramic packages",
         "Professional brand presence trusted by luxury car owners"
-      ],
-      imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26078.jpg"
+      ]
     },
     {
       title: "Suburban Build & Quality Carpentry",
@@ -51,8 +48,7 @@ export default function OurWorkPage() {
       results: [
         "12 direct homeowner extension enquiries in Month 1",
         "Zero reliance on third-party subcontractor brokers"
-      ],
-      imageSrc: "https://img.b2bpic.net/free-photo/collaboration-two-carpenters-building_329181-15701.jpg"
+      ]
     }
   ];
 
@@ -73,9 +69,9 @@ export default function OurWorkPage() {
       <div className="space-y-12">
         {projects.map((project, idx) => (
           <div key={idx} className="card p-8 md:p-12 rounded-3xl border border-foreground/10 space-y-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
-              <div className="space-y-5">
+              <div className="lg:col-span-7 space-y-5">
                 <div className="flex items-center gap-2">
                   <span className="px-3 py-1 rounded-full bg-foreground text-background text-xs font-bold uppercase tracking-wider">
                     {project.category}
@@ -112,12 +108,25 @@ export default function OurWorkPage() {
                 </div>
               </div>
 
-              <div className="h-80 md:h-[420px] rounded-2xl overflow-hidden bg-foreground/5 border border-foreground/10">
-                <img 
-                  src={project.imageSrc} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover"
-                />
+              <div className="lg:col-span-5 h-72 md:h-96 rounded-2xl p-8 border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card flex flex-col justify-between">
+                <div className="flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full bg-primary-cta text-primary-cta-text font-bold text-xs uppercase tracking-wider">
+                    Case Study 0{idx + 1}
+                  </span>
+                  <span className="text-xs font-semibold text-foreground/50">{project.location}</span>
+                </div>
+
+                <div className="space-y-3 my-auto">
+                  <p className="text-xs font-bold uppercase tracking-wider text-foreground/50">Key Measured Impact</p>
+                  <p className="text-2xl md:text-3xl font-black text-foreground tracking-tight">
+                    {project.results[0]}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-foreground/10 flex items-center justify-between text-xs text-foreground/60">
+                  <span>Evlo Digital Build</span>
+                  <span>Melbourne VIC</span>
+                </div>
               </div>
 
             </div>

@@ -6,7 +6,9 @@ import { cls } from "@/lib/utils";
 type FeatureItem = {
   title: string;
   description: string;
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+  imageSrc?: string;
+  videoSrc?: string;
+};
 
 interface FeaturesBentoGridCtaProps {
   tag: string;
@@ -94,9 +96,23 @@ const FeaturesBentoGridCta = ({
         <ScrollReveal variant="slide-up" className="w-content-width mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
             {features.map((feature, index) => (
-              <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 p-3 xl:p-3.5 2xl:p-4 card rounded")}>
-                <div className="h-60 xl:h-72 2xl:h-80 rounded overflow-hidden bg-foreground/5 shadow shadow-foreground/5">
-                  <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
+              <div key={feature.title} className={cls(colSpans[index], "flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 p-3 xl:p-3.5 2xl:p-4 card rounded-2xl")}>
+                <div className="h-48 xl:h-56 2xl:h-64 rounded-xl overflow-hidden bg-linear-to-br from-card via-foreground/5 to-card border border-foreground/10 p-6 flex flex-col justify-between shadow-xs">
+                  {feature.imageSrc ? (
+                    <ImageOrVideo imageSrc={feature.imageSrc} videoSrc={feature.videoSrc} />
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between">
+                        <span className="size-8 rounded-full bg-primary-cta text-primary-cta-text flex items-center justify-center font-black text-xs">
+                          0{index + 1}
+                        </span>
+                        <span className="text-xs font-bold text-foreground/50 uppercase tracking-wider">Evlo Digital</span>
+                      </div>
+                      <div className="text-3xl font-black text-foreground/10 uppercase tracking-widest self-end">
+                        Service 0{index + 1}
+                      </div>
+                    </>
+                  )}
                 </div>
                 <div className="flex flex-col gap-1 p-3 xl:p-3.5 2xl:p-4">
                   <h3 className="text-2xl font-semibold leading-snug text-balance">{feature.title}</h3>

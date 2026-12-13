@@ -1,5 +1,5 @@
 import Button from "@/components/ui/Button";
-import { CheckCircle2, MapPin } from "lucide-react";
+import { CheckCircle2, MapPin, ShieldCheck } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -45,13 +45,18 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl overflow-hidden card p-8 border border-foreground/10 space-y-6">
-          <div className="h-64 rounded-2xl overflow-hidden bg-foreground/5">
-            <img 
-              src="https://img.b2bpic.net/free-photo/business-man-talking-online-videocall-meeting-with-webcam-using-remote-teleconference-chat-meet-with-colleagues-internet-chatting-videoconference-call-laptop-telework_482257-47600.jpg" 
-              alt="Business man talking on online videocall meeting with webcam, using remote teleconference chat to meet with colleagues o" 
-              className="w-full h-full object-cover"
-            />
+        <div className="rounded-3xl card p-8 border border-foreground/10 space-y-8">
+          <div className="p-8 rounded-2xl bg-linear-to-br from-foreground text-background via-foreground/95 to-foreground space-y-4">
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-background/60">
+              <span>Evlo Digital Guarantee</span>
+              <ShieldCheck className="size-5 text-background" />
+            </div>
+            <h3 className="text-2xl font-black text-background tracking-tight">
+              Built Specifically for Melbourne Local Service Businesses
+            </h3>
+            <p className="text-xs text-background/80 leading-relaxed">
+              Fast loading, mobile-first websites designed to turn local search traffic into real enquiries.
+            </p>
           </div>
 
           <div className="space-y-4">

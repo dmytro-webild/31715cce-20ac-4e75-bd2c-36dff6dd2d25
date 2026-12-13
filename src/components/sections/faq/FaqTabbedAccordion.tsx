@@ -28,7 +28,9 @@ interface FaqTabbedAccordionProps {
     role: string;
     buttonText: string;
     buttonHref: string;
-  } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+    imageSrc?: string;
+    videoSrc?: string;
+  };
 }
 
 const FaqTabbedAccordion = ({
@@ -88,11 +90,17 @@ const FaqTabbedAccordion = ({
               <div className="w-full h-px bg-foreground/5" />
               <div className="flex flex-col md:flex-row md:items-center gap-6 justify-between">
                 <div className="flex items-center gap-3">
-                  <ImageOrVideo
-                    imageSrc={cta.imageSrc}
-                    videoSrc={cta.videoSrc}
-                    className="size-10 md:size-11 2xl:size-12 rounded-full object-cover"
-                  />
+                  {cta.imageSrc ? (
+                    <ImageOrVideo
+                      imageSrc={cta.imageSrc}
+                      videoSrc={cta.videoSrc}
+                      className="size-10 md:size-11 2xl:size-12 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="size-10 md:size-11 2xl:size-12 rounded-full bg-primary-cta text-primary-cta-text flex items-center justify-center font-black text-sm shadow-sm">
+                      ED
+                    </div>
+                  )}
                   <div className="flex flex-col min-w-0">
                     <span className="text-base text-foreground font-semibold leading-snug truncate">{cta.name}</span>
                     <span className="text-base text-foreground/75 leading-snug truncate">{cta.role}</span>

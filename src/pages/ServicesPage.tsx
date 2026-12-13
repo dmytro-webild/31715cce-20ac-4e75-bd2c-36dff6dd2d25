@@ -14,8 +14,7 @@ export default function ServicesPage() {
         "Optimized web-ready images for instant page load",
         "Social media & Google profile visual assets"
       ],
-      icon: Camera,
-      imageSrc: "https://img.b2bpic.net/free-photo/front-view-artist-apron-holding-retro-camera_23-2148372208.jpg"
+      icon: Camera
     },
     {
       id: "web-design",
@@ -28,8 +27,7 @@ export default function ServicesPage() {
         "Clear service breakdowns & job gallery layouts",
         "Ultra-fast performance & Melbourne hosting"
       ],
-      icon: Layout,
-      imageSrc: "https://img.b2bpic.net/free-photo/laptop-calculator-pencil-scissor-cell-phone-wireless-speaker-ebook-reader-wooden-desk_23-2147916438.jpg"
+      icon: Layout
     },
     {
       id: "google-profile",
@@ -42,8 +40,7 @@ export default function ServicesPage() {
         "Optimized business description & service tags",
         "Review request system & ongoing profile updates"
       ],
-      icon: Search,
-      imageSrc: "https://img.b2bpic.net/free-photo/high-angle-friends-holding-smartphones_23-2150233621.jpg"
+      icon: Search
     },
     {
       id: "local-seo",
@@ -56,8 +53,7 @@ export default function ServicesPage() {
         "Suburb landing page structure",
         "Google Search Console & analytics tracking"
       ],
-      icon: Globe,
-      imageSrc: "https://img.b2bpic.net/free-vector/seo-control-panel-concept-hand-presses-button-control-panel-seo_1284-42051.jpg"
+      icon: Globe
     },
     {
       id: "ongoing-care",
@@ -67,11 +63,10 @@ export default function ServicesPage() {
       deliverables: [
         "Fast Australian cloud hosting & SSL certificate",
         "Daily automated backups & security protection",
-        "Content & photo updates included",
+        "Content updates included",
         "Direct email & phone support in Melbourne"
       ],
-      icon: ShieldCheck,
-      imageSrc: "https://img.b2bpic.net/free-photo/it-employees-startup-office-working-computer-desks_482257-125003.jpg"
+      icon: ShieldCheck
     }
   ];
 
@@ -93,11 +88,9 @@ export default function ServicesPage() {
         {detailedServices.map((service, idx) => (
           <div 
             key={service.id} 
-            className={`card p-8 md:p-12 rounded-3xl border border-foreground/10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${
-              idx % 2 === 1 ? "lg:flex-row-reverse" : ""
-            }`}
+            className="card p-8 md:p-12 rounded-3xl border border-foreground/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
           >
-            <div className="space-y-5">
+            <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-card border border-foreground/10 text-xs font-bold text-foreground">
                 <service.icon className="size-4 text-foreground" />
                 <span>{service.subtitle}</span>
@@ -128,12 +121,23 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="h-72 md:h-96 rounded-2xl overflow-hidden bg-foreground/5 border border-foreground/10">
-              <img 
-                src={service.imageSrc} 
-                alt={service.title} 
-                className="w-full h-full object-cover"
-              />
+            <div className="lg:col-span-5 h-64 md:h-80 rounded-2xl p-8 border border-foreground/10 bg-linear-to-br from-card via-foreground/5 to-card flex flex-col justify-between">
+              <div className="flex items-center justify-between">
+                <span className="size-12 rounded-2xl bg-primary-cta text-primary-cta-text flex items-center justify-center font-black">
+                  <service.icon className="size-6" />
+                </span>
+                <span className="text-xs font-bold text-foreground/40 uppercase tracking-widest">
+                  Service 0{idx + 1}
+                </span>
+              </div>
+              <div>
+                <h3 className="text-2xl font-black text-foreground tracking-tight mb-1">
+                  {service.title}
+                </h3>
+                <p className="text-xs text-foreground/60">
+                  Tailored for Melbourne trades and service businesses.
+                </p>
+              </div>
             </div>
           </div>
         ))}
