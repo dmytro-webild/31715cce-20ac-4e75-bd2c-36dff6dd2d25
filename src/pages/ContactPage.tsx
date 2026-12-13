@@ -183,6 +183,32 @@ export default function ContactPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">
+                  Estimated Budget
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {[
+                    { value: "Under $2k", label: "Under $2k" },
+                    { value: "$2k-$5k", label: "$2k - $5k" },
+                    { value: "$5k-$10k", label: "$5k - $10k" },
+                    { value: "$10k+", label: "$10k+" },
+                  ].map((budget) => (
+                    <label key={budget.value} className="cursor-pointer group">
+                      <input
+                        type="radio"
+                        name="budget"
+                        value={budget.value}
+                        className="peer sr-only"
+                      />
+                      <div className="w-full py-3 px-3 text-center rounded-xl bg-background border border-foreground/15 text-foreground text-xs sm:text-sm font-semibold peer-checked:bg-[#1F5BFF] peer-checked:text-white peer-checked:border-[#1F5BFF] group-hover:border-[#1F5BFF]/50 transition-all duration-200 select-none">
+                        {budget.label}
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">
                   Tell us about your business or current setup
                 </label>
                 <textarea
