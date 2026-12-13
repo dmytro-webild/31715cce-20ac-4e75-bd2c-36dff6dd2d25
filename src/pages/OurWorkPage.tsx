@@ -14,7 +14,7 @@ export default function OurWorkPage() {
         "Average project lead value doubled",
         "#1 Google ranking for 'Bayside Landscaping'"
       ],
-      imageSrc: "photo://luxury Melbourne landscape garden design with stone paving and fire pit"
+      imageSrc: "https://img.b2bpic.net/free-photo/look-from-white-benches-standing-before-place-wedd_1304-4760.jpg"
     },
     {
       title: "Bayside Electrical & Solar Solutions",
@@ -27,7 +27,7 @@ export default function OurWorkPage() {
         "Top 3 Google Map Pack in service area",
         "Streamlined online booking system"
       ],
-      imageSrc: "photo://electrician installing high tech smart home switchboard in modern melbourne home"
+      imageSrc: "https://img.b2bpic.net/free-photo/man-electrical-technician-working-switchboard-with-fuses_169016-53602.jpg"
     },
     {
       title: "Precision Auto Detailers & Paint Protection",
@@ -40,7 +40,7 @@ export default function OurWorkPage() {
         "+180% growth in high-end ceramic packages",
         "Professional brand presence trusted by luxury car owners"
       ],
-      imageSrc: "photo://high end sports car getting polished in professional auto detailing workshop"
+      imageSrc: "https://img.b2bpic.net/free-photo/man-polish-car-garage_1157-26078.jpg"
     },
     {
       title: "Suburban Build & Quality Carpentry",
@@ -52,7 +52,7 @@ export default function OurWorkPage() {
         "12 direct homeowner extension enquiries in Month 1",
         "Zero reliance on third-party subcontractor brokers"
       ],
-      imageSrc: "photo://carpenter building custom timber pergolas and house framing"
+      imageSrc: "https://img.b2bpic.net/free-photo/collaboration-two-carpenters-building_329181-15701.jpg"
     }
   ];
 
