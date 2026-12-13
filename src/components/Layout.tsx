@@ -6,10 +6,10 @@ import Button from "@/components/ui/Button";
 import { Menu, X, ArrowUpRight, ShieldCheck, Mail, MapPin } from "lucide-react";
 
 const navItems = [
-  { name: "Home", href: "#hero" },
-  { name: "Services", href: "#services" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/#services" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Layout() {
@@ -27,7 +27,7 @@ export default function Layout() {
       {/* 1) STICKY BLURRED NAV */}
       <header data-section="navbar" className="fixed z-50 top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl">
         <div className="flex items-center justify-between px-5 py-3 rounded-full backdrop-blur-md bg-white/85 border border-[#121211]/10 shadow-lg shadow-black/5 transition-all duration-300">
-          <a href="#hero" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-lg tracking-tight group">
+          <a href="/" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-lg tracking-tight group">
             <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm group-hover:bg-[#1F5BFF] transition-colors duration-300">
               E
             </span>
@@ -51,7 +51,7 @@ export default function Layout() {
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
-            <Button text="Get a Free Mock-Up" href="#contact" variant="primary" animate={false} />
+            <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} />
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -79,7 +79,7 @@ export default function Layout() {
               </a>
             ))}
             <div className="pt-2">
-              <Button text="Get a Free Mock-Up" href="#contact" variant="primary" animate={false} className="w-full justify-center" />
+              <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} className="w-full justify-center" />
             </div>
           </div>
         )}
@@ -97,7 +97,7 @@ export default function Layout() {
             
             {/* Brand Column */}
             <div className="md:col-span-2 space-y-4">
-              <a href="#hero" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-xl">
+              <a href="/" className="flex items-center gap-2.5 text-[#121211] font-extrabold text-xl">
                 <span className="flex items-center justify-center size-9 rounded-full bg-[#121211] text-white font-black text-sm">
                   E
                 </span>
@@ -128,10 +128,10 @@ export default function Layout() {
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-[#121211]/50 mb-4">Navigation</h4>
               <ul className="space-y-2.5 text-sm font-medium">
-                <li><a href="#hero" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
-                <li><a href="#services" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
-                <li><a href="#about" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
-                <li><a href="#contact" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
+                <li><a href="/" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Home</a></li>
+                <li><a href="/#services" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Services</a></li>
+                <li><a href="/#about" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">About</a></li>
+                <li><a href="/#contact" className="text-[#121211]/80 hover:text-[#1F5BFF] transition-colors">Contact</a></li>
               </ul>
             </div>
 

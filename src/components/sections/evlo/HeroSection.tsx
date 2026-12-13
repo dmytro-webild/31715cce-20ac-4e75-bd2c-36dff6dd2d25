@@ -223,7 +223,7 @@ export default function HeroSection() {
             transition={{ ...spring, delay: 0.5 }}
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
-            <a href="#contact" className="btn-primary btn-lg">
+            <a href="/#contact" className="btn-primary btn-lg">
               Get a Free Mock-Up
             </a>
           </motion.div>
