@@ -152,7 +152,7 @@ export default function Layout() {
 
           <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#121211]/60">
             <p>© Evlo Digital, ABN 74 576 360 949, Melbourne, Victoria, Australia.</p>
-            <p>Built for Melbourne local businesses.</p>
+            <p>Built for local businesses Australia wide.</p>
           </div>
         </div>
       </footer>
