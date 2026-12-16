@@ -236,10 +236,21 @@ export default function HeroSection() {
             className="text-xs font-medium text-[#121211]/60 pt-1 flex items-center justify-center gap-2"
           >
             <span className="size-1.5 rounded-full bg-[#1F5BFF]" />
-            Built for Melbourne local businesses. No jargon. No complicated process.
+            Built for local businesses Australia wide. No jargon. No complicated process.
           </motion.p>
         </motion.div>
       </div>
+
+      {/* Bottom Right Corner Tag */}
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...spring, delay: 0.7 }}
+        className="absolute bottom-4 right-4 md:bottom-6 md:right-6 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-black/10 text-xs font-semibold text-[#121211]/80 shadow-md pointer-events-none"
+      >
+        <span className="size-1.5 rounded-full bg-[#1F5BFF]" />
+        <span>Built for local businesses Australia wide</span>
+      </motion.div>
     </section>
   );
 }
