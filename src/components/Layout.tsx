@@ -106,7 +106,7 @@ export default function Layout() {
                 </span>
               </a>
               <p className="text-sm text-[#121211]/70 max-w-md leading-relaxed">
-                Helping Melbourne local businesses evolve online with high-converting websites and Google Business Profile management.
+                Helping local businesses in Australia to evolve online with high-converting websites that actually converts attention into revenue.
               </p>
               <div className="flex flex-col gap-2 pt-2 text-xs text-[#121211]/70">
                 <span className="flex items-center gap-2">
