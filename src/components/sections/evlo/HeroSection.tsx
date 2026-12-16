@@ -213,7 +213,7 @@ export default function HeroSection() {
             transition={{ ...spring, delay: 0.4 }}
             className="text-base sm:text-lg text-[#121211]/80 max-w-lg mx-auto leading-relaxed"
           >
-            We build professional websites and sort your Google profile, so local customers can find you, trust you and contact you.
+            Helping local businesses in Australia to evolve online with high-converting websites that actually converts attention into revenue.
           </motion.p>
 
           {/* Action Buttons */}
