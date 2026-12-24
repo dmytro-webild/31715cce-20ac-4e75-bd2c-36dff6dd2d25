@@ -193,7 +193,7 @@ export default function HeroSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1F5BFF] opacity-75" />
               <span className="relative inline-flex rounded-full size-2.5 bg-[#1F5BFF]" />
             </span>
-            <span>Websites & Google for Local Businesses</span>
+            <span>Websites & Marketing for Local Businesses</span>
           </motion.div>
 
           {/* Heading */}
