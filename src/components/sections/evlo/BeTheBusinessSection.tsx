@@ -28,7 +28,7 @@ const trustPoints = [
   },
   {
     title: "Fast 7-Day Turnaround",
-    desc: "From free mock-up to live website in one week.",
+    desc: "From initial call to live website in one week.",
     icon: Clock,
   },
   {

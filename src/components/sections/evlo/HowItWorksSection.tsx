@@ -4,8 +4,8 @@ import MakroTitle from "@/components/kit/MakroTitle";
 const steps = [
   {
     num: "1",
-    title: "Free mock-up",
-    desc: "Tell us about your business; we design a full custom website preview for free with zero obligation.",
+    title: "Book a call",
+    desc: "Tell us about your business; we outline your tailored website strategy with zero obligation.",
   },
   {
     num: "2",

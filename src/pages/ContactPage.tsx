@@ -13,7 +13,7 @@ export default function ContactPage() {
           Get in Touch
         </h1>
         <p className="text-lg text-foreground/75 leading-relaxed">
-          Request a free custom website mock-up or send us an enquiry. We respond within 24 hours.
+          Book a call or send us an enquiry. We respond within 24 hours.
         </p>
       </div>
 
@@ -67,8 +67,8 @@ export default function ContactPage() {
             </div>
             <p className="text-xs text-foreground/70 leading-relaxed">
               1. We review your trade/business details.<br />
-              2. We prepare a tailored, visual mobile/desktop mock-up.<br />
-              3. We send you the interactive link—free, no sales pressure.
+              2. We reach out to schedule your call.<br />
+              3. We discuss your tailored website strategy—free, no sales pressure.
             </p>
           </div>
         </div>
@@ -77,10 +77,10 @@ export default function ContactPage() {
         <div className="lg:col-span-2 card p-8 md:p-12 rounded-3xl border border-foreground/10">
           <div className="mb-8 space-y-2">
             <h2 className="text-2xl md:text-3xl font-extrabold text-foreground">
-              Request Your Free Website Mock-Up
+              Book a Call with Us
             </h2>
             <p className="text-sm text-foreground/70">
-              Fill out the form below. We will build a visual layout preview tailored specifically for your business.
+              Fill out the form below. We will get in touch to schedule a call tailored specifically to your business.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
               </div>
               <h3 className="text-2xl font-bold text-emerald-900">Thank you! Request Sent</h3>
               <p className="text-sm text-emerald-800 max-w-md mx-auto">
-                We have received your business info. Our team will review your trade services and send over your free visual mockup shortly.
+                We have received your business info. Our team will review your trade services and get in touch to schedule your call shortly.
               </p>
             </div>
           ) : (
@@ -225,7 +225,7 @@ export default function ContactPage() {
                 disabled={form.sending}
                 className="w-full py-4 px-8 rounded-full primary-button text-primary-cta-text font-bold text-base flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-90 disabled:opacity-50"
               >
-                {form.sending ? "Submitting Request..." : "Request Free Custom Mock-Up"}
+                {form.sending ? "Submitting Request..." : "Book a Call"}
                 <ArrowRight className="size-5" />
               </button>
 

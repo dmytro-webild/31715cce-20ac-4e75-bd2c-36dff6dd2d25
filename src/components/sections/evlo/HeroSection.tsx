@@ -224,7 +224,7 @@ export default function HeroSection() {
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
             <a href="/#contact" className="btn-primary btn-lg">
-              Get a Free Mock-Up
+              Book a Call
             </a>
           </motion.div>
 

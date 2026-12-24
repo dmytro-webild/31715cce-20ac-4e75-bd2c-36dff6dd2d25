@@ -51,7 +51,7 @@ export default function Layout() {
 
           {/* Desktop CTA */}
           <div className="hidden md:block">
-            <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} />
+            <Button text="Book a Call" href="/#contact" variant="primary" animate={false} />
           </div>
 
           {/* Mobile Menu Toggle Button */}
@@ -79,7 +79,7 @@ export default function Layout() {
               </a>
             ))}
             <div className="pt-2">
-              <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} className="w-full justify-center" />
+              <Button text="Book a Call" href="/#contact" variant="primary" animate={false} className="w-full justify-center" />
             </div>
           </div>
         )}

@@ -30,12 +30,12 @@ export default function ContactSection() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121211]/5 border border-[#121211]/10 text-xs font-semibold text-[#1F5BFF]"
             >
               <Sparkles className="size-3.5 text-[#1F5BFF]" />
-              <span>Free Custom Mock-Up & Zero Obligation</span>
+              <span>Book a Call & Zero Obligation</span>
             </motion.div>
 
             <MakroTitle
               tag="h2"
-              text="See it before you pay a thing."
+              text="Book a Call With Us."
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#121211] tracking-tight leading-tight"
             />
 
@@ -46,7 +46,7 @@ export default function ContactSection() {
               transition={{ ...spring, delay: 0.15 }}
               className="text-base md:text-lg text-[#121211]/75 leading-relaxed"
             >
-              Tell us a little bit about your local business. We will build a custom visual mockup of what your site could look like on mobile & desktop — completely free.
+              Tell us a little bit about your local business. Book a call with us to discuss your online goals — completely free with zero obligation.
             </motion.p>
 
             <motion.div
@@ -81,9 +81,9 @@ export default function ContactSection() {
                 <div className="size-16 rounded-full bg-[#1F5BFF] text-white flex items-center justify-center mx-auto">
                   <CheckCircle2 className="size-8" />
                 </div>
-                <h3 className="text-2xl font-extrabold text-[#121211]">Mock-Up Request Received!</h3>
+                <h3 className="text-2xl font-extrabold text-[#121211]">Call Request Received!</h3>
                 <p className="text-sm text-[#121211]/80 max-w-md mx-auto">
-                  Thanks for reaching out. We will review your details and send through your custom website mockup preview shortly.
+                  Thanks for reaching out. We will review your details and get in touch to schedule your call shortly.
                 </p>
               </div>
             ) : (
@@ -226,7 +226,7 @@ export default function ContactSection() {
                     disabled={form.sending}
                     className="w-full h-12 px-8 rounded-full bg-[#1F5BFF] hover:bg-[#121211] text-white font-bold text-base transition-all duration-300 shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
                   >
-                    <span>{form.sending ? "Sending Request..." : "Get a Free Mock-Up"}</span>
+                    <span>{form.sending ? "Sending Request..." : "Book a Call"}</span>
                     <Sparkles className="size-4 text-white group-hover:text-white transition-colors" />
                   </button>
                 </div>
