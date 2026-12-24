@@ -41,7 +41,7 @@ export default function AboutPage() {
           </p>
 
           <div className="pt-2">
-            <Button text="Get a Free Mock-Up" href="/#contact" variant="primary" animate={false} />
+            <Button text="Book a Call" href="/#contact" variant="primary" animate={false} />
           </div>
         </div>
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="size-5 text-foreground shrink-0 mt-0.5" />
-                <span><strong>Risk-Free Start:</strong> Free custom mockup before you spend a single dollar.</span>
+                <span><strong>Risk-Free Start:</strong> Book a free call before you spend a single dollar.</span>
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="size-5 text-foreground shrink-0 mt-0.5" />

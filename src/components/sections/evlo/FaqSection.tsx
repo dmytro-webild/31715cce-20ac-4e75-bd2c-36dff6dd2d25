@@ -5,8 +5,8 @@ import { Plus } from "lucide-react";
 
 const faqs = [
   {
-    q: "How does the free mock-up work?",
-    a: "Tell us your trade and business details, and we will build a visual mobile and desktop website preview for free, with zero payment required and no obligation.",
+    q: "How does booking a call work?",
+    a: "Tell us your trade and business details, and we will schedule a brief call to discuss your tailored website strategy, with zero payment required and no obligation.",
   },
   {
     q: "How long does a website build take?",
@@ -70,7 +70,7 @@ export default function FaqSection() {
             transition={{ ...spring, delay: 0.15 }}
             className="text-base md:text-lg text-[#121211]/70 max-w-xl mx-auto"
           >
-            Everything you need to know about our free mockup process, website builds, and ongoing care.
+            Everything you need to know about booking a call, website builds, and ongoing care.
           </motion.p>
         </div>
 

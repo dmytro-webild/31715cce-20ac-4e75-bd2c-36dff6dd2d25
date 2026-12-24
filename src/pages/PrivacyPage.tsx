@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
         <section className="space-y-2">
           <h2 className="text-xl font-bold text-foreground">2. Information We Collect</h2>
-          <p>We may collect personal information that you voluntarily provide to us when submitting enquiries or requesting a free website mock-up. This includes:</p>
+          <p>We may collect personal information that you voluntarily provide to us when submitting enquiries or booking a call. This includes:</p>
           <ul className="list-disc pl-6 space-y-1">
             <li>Full Name</li>
             <li>Business Name & Trade/Industry Category</li>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-bold text-foreground">3. How We Use Your Information</h2>
           <p>The information we collect is used solely for the following business purposes:</p>
           <ul className="list-disc pl-6 space-y-1">
-            <li>Designing and delivering your requested custom website mock-up</li>
+            <li>Scheduling and conducting your requested call</li>
             <li>Communicating with you regarding your enquiry and our digital services</li>
             <li>Providing web design, photography, and Google Business Profile management services</li>
             <li>Fulfilling legal and administrative requirements under Australian law</li>

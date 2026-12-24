@@ -10,7 +10,7 @@ const aboutBoxes = [
   },
   {
     title: "Simple process",
-    desc: "From initial mockup to live launch in just 7 business days.",
+    desc: "From initial call to live launch in just 7 business days.",
     icon: Zap,
   },
   {
